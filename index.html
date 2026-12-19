@@ -3610,7 +3610,7 @@ function guestApp(){
    if($("gdDel"))$("gdDel").onclick=async()=>{d.close();await post({a:"unidea",idea:id})};
    $("gdForm").onsubmit=async e=>{e.preventDefault();const t=$("gdText").value.trim();if(!t)return;const b=$("gdForm").querySelector("button");b.disabled=true;const j=await post({a:"comment",idea:id,text:t},true);b.disabled=false;if(j){toast("Commento inviato");load()}};
   };
-  const load=async()=>{try{const j=await get("t="+encodeURIComponent(tok)+"&c="+encodeURIComponent(id));if(detailId===id)paintD(j.comments||[])}catch(e){paintD([])}};
+  const load=async()=>{try{const j=await get("t="+encodeURIComponent(tok)+"&cm="+encodeURIComponent(id));if(detailId===id)paintD(j.comments||[])}catch(e){paintD([])}};
   paintD(null);d.showModal();load();
  }
  async function loadImgsIn(root){for(const el of root.querySelectorAll("[data-img]")){const id=el.dataset.img;if(imgCache[id]){el.innerHTML=`<img src="${imgCache[id]}" alt="">`;continue}try{const j=await get("t="+encodeURIComponent(tok)+"&img="+encodeURIComponent(id));if(j.img){imgCache[id]=j.img;el.innerHTML=`<img src="${j.img}" alt="">`}}catch(e){}}}
