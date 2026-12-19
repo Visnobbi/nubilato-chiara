@@ -3024,7 +3024,7 @@ function showPass(p){
 }
 $("passClose").onclick=()=>$("passDlg").close();
 $("passSave").onclick=()=>{if(!downloads||!passCanvas)return;passCanvas.toBlob(async b=>{try{await downloads.save({filename:passName,data:b})}catch(e){toast("Download non riuscito: tieni premuta l'immagine per salvarla")}},"image/png")};
-$("myPass").onclick=()=>showPass({name:"Chiara",title:"(SPOSA)",cls:"Sposa e comandante di bordo",color:"#ff2d55",seat:"1A",group:"VIP",seq:"001"});
+$("myPass").onclick=()=>showPass({name:"Chiara Paolacci",title:"(SPOSA)",cls:"Sposa e comandante di bordo",color:"#ff2d55",seat:"1A",group:"VIP",seq:"001"});
 $("ePass").onclick=()=>{const g=guests[editId],r=RATES.find(x=>x.id===g.rating);$("dlg").close();
  const ids=Object.keys(conf).filter(k=>guests[k]).sort((a,b)=>(guests[a].added||0)-(guests[b].added||0));
  showPass({name:g.name,cls:r?r.label:"Al gate",color:{r1:"#ff2d55",r2:"#007aff",r3:"#ff9500",r4:"#8e8e93"}[g.rating]||"#8e8e93",seat:seatOf[editId]||"TBC",group:r?r.id.slice(1):"–",seq:String(ids.indexOf(editId)+2).padStart(3,"0")})};
