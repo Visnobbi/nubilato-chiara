@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Chi salta con Chiara</title>
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#fbfbfd,#000);--card:light-dark(#fff,#161617);--fill:light-dark(#f2f2f7,#2c2c2e);
 --ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#98989d);--line:light-dark(#d1d1d6,#38383a);
 --blue:light-dark(#0071e3,#2997ff);--pink:light-dark(#1d1d1f,#f5f5f7);--orange:light-dark(#86868b,#a1a1a6);--red:light-dark(#1d1d1f,#f5f5f7);--gray:light-dark(#d2d2d7,#48484a);--green:var(--blue);--btn:light-dark(#1d1d1f,#f5f5f7);--btnink:light-dark(#fff,#000);
@@ -348,6 +349,12 @@ div.opt{cursor:default}
 .dbtn:active span{transform:scale(.92)}
 .c3info{position:absolute;right:14px;top:14px;height:40px;min-height:0;padding:0 14px 0 6px;border-radius:20px;background:#fff;color:#111;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .c3info b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#111;color:#fff;font:700 17px Georgia,serif}
+html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,.22),transparent 60%) fixed,#000}
+.gbadge{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;margin:0 0 18px;background:linear-gradient(140deg,#2997ff,#5e5ce6);box-shadow:0 10px 30px rgba(41,151,255,.35)}
+#ospite input[type=text],#ospite input[type=tel],#ospite textarea{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:14px}
+#ospite input:focus,#ospite textarea:focus{border-color:var(--blue);outline:none}
+.bigcta{transition:transform .15s}.bigcta:active{transform:scale(.97)}
+.irow{transition:background .15s}.irow:active{background:#3a3a3c}
 .irow>.irimg{flex:none;width:76px;height:76px}
 .irimg img,.gdimg img{object-position:50% 32%}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
@@ -3437,7 +3444,7 @@ function guestApp(){
   const tabs=$("gTabs");tabs.hidden=true;document.documentElement.classList.remove("gtabs");
   if(!GK){body.innerHTML=screen(`<h1>Link non valido</h1><p class="lead">Chiedi di nuovo il link a chi organizza.</p>`);return}
   if(!tok||!st){
-   body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>Benvenuta a bordo</h1>
+   body.innerHTML=screen(`<div class="gbadge">✈️</div><p class="kick">Nubilato Air · Volo CP2710</p><h1>Benvenuta a bordo</h1>
     <p class="lead">Prima di salire, dicci chi sei.</p>
     <form id="gLogin" class="glogin"><input type="text" id="gName" autocomplete="given-name" placeholder="Nome" required><input type="tel" id="gTel" autocomplete="tel" placeholder="Numero di cellulare" required><button class="big">Entra</button></form>
     <p class="gerr" id="gErr" role="alert"></p>
@@ -3458,7 +3465,7 @@ function guestApp(){
    body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>${esc(me.first)}, ci sei?</h1><p class="lead">Le proposte sono chiuse: ora contiamo chi sale a bordo.</p>${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}<button type="button" class="big" data-r="si" style="margin-top:22px">Ci sono</button><button type="button" class="big sec" data-r="no" style="margin-top:10px">Non posso</button>${out}`);
   } else if(!voted&&gv!=="date"){
    // onboarding: benvenuto
-   body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>Ciao ${esc(me.first)}!</h1>
+   body.innerHTML=screen(`<div class="gbadge">🥂</div><p class="kick">Nubilato Air · Volo CP2710</p><h1>Ciao ${esc(me.first)}!</h1>
     <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Qui decidiamo insieme cosa fare, dove e quando. L'obiettivo è uno solo: rendere Chiara felice.</p>
     <p class="lead"><b>Seleziona per favore le date che preferisci</b>: dopo potrai votare e proporre le idee.</p>
     <div class="steps"><span class="on">1 Date</span><span>2 Vota</span><span>3 Proponi</span></div>
