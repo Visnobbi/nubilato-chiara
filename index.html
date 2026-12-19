@@ -755,7 +755,7 @@ if(location.hash!=="#briefing"&&localStorage.getItem("nubilato-mode")==="g"&&loc
  </div>
 </dialog>
 <dialog id="waDlg" class="sheet" aria-label="Il gruppo del nubilato">
- <button type="button" class="qclose" id="waClose" aria-label="Chiudi">✕</button><p class="qtop">Sentiment dal gruppo<small id="waMembers"></small></p>
+ <button type="button" class="qclose" id="waClose" aria-label="Chiudi">✕</button><p class="qtop">Sentiment dal gruppo</p>
  <div class="sbody" id="waBody"></div>
 </dialog>
 <dialog id="passDlg" class="sheet" aria-labelledby="passT">
@@ -3811,7 +3811,6 @@ const waCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;re
 const qList=()=>Object.entries(quotes).map(([id,q])=>({id,...q})).sort((a,b)=>(a.o||0)-(b.o||0));
 function waPaint(){
  const L=qList();
- $("waMembers").textContent=[...new Set(L.map(q=>q.name).filter(Boolean))].join(", ")||"Le passeggere";
  if(!L.length){$("waBody").innerHTML=`<p class="waempty">Il gruppo è stranamente silenzioso… per ora.</p>`;return}
  $("waBody").innerHTML=`<div class="qsw" id="qsw">${L.map((q,k)=>{const c=waCol(q.name||"?");
   let seed=q.o||7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -3895,7 +3894,7 @@ document.querySelectorAll("dialog.sheet").forEach(d=>{
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
 });
 // aggiornamento automatico: se è uscita una versione nuova del sito, ricarica (GitHub Pages tiene la pagina in cache fino a 10 minuti)
-const BUILD="1797709488";
+const BUILD="1797709580";
 async function checkBuild(){try{const t=await fetch(location.pathname+"?build="+Date.now(),{cache:"reload"}).then(r=>r.text());const m=t.match(/const BUILD=.(\d+)./);if(m&&m[1]!==BUILD&&!document.querySelector("dialog[open]")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))location.reload()}catch(e){}}
 addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});setTimeout(checkBuild,3000);setInterval(()=>{if(!document.hidden)checkBuild()},120000);
 // router
