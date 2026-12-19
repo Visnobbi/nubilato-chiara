@@ -425,6 +425,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
   </div>
  </div>
 </dialog>
+<dialog id="passDlg" class="sheet" aria-labelledby="passT">
 
  <div class="shead"><span></span><b id="passT">Carta d'imbarco</b><button type="button" class="plain strong" id="passClose">Fine</button></div>
  <div class="sbody">
@@ -432,7 +433,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
  </div>
  <div class="sfoot">
   <button type="button" class="big" id="passSave">Scarica</button>
-  <p class="sub" style="margin:8px 0 0;text-align:center;font-size:13px">Oppure tieni premuta l'immagine e scegli Salva in Foto.</p>
+  <p class="sub" style="margin:8px 0 0;text-align:center;font-size:13px">Oppure tieni premuta l'immagine per salvarla.</p>
  </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -3201,7 +3202,7 @@ $("orgVcf").onclick=async()=>{
  const blob=new Blob([txt],{type:"text/vcard"});
  try{if(downloads)await downloads.save({filename:"nubilato-passeggere.vcf",data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="nubilato-passeggere.vcf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){toast("Download non riuscito, usa Copia numeri")}
 };
-location.origin+location.pathname+"#briefing";
+const BRIEF_URL=location.origin+location.pathname+"#briefing";
 
 function lock(on,msg){$("lock").hidden=!on;if(on){$("lockMsg").textContent=msg||(accessKey?"Password non valida, riprova.":"Inserisci la password che ti hanno dato per salire a bordo.");try{localStorage.removeItem("nubilato-k")}catch(e){}accessKey="";setTimeout(()=>$("pw").focus(),50)}}
 $("lockForm").onsubmit=e=>{e.preventDefault();const v=$("pw").value.trim();if(!v)return;try{localStorage.setItem("nubilato-k",v)}catch(err){}location.reload()};
