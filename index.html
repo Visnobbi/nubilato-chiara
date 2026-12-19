@@ -188,7 +188,13 @@ input[role=switch]:checked::after{transform:translateX(20px)}
 .brief .g strong{display:block}.brief .g span{color:var(--muted);font-size:15px}
 .capt{margin-top:16px}.capt small{color:var(--muted);font-size:13px;font-weight:600}
 .capt q{display:block;font-size:19px;font-weight:500;margin:6px 0;quotes:"«" "»"}.capt cite{color:var(--muted);font-style:normal;font-weight:600}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.bigpic{position:fixed;inset:0;z-index:55;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(20px,env(safe-area-inset-top,0px)) 16px max(20px,env(safe-area-inset-bottom,0px));visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.bigpic.on{visibility:visible;opacity:1;transition:opacity .35s}
+.bigpic img{max-width:100%;max-height:calc(100% - 120px);object-fit:contain;border-radius:14px;transform:scale(.94);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.bigpic.on img{transform:scale(1)}
+.bigpic p{color:#fff;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0;text-align:center}
+.bigpic button{background:#fff;color:#000}
 .lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}.lock[hidden]{display:none}.lock form{width:min(420px,100%)}
 .cheer{position:fixed;inset:0;z-index:45;background:var(--bg);display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px));visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
 .cheer.on{visibility:visible;opacity:1;transition:opacity .25s}
@@ -330,6 +336,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
   <p class="sub" id="beltMsg" style="text-align:center;margin-top:12px;min-height:24px"></p>
  </div></div>
  <canvas id="confetti" aria-hidden="true"></canvas>
+ <div class="bigpic" id="bigpic" role="dialog" aria-modal="true" aria-label="Foto di Chiara"><img id="bigpicImg" alt=""><p>Il tuo capitano oggi è lei.</p><button type="button" class="big" id="bigpicGo">Buon volo!</button></div>
 </section>
 <div class="lock" id="lock" hidden>
  <form class="card" id="lockForm">
@@ -3087,12 +3094,16 @@ function captain(){const [w,l]=QUOTES[Math.floor(Math.random()*QUOTES.length)];$
 captain();
 $("belt").onclick=()=>{
  $("beltMsg").textContent="Cinture allacciate. Si decolla: destinazione top secret!";
+ const ph=PHOTOS[Math.floor(Math.random()*PHOTOS.length)],bi=$("bigpicImg");bi.src=ph.src;bi.alt=ph.alt;
+ setTimeout(()=>{document.documentElement.classList.add("locked");$("bigpic").classList.add("on");$("bigpicGo").focus()},reduce?0:500);
  if(reduce)return;
  const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
  const cols=["#ff2d55","#007aff","#ff9500","#34c759","#ffcc00","#af52de"];
  const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,a:Math.random()*6,s:6+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
  let t=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin((t+p.a)/12)*1.5;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6)});if(++t<220)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
 };
+function closePic(){$("bigpic").classList.remove("on");if(!document.querySelector("dialog[open]"))document.documentElement.classList.remove("locked")}
+$("bigpicGo").onclick=closePic;$("bigpic").onclick=e=>{if(e.target.id==="bigpic")closePic()};
 const BRIEF_URL=location.origin+location.pathname+"#briefing";
 
 function lock(on,msg){$("lock").hidden=!on;if(on){$("lockMsg").textContent=msg||(accessKey?"Password non valida, riprova.":"Inserisci la password che ti hanno dato per salire a bordo.");try{localStorage.removeItem("nubilato-k")}catch(e){}accessKey="";setTimeout(()=>$("pw").focus(),50)}}
