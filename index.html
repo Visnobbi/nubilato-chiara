@@ -231,7 +231,12 @@ input[role=switch]:checked::after{transform:translateX(20px)}
 .cheer small{display:block;font-size:13px;color:var(--muted);margin-top:14px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-html.guest .view,html.guest .tabbar,html.guest .navbar{display:none!important}
+html.guest .view,html.guest nav.tabbar:not(#gTabs){display:none!important}
+html.guest #gTabs[hidden]{display:none!important}
+html.guest footer{display:none}
+html.gtabs .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+html.guest:not(.gtabs) body{padding-bottom:0}
+html.gtabs body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 html.guest #ospite{display:block!important}
 #ospite .kick{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
 #ospite .lead{color:var(--muted);font-size:17px;margin:10px 0 0}
@@ -291,6 +296,21 @@ select{width:100%;font:17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Ar
 .ilinks{display:flex;flex-direction:column;gap:2px;margin-top:8px}
 .ilinks span{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .ilinks a{margin-top:0!important}
+
+.gscreen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:max(24px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.gcenter{width:100%;max-width:520px;margin:0 auto}
+.gcenter h1{margin-top:4px}
+.glogin{display:grid;gap:10px;margin-top:24px}
+.plainlink{display:block;margin:18px auto 0;background:none;color:var(--blue);font-size:15px;font-weight:500;min-height:44px;padding:8px}
+.gt{font-size:clamp(30px,7vw,40px);margin-top:6px}
+.gnote{font-size:14px;color:var(--muted);margin:14px 4px 0}
+.mi.lockd{opacity:.45}
+.mic svg{fill:none}
+.gbar{position:fixed;left:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom,0px));z-index:14;padding:10px 16px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center}
+.gbar>*{flex:1;max-width:520px}
+.gform .f{margin-top:16px}
+.gform .f:first-child{margin-top:4px}
+div.opt{cursor:default}
 </style>
 </head>
 <body>
@@ -298,13 +318,12 @@ select{width:100%;font:17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Ar
 if(/[?&]admin=/.test(location.search)||/^#k=/.test(location.hash))localStorage.setItem("nubilato-mode","x");
 if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g"))document.documentElement.classList.add("guest")}catch(e){}})();</script>
 <section id="ospite" hidden>
- <div class="band"><div class="wrap">
-  <p class="kick">Nubilato Air · Volo CP2710</p>
-  <h1>Benvenuta a bordo</h1>
-  <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Il matrimonio è il 23 settembre 2027 alle 17 a Rignano Flaminio, quindi il nubilato deve atterrare prima.</p>
-  <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
-  <div id="gBody"></div>
- </div></div>
+ <div id="gBody"></div>
+ <nav class="tabbar" id="gTabs" aria-label="Sezioni" hidden>
+  <a href="#g-date" data-g="date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Date</a>
+  <a href="#g-idee" data-g="idee"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Idee</a>
+  <a href="#g-proponi" data-g="proponi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Proponi</a>
+ </nav>
 </section>
 <section class="view" id="home">
  <div class="band"><div class="wrap">
@@ -3271,69 +3290,103 @@ function guestApp(){
  async function get(q){const r=await fetch(API+"?g="+encodeURIComponent(GK)+"&"+q+"&t0="+Date.now());return r.json()}
  async function post(b){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout")return logout();if(j.error==="closed"){toast(st&&st.phase==="conferme"?"Le proposte sono chiuse":"Le conferme si aprono dopo il 30 gennaio");refresh();return}if(j.error)throw j;st=j.state;paint()}catch(e){toast("Non sono riuscita a salvare, riprova")}finally{busyNow=false}}
  function logout(){tok="";st=null;try{localStorage.removeItem("nubilato-gt")}catch(e){}paint()}
- async function refresh(){if(!tok||busyNow)return;if(document.activeElement&&body.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ async function refresh(){if(!tok||busyNow||gv==="proponi"||editDates)return;if(document.activeElement&&body.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   try{const j=await get("t="+encodeURIComponent(tok));if(j.error==="logout")return logout();if(j.state){st=j.state;paint()}}catch(e){}}
+ let gv="home";
+ const ICON={date:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',idee:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',proponi:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'};
+ const go=v=>{if(v===gv)return;location.hash=v==="home"?"g-home":"g-"+v};
+ addEventListener("hashchange",()=>{const m=location.hash.match(/^#g-(home|date|idee|proponi)$/);gv=m?m[1]:"home";paint();scrollTo(0,0)});
  function paint(){
-  if(!GK){body.innerHTML=`<div class="gcard"><h2>Link non valido</h2><p class="sub">Chiedi di nuovo il link a chi organizza.</p></div>`;return}
+  const tabs=$("gTabs");tabs.hidden=true;document.documentElement.classList.remove("gtabs");
+  if(!GK){body.innerHTML=`<div class="gscreen"><div class="gcenter"><h1>Link non valido</h1><p class="lead">Chiedi di nuovo il link a chi organizza.</p></div></div>`;return}
   if(!tok||!st){
-   body.innerHTML=`<div class="gcard"><h2>Chi sei?</h2><p class="sub">Scrivi il tuo nome e il tuo numero di cellulare: ti cerchiamo nella lista passeggeri.</p>
-    <form id="gLogin"><input type="text" id="gName" autocomplete="given-name" placeholder="Nome" required><input type="tel" id="gTel" autocomplete="tel" placeholder="Numero di cellulare" required><button class="big">Entra</button></form><p class="gerr" id="gErr" role="alert"></p></div>`;
-   $("gLogin").onsubmit=async e=>{e.preventDefault();const b=e.submitter||$("gLogin").querySelector("button");b.disabled=true;$("gErr").textContent="";
+   body.innerHTML=`<div class="gscreen"><div class="gcenter">
+    <p class="kick">Nubilato Air · Volo CP2710</p><h1>Benvenuta a bordo</h1>
+    <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Prima di salire, dicci chi sei.</p>
+    <form id="gLogin" class="glogin"><input type="text" id="gName" autocomplete="given-name" placeholder="Nome" required><input type="tel" id="gTel" autocomplete="tel" placeholder="Numero di cellulare" required><button class="big">Entra</button></form>
+    <p class="gerr" id="gErr" role="alert"></p>
+    <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p></div></div>`;
+   $("gLogin").onsubmit=async e=>{e.preventDefault();const b=$("gLogin").querySelector("button");b.disabled=true;$("gErr").textContent="";
     try{const j=await get("phone="+encodeURIComponent($("gTel").value)+"&name="+encodeURIComponent($("gName").value));
-     if(j.token){tok=j.token;st=j.state;try{localStorage.setItem("nubilato-gt",tok)}catch(e){}paint();scrollTo(0,0)}
+     if(j.token){tok=j.token;st=j.state;try{localStorage.setItem("nubilato-gt",tok)}catch(e){}gv="home";paint();scrollTo(0,0)}
      else $("gErr").textContent=j.error==="forbidden"?"Questo link non è più valido: chiedine uno nuovo a chi organizza.":"Non ti troviamo nella lista passeggeri. Controlla nome e numero, o scrivi a chi ti ha mandato il link."}
     catch(err){$("gErr").textContent="Non riesco a collegarmi, riprova tra poco."}finally{b.disabled=false}};
    return;
   }
-  const me=st.me,opts=optRanges(st.pref,st.busy),min=Math.min(2,opts.length);
-  let h=`<div class="ghi"><b>Ciao ${esc(me.first)}!</b><button type="button" id="gOut">Non sei tu? Esci</button></div>`;
-  if(st.date)h+=`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`;
-  const closed=st.phase==="conferme";
+  const me=st.me,opts=optRanges(st.pref,st.busy),min=Math.min(2,opts.length),closed=st.phase==="conferme";
+  const voted=me.dates.length>0||!opts.length,votersTxt=st.voters===1?"1 persona ha già votato":st.voters+" persone hanno già votato";
   if(me.rsvp==="no"){
-   h+=`<div class="gcard"><h2>Ci mancherai!</h2><p class="sub">Grazie per averci avvisato. Se cambi idea, sei ancora in tempo.</p><button type="button" class="big sec" data-r="si">Ho cambiato idea, ci sono</button></div>`;
+   body.innerHTML=`<div class="gscreen"><div class="gcenter"><p class="kick">Nubilato Air · Volo CP2710</p><h1>Ci mancherai, ${esc(me.first)}!</h1><p class="lead">Grazie per averci avvisato. Se cambi idea, sei ancora in tempo.</p><button type="button" class="big" data-r="si" style="margin-top:22px">Ho cambiato idea, ci sono</button><button type="button" class="big sec" id="gOut" style="margin-top:10px">Esci</button></div></div>`;
   } else if(closed&&!me.rsvp){
-   h+=`<div class="gcard"><h2>Ci sei al nubilato?</h2><p class="sub">Le proposte sono chiuse: ora contiamo chi sale a bordo.</p><div class="row2"><button type="button" class="big" data-r="si">Ci sono</button><button type="button" class="big sec" data-r="no">Non posso</button></div></div>`;
+   body.innerHTML=`<div class="gscreen"><div class="gcenter"><p class="kick">Nubilato Air · Volo CP2710</p><h1>${esc(me.first)}, ci sei?</h1><p class="lead">Le proposte sono chiuse: ora contiamo chi sale a bordo.</p>${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}<button type="button" class="big" data-r="si" style="margin-top:22px">Ci sono</button><button type="button" class="big sec" data-r="no" style="margin-top:10px">Non posso</button><button type="button" class="plainlink" id="gOut">Non sei ${esc(me.first)}? Esci</button></div></div>`;
   } else {
-   if(!closed)h+=`<p class="sub" style="margin:14px 0 0">Vota le date e proponi le tue idee entro il <b>30 gennaio 2027</b>. Dopo ti chiederemo se ci sei.</p>`;
-   const voted=me.dates.length>0||!opts.length;
-   if(!opts.length){
-    h+=`<div class="gcard"><h2>Quando ci sei?</h2><p class="sub">Chiara non ha ancora indicato le date preferite. Ti avvisiamo quando ci sono: intanto proponi un'idea!</p></div>`;
-   } else if(me.dates.length&&!editDates){
-    h+=`<div class="gcard"><h2>Le tue date</h2><p class="gcount">${st.voters===1?"1 persona ha già votato":st.voters+" persone hanno già votato"}</p><div class="res">${opts.map(k=>`<div><span>${me.dates.includes(k)?"✓ ":""}${esc(keyTxt(k))}</span><small>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</small></div>`).join("")}</div><button type="button" class="big sec" id="gEditD" style="margin-top:12px">Modifica le date</button></div>`;
+   if(gv!=="home"&&gv!=="date"&&!voted){gv="date";toast(`Prima scegli ${min>1?"almeno "+min+" date":"la data"}`)}
+   if(gv==="proponi"&&closed)gv="idee";
+   tabs.hidden=false;document.documentElement.classList.add("gtabs");
+   tabs.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.g===gv));
+   tabs.querySelector('[data-g=proponi]').hidden=closed;tabs.style.gridTemplateColumns=closed?"repeat(2,minmax(0,1fr))":"";
+   const nav=t=>`<div class="navbar"><a href="#g-home" class="back">‹ Home</a><b>${t}</b><span></span></div>`;
+   let h="";
+   if(gv==="home"){
+    h=`<div class="band"><div class="wrap">
+     <p class="kick">Nubilato Air · Volo CP2710</p><h1>Ciao ${esc(me.first)}!</h1>
+     <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Il matrimonio è il 23 settembre 2027 alle 17 a Rignano Flaminio, quindi il nubilato deve atterrare prima.</p>
+     <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
+     ${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}
+     <div class="menu">
+      <a href="#g-date" class="mi"><span class="mic">${voted&&opts.length?ICON.ok:ICON.date}</span><span class="mt"><b>Vota le date</b><small>${!opts.length?"Chiara non ha ancora indicato le date":me.dates.length?"Fatto: "+me.dates.length+(me.dates.length===1?" data":" date")+" · "+votersTxt:"Scegline almeno "+min+" · "+votersTxt}</small></span><span class="chev">›</span></a>
+      <a href="#g-idee" class="mi${voted?"":" lockd"}"><span class="mic">${ICON.idee}</span><span class="mt"><b>Idee e itinerari</b><small>${voted?(st.ideas.length===1?"1 idea":st.ideas.length+" idee")+" da votare con un cuore":"Si sblocca dopo aver votato le date"}</small></span><span class="chev">›</span></a>
+      ${closed?"":`<a href="#g-proponi" class="mi${voted?"":" lockd"}"><span class="mic">${ICON.proponi}</span><span class="mt"><b>Proponi un'idea</b><small>Entro il 30 gennaio 2027, in forma anonima</small></span><span class="chev">›</span></a>`}
+     </div>
+     <p class="gnote">${closed?(me.rsvp==="si"?"Hai confermato: ci sei!":""):"Fino al 30 gennaio si votano le date e si propongono idee. Dopo ti chiederemo se ci sei."}</p>
+     <button type="button" class="plainlink" id="gOut">Non sei ${esc(me.first)}? Esci</button>
+    </div></div>`;
+   } else if(gv==="date"){
+    const editing=editDates||!me.dates.length;
+    if(!editDates&&!me.dates.length&&!sel.size)sel=new Set();
+    h=nav("Date")+`<div class="band"><div class="wrap">
+     <h1 class="gt">Quando ci sei?</h1>
+     <p class="lead">${!opts.length?"Chiara non ha ancora indicato le date preferite. Torna a trovarci tra qualche giorno.":editing?`Scegli ${min>1?"almeno "+min+" date":"la data"} tra quelle preferite da Chiara.`:"Queste sono le date che hai scelto."}</p>
+     ${opts.length?`<p class="gcount">${votersTxt}</p>`:""}
+     ${editing?`<div class="opts">${opts.map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel.has(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></button>`).join("")}</div>`
+      :`<div class="opts">${opts.map(k=>`<div class="opt" aria-pressed="${me.dates.includes(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></div>`).join("")}</div>`}
+    </div></div>
+    ${opts.length?`<div class="gbar">${editing?`<button type="button" class="big" id="gSaveD" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button>`:`<button type="button" class="big sec" id="gEditD">Modifica le date</button><a href="#g-idee" class="btn big" style="text-decoration:none">Vai alle idee</a>`}</div>`:""}`;
+   } else if(gv==="idee"){
+    h=nav("Idee")+`<div class="band"><div class="wrap">
+     <h1 class="gt">Idee e itinerari</h1><p class="lead">Metti un cuore alle idee che ti piacciono. Proposte e voti sono anonimi.</p>
+     <div class="ideas">${st.ideas.length?st.ideas.map(i=>`<div class="idea"><div><b>${esc(i.title)}</b>${tagsHtml(i)}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(linksOf(i))}${i.own?`<small>La tua proposta<button type="button" data-del="${esc(i.id)}">Elimina</button></small>`:""}</div><button type="button" class="heart" data-like="${esc(i.id)}" aria-pressed="${i.liked}" aria-label="Mi piace, ${i.likes}">${HEART}${i.likes}</button></div>`).join(""):`<p class="lead">Ancora nessuna idea: rompi il ghiaccio!</p>`}</div>
+     ${closed?`<p class="gnote">Le proposte si sono chiuse il 30 gennaio 2027.</p>`:""}
+    </div></div>${closed?"":`<div class="gbar"><a href="#g-proponi" class="btn big" style="text-decoration:none">Proponi un'idea</a></div>`}`;
    } else {
-    if(!editDates)sel=new Set(me.dates);
-    h+=`<div class="gcard"><h2>Quando ci sei?</h2><p class="sub">Scegli ${min>1?"almeno "+min+" date":"la data"} tra quelle preferite da Chiara. Dopo potrai proporre e votare le idee.</p><p class="gcount">${st.voters===1?"1 persona ha già votato":st.voters+" persone hanno già votato"}</p>
-     <div class="opts">${opts.map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel.has(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></button>`).join("")}</div>
-     <button type="button" class="big" id="gSaveD" style="margin-top:14px" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button></div>`;
+    h=nav("Proponi")+`<div class="band"><div class="wrap">
+     <h1 class="gt">Proponi un'idea</h1><p class="lead">Un viaggio, una cena, un'esperienza: tutto quello che renderebbe speciale il nubilato. Resta anonima.</p>
+     <form id="gIdeaF" class="gform">
+      <label class="f" for="giT">Titolo</label><input type="text" id="giT" maxlength="80" placeholder="Es. Weekend a Budapest" required>
+      <label class="f">Tipologia</label><div class="gtypes" id="giY" role="group" aria-label="Tipologia">${TYPES.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${iType===t}">${esc(t)}</button>`).join("")}</div>
+      <label class="f" for="giC">Città</label><input type="text" id="giC" maxlength="60" placeholder="Es. Budapest">
+      <label class="f" for="giB">Budget a persona (€)</label><input type="text" id="giB" maxlength="20" inputmode="numeric" placeholder="Es. 150">
+      <label class="f" for="giH">Orari / durata</label><input type="text" id="giH" maxlength="80" placeholder="Es. sabato 14–18, o da venerdì a domenica">
+      <label class="f" for="giX">Descrizione</label><textarea id="giX" maxlength="600" placeholder="Cosa si fa, perché è bello" style="min-height:100px"></textarea>
+      <label class="f" for="giL">Link utili</label><textarea id="giL" placeholder="Uno per riga (facoltativi)" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea>
+     </form>
+    </div></div><div class="gbar"><button type="submit" form="gIdeaF" class="big">Proponi</button></div>`;
    }
-   if(voted){
-    h+=`<div class="gcard" id="gIdeas"><h2>Idee e itinerari</h2><p class="sub">Metti un cuore alle idee che ti piacciono, o proponine una tu. Le proposte e i voti sono anonimi.</p>
-     <div class="ideas">${st.ideas.length?st.ideas.map(i=>`<div class="idea"><div><b>${esc(i.title)}</b>${tagsHtml(i)}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(linksOf(i))}${i.own?`<small>La tua proposta<button type="button" data-del="${esc(i.id)}">Elimina</button></small>`:""}</div><button type="button" class="heart" data-like="${esc(i.id)}" aria-pressed="${i.liked}" aria-label="Mi piace, ${i.likes}">${HEART}${i.likes}</button></div>`).join(""):`<p class="sub" style="margin:0">Ancora nessuna idea: rompi il ghiaccio!</p>`}</div>
-     ${closed?`<p class="sub" style="margin:0">Le proposte si sono chiuse il 30 gennaio 2027: puoi ancora mettere i cuori.</p>`:`<h2 style="font-size:19px">Proponi un'idea</h2>
-     <form id="gIdeaF">
-      <input type="text" id="giT" maxlength="80" placeholder="Titolo (es. Weekend a Budapest)" required>
-      <div class="gtypes" id="giY" role="group" aria-label="Tipologia">${TYPES.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${iType===t}">${esc(t)}</button>`).join("")}</div>
-      <input type="text" id="giC" maxlength="60" placeholder="Città">
-      <input type="text" id="giB" maxlength="20" inputmode="numeric" placeholder="Budget a persona (€)">
-      <input type="text" id="giH" maxlength="80" placeholder="Orari / durata (es. sabato 14–18)">
-      <textarea id="giX" maxlength="600" placeholder="Descrizione: cosa si fa, perché è bello" style="min-height:90px"></textarea>
-      <textarea id="giL" placeholder="Link utili, uno per riga (facoltativi)" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea>
-      <button class="big">Proponi</button>
-     </form>`}</div>`;
-   }
+   body.innerHTML=h;
   }
-  body.innerHTML=h;
-  $("gOut").onclick=logout;
+  if($("gOut"))$("gOut").onclick=logout;
   body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>post({a:"rsvp",v:b.dataset.r}));
-  body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);editDates=true;paint()});
-  if($("gEditD"))$("gEditD").onclick=()=>{editDates=true;sel=new Set(me.dates);paint()};
-  if($("gSaveD"))$("gSaveD").onclick=async()=>{const first=!me.dates.length;editDates=false;await post({a:"dates",dates:[...sel]});if(first&&$("gIdeas"))$("gIdeas").scrollIntoView({behavior:reduce?"auto":"smooth"})};
-  body.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>post({a:"like",idea:b.dataset.like}));
+  body.querySelectorAll("button.opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);editDates=true;const y=scrollY;paint();scrollTo(0,y)});
+  body.querySelectorAll(".lockd").forEach(a=>a.onclick=e=>{e.preventDefault();go("date")});
+  if($("gEditD"))$("gEditD").onclick=()=>{editDates=true;sel=new Set(st.me.dates);paint()};
+  if($("gSaveD"))$("gSaveD").onclick=async()=>{const first=!st.me.dates.length;await post({a:"dates",dates:[...sel]});editDates=false;sel=new Set();if(st.me.dates.length){toast("Date salvate, grazie!");if(first)go("idee");else paint()}};
+  body.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>{const y=scrollY;post({a:"like",idea:b.dataset.like}).then(()=>scrollTo(0,y))});
   body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>post({a:"unidea",idea:b.dataset.del}));
   if($("giY"))$("giY").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;iType=iType===b.dataset.t?"":b.dataset.t;$("giY").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===iType))};
-  if($("gIdeaF"))$("gIdeaF").onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
-   await post({a:"idea",title:v("giT"),type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),links:toLinks(v("giL"))});iType="";toast("Idea proposta, grazie!")};
+  if($("gIdeaF"))$("gIdeaF").onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();const n=st.ideas.length;
+   await post({a:"idea",title:v("giT"),type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),links:toLinks(v("giL"))});if(st.ideas.length>n){iType="";toast("Idea proposta, grazie!");go("idee")}};
  }
+ {const m=location.hash.match(/^#g-(home|date|idee|proponi)$/);if(m)gv=m[1]}
  paint();
  if(tok)refresh();
  setInterval(()=>{if(!document.hidden)refresh()},20000);
