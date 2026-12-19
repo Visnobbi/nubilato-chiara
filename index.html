@@ -3071,7 +3071,7 @@ $("impBtn").onclick=async()=>{
  $("impText").value="";toast(`Importate ${added} nuove, ${updated} aggiornate`);
 };
 function goLocal(){online=false;readOnly=false;col=null;calDoc=null;confCol=null;try{localStorage.setItem(LSC,JSON.stringify({days:[...busy],pref:[...pref]}))}catch(e){}showWarn()}
-function showModes(){ $("sendBox").hidden=online||(!!API&&!$("status").textContent); $("impBox").hidden=!(online&&!readOnly); }
+function showModes(){ $("sendBox").hidden=online||(!!API&&!$("status").textContent); $("impBox").hidden=!!API||!(online&&!readOnly); }
 
 // briefing (the QR on the boarding pass leads here)
 const BRIEF=[
