@@ -354,6 +354,7 @@ div.opt{cursor:default}
 .facts div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
 .facts div:first-child{border-top:0}
 .facts dt{color:var(--muted);font-size:15px;flex:none}
+.facts .tot dt,.facts .tot dd{color:var(--ink);font-weight:700;font-size:16px}
 .facts dd{margin:0;font-size:15px;font-weight:600;text-align:right}
 .glinks{display:grid;gap:6px}
 .glinks a{display:flex;justify-content:space-between;align-items:center;background:var(--fill);border-radius:14px;padding:12px 14px;color:var(--blue);font-weight:500;text-decoration:none;font-size:15px}
@@ -3372,7 +3373,12 @@ function optRanges(prefArr,busyArr){
  for(const k of ks){const last=out[out.length-1];if(last){const nx=parse(last[1]);nx.setDate(nx.getDate()+1);if(ymd(nx)===k){last[1]=k;continue}}out.push([k,k])}
  return out.map(optKey);
 }
-const tagsHtml=i=>{const t=[i.type,i.city,i.budget?(/€/.test(i.budget)?i.budget:i.budget+" € a persona"):"",i.hours].filter(Boolean);return t.length?`<div class="itags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""};
+// budget con quota sposa: la quota di Chiara si divide tra chi ha votato 💯 o 🤔
+const eur=n=>Math.round(n).toLocaleString("it-IT")+" €";
+function budCalc(i){const m=String(i.budget||"").replace(/(\d)\.(\d{3})/g,"$1$2").match(/\d+(?:,\d+)?/);if(!m)return null;const b=parseFloat(m[0].replace(",","."));if(!b)return null;
+ const n=(i.yes||0)+(i.maybe||0);return {b,n,q:n?b/n:null,tot:n?b+b/n:null}}
+const budTag=i=>{const c=budCalc(i);if(!c)return i.budget||"";return eur(c.b)+" a persona + quota sposa"};
+const tagsHtml=i=>{const t=[i.type,i.city,i.budget?budTag(i):"",i.hours].filter(Boolean);return t.length?`<div class="itags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""};
 const linkOne=l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return /^https?:\/\//i.test(l)?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(h)}</a>`:""};
 const linksOf=i=>Array.isArray(i.links)?i.links:i.link?[i.link]:[];
 const linkHtml=ls=>{ls=(Array.isArray(ls)?ls:ls?[ls]:[]).filter(Boolean);return ls.length?`<div class="ilinks"><span>Link utili</span>${ls.map(linkOne).join("")}</div>`:""};
@@ -3568,10 +3574,12 @@ function guestApp(){
   const d=$("gDetail");
   const paintD=(comments)=>{
    const bud=i.budget?(/€/.test(i.budget)?i.budget:i.budget+" €"):"";
-   const facts=[["Tipologia",i.type],["Dove",i.city],["Quando e orari",i.hours],["Budget a persona",bud]].filter(f=>f[1]);
+   const bc=budCalc(i);
+   const facts=[["Tipologia",i.type],["Dove",i.city],["Quando e orari",i.hours],...(bc?[["Budget a persona",eur(bc.b)],["Quota sposa (variabile)*",bc.n?"+ "+eur(bc.q):"da calcolare"],["Totale a persona",bc.n?eur(bc.tot):"in attesa dei voti"]]:[["Budget a persona",bud]])].filter(f=>f[1]);
    const ls=linksOf(i).filter(l=>/^https?:\/\//i.test(l));
    $("gdBody").innerHTML=`${coverHtml(i,"gdimg")}<div class="gdin"><h2>${esc(i.title)}</h2>${i.pitch?`<p class="gdpitch">${esc(i.pitch)}</p>`:""}
-    ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
+    ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div${k==="Totale a persona"?' class="tot"':""}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
+    ${bc?`<p class="gnote" style="margin:8px 4px 0">* Quota sposa variabile: il nubilato di Chiara lo offriamo noi. La sua quota si divide tra chi ha votato 💯 o 🤔: ${bc.n===1?"per ora 1 persona":bc.n?"per ora "+bc.n+" persone":"ancora nessuna"}. Si aggiorna da sola man mano che arrivano i voti.${/circa|tutto/i.test(i.budget)?" Budget indicato: "+esc(i.budget)+".":""}</p>`:""}
     ${i.text?`<h3 class="gdh">Cosa si fa</h3><p>${esc(i.text)}</p>`:""}
     ${ls.length?`<h3 class="gdh">Link utili</h3><div class="glinks">${ls.map(l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener"><span>${esc(h)}</span><i>↗</i></a>`}).join("")}</div>`:""}
     ${i.own?`<button type="button" class="plainlink" id="gdDel" style="color:var(--red)">Elimina la tua proposta</button>`:""}
