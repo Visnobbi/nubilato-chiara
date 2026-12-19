@@ -364,6 +364,10 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .kind{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;margin-bottom:4px}
 html .kind.ktrip,html .itags span.kind.ktrip{background:#0a84ff;color:#fff;padding:3px 8px;border-radius:999px}html .kind.kday,html .itags span.kind.kday{background:#30d158;color:#000;padding:3px 8px;border-radius:999px}
 .itags .kind{margin-bottom:0}
+.clsw{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#1c1c1e;border-radius:999px;padding:4px;margin:6px 0 10px}
+.clsw button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;min-height:42px;border-radius:999px;font-family:inherit;transition:color .2s}
+.clsw button[aria-selected=true]{color:#000}
+.clsth{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;transition:transform .25s ease}
 .irow{transition:background .15s}.irow:active{background:#3a3a3c}
 .irow>.irimg{flex:none;width:76px;height:76px}
 .irimg img,.gdimg img{object-position:50% 32%}
@@ -400,6 +404,32 @@ html .kind.ktrip,html .itags span.kind.ktrip{background:#0a84ff;color:#fff;paddi
 #tower{margin-top:14px}
 #towerB .spywrap{max-height:380px}
 #towerB .spystamp{white-space:nowrap;top:50%}
+.spystamp.wabtn{display:flex;align-items:center;gap:8px;transform:translate(-50%,-50%);border:0;background:#25d366;color:#0b141a;font-size:16px;letter-spacing:0;padding:13px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(37,211,102,.35);cursor:pointer;white-space:nowrap;font-family:inherit}
+.wabtn svg{width:20px;height:20px;fill:#0b141a}
+#waDlg{background:#0b141a;color:#e9edef}
+#waDlg .shead{background:#202c33;border-bottom:0;justify-content:flex-start;gap:10px}
+#waDlg .shead .plain{color:#00a884}
+.wahd{flex:1;display:flex;align-items:center;gap:10px;min-width:0;text-align:left}.wahd i{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff2d55,#ff9f0a);display:grid;place-items:center;font-style:normal;font-size:20px}
+.wahd b{display:block;font-size:16px;white-space:nowrap}.wahd small{display:block;color:#8696a0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#waBody{background:#0b141a radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/34px 34px;padding:12px 10px 30px}
+.waday{text-align:center;margin:6px 0 14px}.waday span{background:#182229;color:#8696a0;font-size:12.5px;padding:5px 12px;border-radius:8px}
+.wam{display:flex;gap:6px;align-items:flex-start;margin-top:2px}.wam.first{margin-top:10px}
+.wam .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#0b141a}
+.wam:not(.first) .av{visibility:hidden}
+.wab{position:relative;max-width:80%;background:#202c33;border-radius:0 10px 10px 10px;padding:6px 9px 8px;font-size:15.5px;line-height:1.35;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.wam:not(.first) .wab{border-radius:10px}
+.wab .wn{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px}
+.wab .wt{white-space:pre-wrap;word-wrap:break-word}
+.wab time{float:right;margin:8px 0 -4px 10px;font-size:11px;color:#8696a0}
+.wab .wq{display:block;background:#1d282f;border-left:4px solid #53bdeb;border-radius:6px;padding:5px 8px;margin:2px 0 5px;font-size:13.5px}.wq b{display:block;color:#53bdeb;font-size:13px}.wq span{color:#aebac1}
+.wab .wr{position:absolute;bottom:-14px;left:8px;background:#202c33;border:2px solid #0b141a;border-radius:12px;padding:1px 6px;font-size:12px}
+.wam.hasr{margin-bottom:16px}
+.waud{display:flex;align-items:center;gap:10px;min-width:210px;padding:4px 0}
+.waud button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:#aebac1;font-size:22px;cursor:pointer;padding:0}
+.wawave{flex:1;display:flex;align-items:center;gap:2px;height:26px}.wawave i{flex:1;background:#8696a0;border-radius:2px;min-height:3px}.wawave i.on{background:#53bdeb}
+.waud small{font-size:11px;color:#8696a0}
+.waempty{text-align:center;color:#8696a0;margin-top:40px}
+.oquo{display:flex;gap:8px;align-items:flex-start;background:var(--fill);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:14px}.oquo span{flex:1}.oquo small{color:var(--muted)}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 .opt .rank{font-size:18px;flex:none}
 .facts{display:grid;gap:0;margin:16px 0 0;background:var(--fill);border-radius:16px;padding:2px 14px}
@@ -673,7 +703,7 @@ if(location.hash!=="#briefing"&&localStorage.getItem("nubilato-mode")==="g"&&loc
    <h3><em>3</em>Idee</h3>
    <div class="res" id="orgIdeas"></div>
    <form id="orgIdeaF" style="display:grid;gap:8px;margin-top:12px">
-    <input type="text" id="oiT" maxlength="80" placeholder="Proponi un'idea anche tu (es. Budapest)" required>
+    <input type="text" id="oiT" maxlength="80" placeholder="Proponi un'idea anche tu (es. weekend al mare)" required>
     <input type="text" id="oiP" maxlength="120" placeholder="Descrivi l'idea in una frase">
     <select id="oiY" aria-label="Tipologia"></select>
     <input type="text" id="oiC" maxlength="60" placeholder="Città">
@@ -690,7 +720,19 @@ if(location.hash!=="#briefing"&&localStorage.getItem("nubilato-mode")==="g"&&loc
    <textarea id="orgPlan" maxlength="2000" placeholder="Il piano scelto" style="min-height:90px"></textarea>
    <button type="button" class="big" id="orgChosen" style="margin-top:8px">Segna come deciso</button>
   </div>
+  <div class="ostep">
+   <h3><em>5</em>Citazioni dal gruppo</h3>
+   <p class="sub">Chiara le legge nella Torre di controllo con "Leggi sentiment dal gruppo", in stile WhatsApp. Usa solo il nome di battesimo.</p>
+   <div class="row2" style="display:grid;grid-template-columns:1fr 90px;gap:8px"><input id="oqN" placeholder="Nome" maxlength="30"><input id="oqT" placeholder="Ora" maxlength="5" inputmode="numeric"></div>
+   <textarea id="oqX" maxlength="500" placeholder="Cosa ha scritto" style="margin-top:8px;min-height:60px"></textarea>
+   <button type="button" class="big" id="oqAdd" style="margin-top:8px">Aggiungi citazione</button>
+   <div id="oqList"></div>
+  </div>
  </div>
+</dialog>
+<dialog id="waDlg" class="sheet" aria-label="Il gruppo del nubilato">
+ <div class="shead"><button type="button" class="plain strong" id="waClose">‹ Chiudi</button><div class="wahd"><i>🪂</i><span><b>Nubilato di Chiara</b><small id="waMembers">Le passeggere</small></span></div></div>
+ <div class="sbody" id="waBody"></div>
 </dialog>
 <dialog id="passDlg" class="sheet" aria-labelledby="passT">
 
@@ -3488,7 +3530,7 @@ async function compressImg(file){
 function guestApp(){
  const GK=localStorage.getItem("nubilato-g")||"";
  let tok=localStorage.getItem("nubilato-gt")||"",st=null,editDates=false,sel=new Set(),busyNow=false,iType="",iImg="",gv="home",intro=false;
- let detailId=null,lastVote=null,newsShown=false;
+ let detailId=null,lastVote=null,newsShown=false,clsK="trip";
  const body=$("gBody");
  async function get(q){const r=await fetch(API+"?g="+encodeURIComponent(GK)+"&"+q+"&t0="+Date.now());return r.json()}
  async function post(b,quiet){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout"){logout();return null}
@@ -3583,8 +3625,9 @@ function guestApp(){
     const dk=opts.slice().sort((a,b)=>(st.votes[b]||0)-(st.votes[a]||0)||a.localeCompare(b));
     h=nav("Classifica")+`<div class="band"><div class="wrap">
      <h1 class="gt">Classifica</h1><p class="lead">Come stanno andando idee e date. I voti sono anonimi.</p>
-     ${[["✈️ Viaggi","Si parte e si dorme fuori",st.ideas.filter(isTrip)],["🏙️ In giornata","Per chi non può stare via il weekend",st.ideas.filter(i=>!isTrip(i))]].map(([t,sub,L])=>`<h3 class="gdh">${t}</h3><p class="sub" style="margin:-4px 0 10px;font-size:14px">${sub}</p>
-     ${L.length?`<div class="ilist" style="margin-top:0">${L.map((i,n)=>`<div class="irow" data-open="${esc(i.id)}"><span class="rank">${medal(n)}</span>${coverHtml(i,"irimg")}<div><b>${esc(i.title)}</b>${tallyHtml(i)}</div><span class="chev">›</span></div>`).join("")}</div>`:`<p class="sub">Ancora nessuna idea qui.</p>`}`).join("")}
+     <div class="clsw" role="tablist" aria-label="Tipo di classifica"><span class="clsth" style="transform:translateX(${clsK==="day"?"100%":"0"})"></span>${[["trip","✈️ Viaggi"],["day","🏙️ In giornata"]].map(([k,t])=>`<button type="button" role="tab" data-cls="${k}" aria-selected="${clsK===k}">${t}</button>`).join("")}</div>
+     ${(L=>`<p class="sub" style="margin:2px 0 12px;font-size:14px">${clsK==="trip"?"Si parte e si dorme fuori":"Per chi non può stare via il weekend"}</p>
+     ${L.length?`<div class="ilist" style="margin-top:0">${L.map((i,n)=>`<div class="irow" data-open="${esc(i.id)}"><span class="rank">${medal(n)}</span>${coverHtml(i,"irimg")}<div><b>${esc(i.title)}</b>${tallyHtml(i)}</div><span class="chev">›</span></div>`).join("")}</div>`:`<p class="sub">Ancora nessuna idea qui.</p>`}`)(st.ideas.filter(i=>(clsK==="trip")===isTrip(i)))}
      <h3 class="gdh">Date</h3>
      ${dk.length?`<div class="opts">${dk.map((k,n)=>`<div class="opt" aria-pressed="${me.dates.includes(k)}"><span class="rank">${medal(n)}</span><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></div>`).join("")}</div><p class="gnote">${votersTxt}. In nero le date che hai scelto tu.</p>`:`<p class="sub">Chiara non ha ancora indicato le date.</p>`}
     </div></div>`;
@@ -3601,11 +3644,11 @@ function guestApp(){
     h=nav("Proponi")+`<div class="band"><div class="wrap">
      <h1 class="gt">Proponi un'idea</h1><p class="lead">Un viaggio, una cena, un'esperienza: tutto quello che renderebbe speciale il nubilato. Resta anonima.</p>
      <form id="gIdeaF" class="gform">
-      <label class="f" for="giT">Titolo</label><input type="text" id="giT" maxlength="80" placeholder="Es. Weekend a Budapest" required>
+      <label class="f" for="giT">Titolo</label><input type="text" id="giT" maxlength="80" placeholder="Es. Weekend al mare" required>
       <label class="f" for="giP">Descrivi l'idea in una frase</label><input type="text" id="giP" maxlength="120" placeholder="Es. Poligono di tiro, terme e festa sul Danubio" required>
       <label class="f">Foto <span class="opt-l">facoltativa: se non la metti, la scegliamo noi</span></label><label class="photo-in" id="giPh">${iImg?`<img src="${iImg}" alt="">`:`<span>Aggiungi una foto</span>`}<input type="file" id="giF" accept="image/*" hidden></label>
       <label class="f">Tipologia <small style="color:var(--muted);font-weight:400">· obbligatoria: "Viaggio / weekend" va nella classifica dei viaggi, il resto in quella in giornata</small></label><div class="gtypes" id="giY" role="group" aria-label="Tipologia">${TYPES.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${iType===t}">${esc(t)}</button>`).join("")}</div>
-      <label class="f" for="giC">Città</label><input type="text" id="giC" maxlength="60" placeholder="Es. Budapest">
+      <label class="f" for="giC">Città</label><input type="text" id="giC" maxlength="60" placeholder="Es. Napoli">
       <label class="f" for="giB">Budget a persona (€)</label><input type="text" id="giB" maxlength="20" inputmode="numeric" placeholder="Es. 150">
       <label class="f" for="giH">Orari / durata</label><input type="text" id="giH" maxlength="80" placeholder="Es. sabato 14–18, o da venerdì a domenica">
       <label class="f" for="giX">Tutti i dettagli</label><textarea id="giX" maxlength="600" placeholder="Cosa si fa, perché è bello" style="min-height:100px"></textarea>
@@ -3616,6 +3659,7 @@ function guestApp(){
    body.innerHTML=h;
   }
   if($("gOut"))$("gOut").onclick=logout;
+  body.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{if(clsK===b.dataset.cls)return;clsK=b.dataset.cls;paint()});
   if($("gPass"))$("gPass").onclick=()=>{const p=st.me.pass;showPass({name:p.name||st.me.first,cls:"Damigella di bordo",color:"#007aff",seat:p.seat,group:"D",seq:p.seq})};
   if($("gNews"))$("gNews").onclick=()=>{newsShown=true;go("vota")};
   if($("gLater"))$("gLater").onclick=()=>{newsShown=true;paint();scrollTo(0,0)};
@@ -3722,7 +3766,7 @@ function spyHtml(){const st=spyStats()||{votes:0,comments:0,guests:0,ideas:0},s=
    ${Array.from({length:nI},(_,k)=>`<div class="spyrow"><i style="background:linear-gradient(135deg,${G[k%6][0]},${G[k%6][1]})"></i><span><b>${words(3)}</b><small>${words(5)}</small></span><em>💯 ${Math.floor(rnd()*6)}</em></div>`).join("")}
    <h3 class="gdh">Commenti</h3>
    ${Array.from({length:Math.max(nC,2)},()=>`<div class="cmt"><small>Una passeggera</small><p>${words(8)}</p></div>`).join("")}
-  </div><div class="spystamp">TOP SECRET</div></div>`}
+  </div><button type="button" class="spystamp wabtn" data-wa><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Leggi sentiment dal gruppo</button></div>`}
 $("spyBtn").onclick=e=>{e.preventDefault();spyPaint();$("spyDlg").showModal()};
 $("spyClose").onclick=()=>$("spyDlg").close();
 function paintTower(){
@@ -3733,6 +3777,36 @@ function paintTower(){
  if(!s&&!isOwner){t.hidden=true;return}
  t.hidden=false;$("towerB").innerHTML=spyHtml();
 }
+
+// "Leggi sentiment dal gruppo": citazioni memorabili del gruppo WhatsApp (collezione citazioni, le sceglie chi organizza)
+let quotes={};
+const WA_COL=["#f15c6d","#d3a27f","#53bdeb","#06cf9c","#ffbc38","#a5b337","#fa6533","#e542a3","#25d366"];
+const waCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return WA_COL[h%WA_COL.length]};
+const qList=()=>Object.entries(quotes).map(([id,q])=>({id,...q})).sort((a,b)=>(a.o||0)-(b.o||0));
+function waPaint(){
+ const L=qList();
+ $("waMembers").textContent=[...new Set(L.map(q=>q.name).filter(Boolean))].join(", ")||"Le passeggere";
+ if(!L.length){$("waBody").innerHTML=`<p class="waempty">Il gruppo è stranamente silenzioso… per ora.</p>`;return}
+ let prev="";
+ $("waBody").innerHTML=`<div class="waday"><span>Citazioni memorabili</span></div>`+L.map(q=>{const first=q.name!==prev;prev=q.name;const c=waCol(q.name||"?");
+  let seed=q.o||7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const body=q.audio?`<div class="waud"><button type="button" data-play="${esc(q.id)}" aria-label="Ascolta">▶</button><span class="wawave">${Array.from({length:28},()=>`<i style="height:${20+Math.round(rnd()*80)}%"></i>`).join("")}</span><small>${esc(q.dur||"")}</small></div>`
+   :`<span class="wt">${esc(q.text||"")}</span>`;
+  return `<div class="wam${first?" first":""}${q.react?" hasr":""}"><span class="av" style="background:${c}">${esc((q.name||"?")[0].toUpperCase())}</span><div class="wab">${first?`<span class="wn" style="color:${c}">${esc(q.name||"")}</span>`:""}${q.reply?`<span class="wq"><b>${esc(q.reply.name||"")}</b><span>${esc(q.reply.text||"")}</span></span>`:""}${body}<time>${esc(q.time||"")}</time>${q.react?`<span class="wr">${esc(q.react)}</span>`:""}</div></div>`}).join("");
+}
+let waAudio=null;
+$("waBody").onclick=e=>{const b=e.target.closest("[data-play]");if(!b)return;const q=quotes[b.dataset.play];if(!q||!q.audio)return;
+ if(waAudio&&!waAudio.paused){waAudio.pause();document.querySelectorAll("[data-play]").forEach(x=>x.textContent="▶");if(waAudio._id===b.dataset.play)return}
+ waAudio=new Audio(q.audio);waAudio._id=b.dataset.play;const bars=[...b.parentNode.querySelectorAll(".wawave i")];
+ waAudio.ontimeupdate=()=>{const k=Math.round(waAudio.currentTime/(waAudio.duration||1)*bars.length);bars.forEach((x,i)=>x.classList.toggle("on",i<k))};
+ waAudio.onended=()=>{b.textContent="▶";bars.forEach(x=>x.classList.remove("on"))};b.textContent="❚❚";waAudio.play().catch(()=>{b.textContent="▶"})};
+document.addEventListener("click",e=>{if(e.target.closest("[data-wa]")){e.preventDefault();if($("spyDlg").open)$("spyDlg").close();waPaint();$("waDlg").showModal()}});
+$("waClose").onclick=()=>{if(waAudio)waAudio.pause();$("waDlg").close()};
+function oqPaint(){const el=$("oqList");if(!el)return;el.innerHTML=qList().map(q=>`<div class="oquo"><span><b>${esc(q.name||"")}</b> <small>${esc(q.time||"")}</small><br>${q.audio?"🎤 Messaggio vocale":esc(q.text||"")}</span><button type="button" class="plain" data-oqdel="${esc(q.id)}">Elimina</button></div>`).join("")}
+$("oqAdd").onclick=async()=>{const n=$("oqN").value.trim().split(/\s+/)[0],t=$("oqX").value.trim(),tm=$("oqT").value.trim();if(!n||!t){toast("Scrivi nome e citazione");return}
+ const id="q"+Date.now().toString(36);quotes[id]={name:n,text:t,time:tm,o:Date.now()};oqPaint();$("oqX").value="";
+ try{await db.collection("citazioni").doc(id).set(quotes[id]);toast("Citazione aggiunta")}catch(e){toast("Non salvata, riprova")}};
+$("oqList").onclick=async e=>{const b=e.target.closest("[data-oqdel]");if(!b)return;const id=b.dataset.oqdel;delete quotes[id];oqPaint();try{await db.collection("citazioni").doc(id).delete()}catch(e){toast("Non eliminata, riprova")}};
 
 // pannello dell'organizzatrice
 let orgData={risposte:{},idee:{},piano:{},commenti:{}};
@@ -3862,6 +3936,7 @@ try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStor
   db.doc("decisioni/piano").onSnapshot(sn=>{orgData.piano=sn.exists?sn.data():{};paintTower();if($("orgDlg").open)orgPaint()},()=>{});
  }
  confCol.onSnapshot(snap=>{const c={};snap.docs.forEach(d=>{if(d.data().ok)c[d.id]=true});conf=c;render()},()=>{});
+ db.collection("citazioni").onSnapshot(sn=>{quotes={};sn.docs.forEach(d=>quotes[d.id]=d.data());if($("waDlg").open)waPaint();if(isOwner)oqPaint()},()=>{});
  col=db.collection("invitate");
  calDoc=db.doc("calendario/occupata");
  let calFirst=true;
