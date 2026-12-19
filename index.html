@@ -363,6 +363,13 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .facts div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
 .facts div:first-child{border-top:0}
 .facts dt{color:var(--muted);font-size:15px;flex:none}
+.costs{background:var(--fill);border-radius:16px;padding:2px 14px}
+.costs div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.costs div:first-child{border-top:0}
+.costs b{display:block;font-size:15px;font-weight:600}
+.costs small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.costs em{font-style:normal;font-size:15px;font-weight:600;white-space:nowrap}
+.costs .ctot b,.costs .ctot em{font-size:16px;font-weight:700}
 .facts .tot dt,.facts .tot dd{color:var(--ink);font-weight:700;font-size:16px}
 .facts dd{margin:0;font-size:15px;font-weight:600;text-align:right}
 .glinks{display:grid;gap:6px}
@@ -3385,7 +3392,7 @@ function optRanges(prefArr,busyArr){
 }
 // budget con quota sposa: la quota di Chiara si divide tra chi ha votato 💯 o 🤔
 const eur=n=>Math.round(n).toLocaleString("it-IT")+" €";
-function budCalc(i){const m=String(i.budget||"").replace(/(\d)\.(\d{3})/g,"$1$2").match(/\d+(?:,\d+)?/);if(!m)return null;const b=parseFloat(m[0].replace(",","."));if(!b)return null;
+function budCalc(i){const cs=(i.costs||[]).filter(c=>c.e>0);if(cs.length){const b=cs.reduce((t,c)=>t+c.e,0),n=(i.yes||0)+(i.maybe||0);return {b,n,q:n?b/n:null,tot:n?b+b/n:null}}const m=String(i.budget||"").replace(/(\d)\.(\d{3})/g,"$1$2").match(/\d+(?:,\d+)?/);if(!m)return null;const b=parseFloat(m[0].replace(",","."));if(!b)return null;
  const n=(i.yes||0)+(i.maybe||0);return {b,n,q:n?b/n:null,tot:n?b+b/n:null}}
 const budTag=i=>{const c=budCalc(i);if(!c)return i.budget||"";return eur(c.b)+" a persona + quota sposa"};
 const tagsHtml=i=>{const t=[i.type,i.city,i.budget?budTag(i):"",i.hours].filter(Boolean);return t.length?`<div class="itags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""};
@@ -3590,6 +3597,7 @@ function guestApp(){
    $("gdBody").innerHTML=`${coverHtml(i,"gdimg")}<div class="gdin"><h2>${esc(i.title)}</h2>${i.pitch?`<p class="gdpitch">${esc(i.pitch)}</p>`:""}
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div${k==="Totale a persona"?' class="tot"':""}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
     ${bc?`<p class="gnote" style="margin:8px 4px 0">* Quota sposa variabile: il nubilato di Chiara lo offriamo noi. La sua quota si divide tra chi ha votato 💯 o 🤔: ${bc.n===1?"per ora 1 persona":bc.n?"per ora "+bc.n+" persone":"ancora nessuna"}. Si aggiorna da sola man mano che arrivano i voti.${/circa|tutto/i.test(i.budget)?" Budget indicato: "+esc(i.budget)+".":""}</p>`:""}
+    ${(i.costs||[]).length?`<h3 class="gdh">Costi a persona, voce per voce</h3><div class="costs">${i.costs.map(c=>`<div><span><b>${esc(c.v)}</b>${c.n?`<small>${esc(c.n)}</small>`:""}</span><em>${eur(c.e)}</em></div>`).join("")}<div class="ctot"><span><b>Totale senza quota sposa</b></span><em>${eur(bc.b)}</em></div>${bc.n?`<div><span><b>Quota sposa (variabile)*</b></span><em>+ ${eur(bc.q)}</em></div><div class="ctot"><span><b>Totale a persona</b></span><em>${eur(bc.tot)}</em></div>`:""}</div>`:""}
     ${i.text?`<h3 class="gdh">Cosa si fa</h3><p>${esc(i.text)}</p>`:""}
     ${ls.length?`<h3 class="gdh">Link utili</h3><div class="glinks">${ls.map(l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener"><span>${esc(h)}</span><i>↗</i></a>`}).join("")}</div>`:""}
     ${i.own?`<button type="button" class="plainlink" id="gdDel" style="color:var(--red)">Elimina la tua proposta</button>`:""}
