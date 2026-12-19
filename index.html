@@ -27,6 +27,12 @@ h2{font-size:28px;line-height:1.1;margin-bottom:6px}
 header{padding-top:max(28px,env(safe-area-inset-top,0px))}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .hero p{margin:10px 0 0;color:var(--muted);font-size:17px}
+.hero.hero2{grid-template-columns:auto minmax(0,1fr);gap:14px}
+.hero.hero2 .photo{width:76px!important;height:76px!important;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 3px #000,0 0 0 5px #25d366}
+.hero.hero2 h1{margin:0}
+.herotxt{margin:12px 0 0;color:var(--muted);font-size:17px}
+.herowa{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366!important;color:#0b141a!important;box-shadow:0 8px 30px rgba(37,211,102,.3)}
+.herowa svg{width:22px;height:22px;fill:#0b141a}
 .art{width:clamp(92px,24vw,140px);height:auto}
 .photo{display:block;width:clamp(120px,34vw,230px);height:auto;border-radius:14px;background:var(--card)}
 .avatar{aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 3px var(--blue),0 8px 24px rgba(0,0,0,.15)}
@@ -519,13 +525,12 @@ if(location.hash!=="#briefing"&&localStorage.getItem("nubilato-mode")==="g"&&loc
 </dialog>
 <section class="view" id="home">
  <div class="band"><div class="wrap">
-  <div class="hero">
-   <div>
-    <h1>Compila la lista d'imbarco</h1>
-    <p>Ciao Chiara, l'aereo per il tuo addio al nubilato è pronto a partire ma manca la lista passeggeri!</p>
-   </div>
+  <div class="hero hero2">
    <img class="art photo" id="chiaraPhoto" alt="Chiara" width="800" height="993">
+   <div><h1>Ciao Chiara! 👋</h1></div>
   </div>
+  <p class="herotxt">In questo momento le tue invitate stanno dando la loro disponibilità e decidendo il da farsi. Tu non puoi sapere niente… ma puoi sbirciare cosa succede con il tasto qui sotto.</p>
+  <button type="button" class="big herowa" data-wa id="heroWa" hidden><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Leggi sentiment dal gruppo</button>
   <div id="warn" style="margin-top:16px"></div>
   <div class="card sendbox" id="sendBox" hidden>
    <b>Hai finito o vuoi fare il punto?</b>
@@ -3783,7 +3788,7 @@ function paintTower(){
  if(dec&&dec.date){const d=parse(dec.date.split("_")[0]);TRIP.date=d.toLocaleDateString("it-IT",{day:"2-digit",month:"short"}).toUpperCase()}
  const sb=$("spyBtn");if(sb){sb.hidden=!(s||isOwner);sb.parentNode.style.gridTemplateColumns=sb.hidden?"":"repeat(4,minmax(0,1fr))";if($("spyDlg").open)spyPaint()}
  if(!s&&!isOwner){t.hidden=true;return}
- t.hidden=false;$("towerB").innerHTML=spyHtml();
+ t.hidden=false;$("towerB").innerHTML=spyHtml();if($("heroWa"))$("heroWa").hidden=false;
 }
 
 // "Leggi sentiment dal gruppo": citazioni memorabili del gruppo WhatsApp (collezione citazioni, le sceglie chi organizza)
