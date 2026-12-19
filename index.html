@@ -143,6 +143,15 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:up .25s ease-out
 .sbody{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));flex:1 1 auto;min-height:0}
 html.locked,html.locked body{overflow:hidden;height:100%}
 @media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+.ostep{margin-top:22px}.ostep:first-child{margin-top:6px}
+.ostep h3{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.ostep h3 em{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:13px;display:grid;place-items:center}
+.ostep p.sub{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.ostep .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ostep .row2 .big,.ostep .row2 .btn{min-height:46px;font-size:15px}
+.ostep textarea{width:100%;font-size:15px;min-height:200px}
+.ostep pre{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--fill);border-radius:12px;padding:12px;margin:0}
+#orgBtn{margin-top:14px}
 .sfoot{flex:none;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:inherit}
 #passDlg .sbody{display:flex;align-items:center;justify-content:center;padding-bottom:10px}
 #passDlg{height:92dvh}
@@ -249,7 +258,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
   </div>
   <button type="button" class="big passbtn" id="myPass" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Scarica la tua carta d'imbarco</button>
   <div class="stat wed" style="margin-top:14px"><div class="day"><small>set</small><strong>23</strong></div><p><strong>Il matrimonio, tra <span id="hDays">–</span> giorni</strong>Giovedì 23 settembre 2027, ore 17, Rignano Flaminio. Il nubilato deve atterrare prima.</p></div>
-  <div class="tally" id="tally"></div>
+  <button type="button" class="big sec" id="orgBtn" hidden>Organizza il nubilato (solo per te)</button>
+<div class="tally" id="tally"></div>
  </div></div>
 </section>
 
@@ -386,7 +396,36 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
   <button type="button" class="danger big" id="eDel" style="margin-top:24px">Falla scendere dall'aereo</button>
  </form>
 </dialog>
-<dialog id="passDlg" class="sheet" aria-labelledby="passT">
+<dialog id="orgDlg" class="sheet" aria-labelledby="orgT">
+ <div class="shead"><span></span><b id="orgT">Organizza</b><button type="button" class="plain strong" id="orgClose">Fine</button></div>
+ <div class="sbody">
+  <div class="ostep">
+   <h3><em>1</em>Chi coinvolgere</h3>
+   <div class="chips" id="orgWho"></div>
+   <p class="sub" id="orgCount" style="margin-top:8px"></p>
+  </div>
+  <div class="ostep">
+   <h3><em>2</em>Crea il gruppo WhatsApp</h3>
+   <p class="sub">WhatsApp non permette di creare un gruppo da un link. Scarica i contatti e aggiungili alla Rubrica, poi su WhatsApp tocca Nuovo gruppo e scegli le persone.</p>
+   <div class="row2"><button type="button" class="big" id="orgVcf">Scarica contatti</button><button type="button" class="big sec" id="orgNums">Copia numeri</button></div>
+  </div>
+  <div class="ostep">
+   <h3><em>3</em>Messaggio di briefing</h3>
+   <p class="sub">Il primo messaggio per il gruppo: date preferite di Chiara e sondaggio. Puoi modificarlo qui prima di copiarlo.</p>
+   <textarea id="orgMsg" aria-label="Messaggio di briefing"></textarea>
+   <div class="row2"><button type="button" class="big" id="orgCopy">Copia messaggio</button><a class="btn sec big" id="orgWa" href="https://wa.me/" target="_blank" rel="noopener" style="text-decoration:none">Apri WhatsApp</a></div>
+  </div>
+  <div class="ostep">
+   <h3><em>4</em>Sondaggi nel gruppo</h3>
+   <p class="sub">Nel gruppo tocca + e poi Sondaggio. Copia la domanda e le opzioni da qui. Puoi permettere più risposte.</p>
+   <pre id="orgPoll1"></pre>
+   <button type="button" class="big sec" id="orgP1" style="margin-top:8px">Copia sondaggio date</button>
+   <pre id="orgPoll2" style="margin-top:14px"></pre>
+   <button type="button" class="big sec" id="orgP2" style="margin-top:8px">Copia sondaggio attività</button>
+  </div>
+ </div>
+</dialog>
+
  <div class="shead"><span></span><b id="passT">Carta d'imbarco</b><button type="button" class="plain strong" id="passClose">Fine</button></div>
  <div class="sbody">
   <img id="passImg" alt="Carta d'imbarco" style="display:block;margin:0 auto;max-width:100%;max-height:100%;border-radius:16px;object-fit:contain">
@@ -3121,7 +3160,48 @@ $("belt").onclick=()=>{
 };
 function closePic(){$("bigpic").classList.remove("on");if(!document.querySelector("dialog[open]"))document.documentElement.classList.remove("locked")}
 $("bigpicGo").onclick=closePic;$("bigpic").onclick=e=>{if(e.target.id==="bigpic")closePic()};
-const BRIEF_URL=location.origin+location.pathname+"#briefing";
+// organiser tools: WhatsApp group + briefing with the bride's preferred dates
+let orgWho="conf";
+const ACTS=["Weekend fuori città","Spa e relax","Cena e serata a ballare","Lancio in tandem col paracadute","Giornata al mare o al lago","Attività a sorpresa (decide chi organizza)"];
+function orgPeople(){const all=Object.entries(guests);return orgWho==="conf"?all.filter(([id])=>conf[id]).map(([,g])=>g):all.filter(([,g])=>g.rating&&g.rating!=="r4").map(([,g])=>g)}
+const rangeTxt=([a,b])=>a===b?fmtD(parse(a)):fmtD(parse(a))+" – "+fmtD(parse(b));
+function datePoll(){
+ let opts=ranges(pref).map(rangeTxt);
+ if(!opts.length){const d=parse(TODAY);d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));
+  while(opts.length<12&&ymd(d)<WED){const sun=new Date(d);sun.setDate(d.getDate()+1);if(!busy.has(ymd(d))&&!busy.has(ymd(sun)))opts.push("Weekend "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" – "+sun.toLocaleDateString("it-IT",{day:"numeric",month:"long"}));d.setDate(d.getDate()+7)}}
+ return pref.size&&ranges(pref).length?opts.slice(0,11).concat("Nessuna di queste date"):opts.slice(0,12);
+}
+function orgPaint(){
+ const nc=Object.keys(conf).filter(k=>guests[k]).length,nb=Object.values(guests).filter(g=>g.rating&&g.rating!=="r4").length;
+ $("orgWho").innerHTML=[["conf","Solo confermate",nc],["bordo","Tutte a bordo",nb]].map(([k,l,n])=>`<button type="button" class="chip" data-w="${k}" aria-pressed="${orgWho===k}">${l} · ${n}</button>`).join("");
+ const ppl=orgPeople(),noTel=ppl.filter(g=>!g.tel).length;
+ $("orgCount").textContent=ppl.length?(ppl.length===1?"1 persona":`${ppl.length} persone`)+(noTel?`, ${noTel} senza numero`:"")+(orgWho==="bordo"?". Escluse quelle che Chiara sta ancora annusando.":"."):(orgWho==="conf"?"Nessuna confermata per ora: conferma le persone dalla lista passeggeri, oppure scegli Tutte a bordo.":"Nessuna persona a bordo per ora.");
+ $("orgVcf").disabled=$("orgNums").disabled=!ppl.some(g=>g.tel);
+ const pr=ranges(pref),bz=ranges(busy),dp=datePoll();
+ $("orgMsg").value=["Benvenute a bordo del volo CP2710! ✈️","Siamo il gruppo per organizzare l'addio al nubilato di Chiara. Il matrimonio è il 23 settembre 2027, quindi il nubilato deve atterrare prima.","",
+  pr.length?"📅 Le date che Chiara preferisce:\n"+pr.map(r=>"• "+rangeTxt(r)).join("\n"):"📅 Chiara non ha ancora indicato date preferite.",
+  bz.length?"\n🚫 Quando Chiara non c'è:\n"+bz.map(r=>"• "+rangeTxt(r)).join("\n"):"",
+  "","Primo step: capire quando ci siete e cosa vi piacerebbe fare. Rispondete ai due sondaggi qui sotto, anche con più risposte. 🙏","","Destinazione: top secret 🤫"].filter((x,i,a)=>x!==""||a[i-1]!=="").join("\n");
+ $("orgPoll1").textContent="Quando ci sei?\n"+dp.map(o=>"• "+o).join("\n");
+ $("orgPoll2").textContent="Cosa ti piacerebbe fare?\n"+ACTS.map(o=>"• "+o).join("\n");
+ $("orgWa").href="https://wa.me/?text="+encodeURIComponent($("orgMsg").value);
+}
+async function copyTxt(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast(ok)}
+$("orgBtn").onclick=()=>{orgWho=Object.keys(conf).some(k=>guests[k])?"conf":"bordo";orgPaint();$("orgDlg").showModal()};
+$("orgClose").onclick=()=>$("orgDlg").close();
+$("orgWho").onclick=e=>{const b=e.target.closest("[data-w]");if(b){orgWho=b.dataset.w;orgPaint()}};
+$("orgMsg").oninput=()=>{$("orgWa").href="https://wa.me/?text="+encodeURIComponent($("orgMsg").value)};
+$("orgCopy").onclick=()=>copyTxt($("orgMsg").value,"Messaggio copiato: incollalo nel gruppo");
+$("orgP1").onclick=()=>copyTxt(datePoll().join("\n"),"Opzioni delle date copiate");
+$("orgP2").onclick=()=>copyTxt(ACTS.join("\n"),"Opzioni delle attività copiate");
+$("orgNums").onclick=()=>copyTxt(orgPeople().filter(g=>g.tel).map(g=>g.name+": "+g.tel).join("\n"),"Numeri copiati");
+$("orgVcf").onclick=async()=>{
+ const v=s=>String(s).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
+ const txt=orgPeople().filter(g=>g.tel).map(g=>["BEGIN:VCARD","VERSION:3.0","FN:"+v(g.name),"N:"+v(g.name)+";;;;","TEL;TYPE=CELL:"+g.tel,g.email?"EMAIL:"+v(g.email):"","NOTE:Nubilato di Chiara","END:VCARD"].filter(Boolean).join("\r\n")).join("\r\n");
+ const blob=new Blob([txt],{type:"text/vcard"});
+ try{if(downloads)await downloads.save({filename:"nubilato-passeggere.vcf",data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="nubilato-passeggere.vcf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){toast("Download non riuscito, usa Copia numeri")}
+};
+location.origin+location.pathname+"#briefing";
 
 function lock(on,msg){$("lock").hidden=!on;if(on){$("lockMsg").textContent=msg||(accessKey?"Password non valida, riprova.":"Inserisci la password che ti hanno dato per salire a bordo.");try{localStorage.removeItem("nubilato-k")}catch(e){}accessKey="";setTimeout(()=>$("pw").focus(),50)}}
 $("lockForm").onsubmit=e=>{e.preventDefault();const v=$("pw").value.trim();if(!v)return;try{localStorage.setItem("nubilato-k",v)}catch(err){}location.reload()};
@@ -3188,7 +3268,7 @@ try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStor
  if(!API){showWarn();return}
  if(!accessKey&&!adminKey){lock(true);return}
  const timer=setTimeout(()=>{if(!online){$("status").textContent="Sto ancora cercando di collegarmi…"}},10000);
- db=sheetDb(API);isOwner=!!adminKey;
+ db=sheetDb(API);isOwner=!!adminKey;$("orgBtn").hidden=!isOwner;
  confCol=db.collection("conferme");
  confCol.onSnapshot(snap=>{const c={};snap.docs.forEach(d=>{if(d.data().ok)c[d.id]=true});conf=c;render()},()=>{});
  col=db.collection("invitate");
