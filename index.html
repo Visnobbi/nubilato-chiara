@@ -27,7 +27,7 @@ header{padding-top:max(28px,env(safe-area-inset-top,0px))}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .hero p{margin:10px 0 0;color:var(--muted);font-size:17px}
 .art{width:clamp(92px,24vw,140px);height:auto}
-.photo{display:block;width:clamp(120px,34vw,230px);height:auto;aspect-ratio:800/993;object-fit:cover;border-radius:14px;background:var(--card)}
+.photo{display:block;width:clamp(120px,34vw,230px);height:auto;border-radius:14px;background:var(--card)}
 .avatar{aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 3px var(--blue),0 8px 24px rgba(0,0,0,.15)}
 .tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
 .tally div{background:transparent;border-radius:0;padding:12px 0;border-top:1px solid var(--line)}
@@ -210,7 +210,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
     <h1>Compila la lista d'imbarco</h1>
     <p>Ciao Chiara, l'aereo per il tuo addio al nubilato è pronto a partire ma manca la lista passeggeri!</p>
    </div>
-   <img class="art photo" src="chiara.jpg?v=3" alt="Chiara sulla porta dell'aereo prima del lancio" width="800" height="993">
+   <img class="art photo" id="chiaraPhoto" alt="Chiara" width="800" height="993">
   </div>
   <div id="warn" style="margin-top:16px"></div>
   <div class="card sendbox" id="sendBox" hidden>
@@ -3106,11 +3106,20 @@ document.querySelectorAll("dialog.sheet").forEach(d=>{
 // router
 const VIEWS=["home","aggiungi","passeggeri","date","briefing"];
 const tabs=[...document.querySelectorAll(".tabbar a")];
+// foto di Chiara: una diversa ogni volta che si apre la home
+const PHOTOS=[{src:"foto-lancio.jpg?v=4",w:800,h:993,alt:"Chiara sulla porta dell'aereo prima del lancio"},{src:"foto-partenone.jpg?v=4",w:960,h:720,alt:"Chiara al Partenone"},{src:"foto-usa.jpg?v=4",w:453,h:604,alt:"Chiara con la bandiera americana"}];
+function nextPhoto(){
+ let i=+(localStorage.getItem("nubilato-foto")||-1);i=(i+1)%PHOTOS.length;
+ try{localStorage.setItem("nubilato-foto",i)}catch(e){}
+ const p=PHOTOS[i],img=$("chiaraPhoto");
+ img.width=p.w;img.height=p.h;img.alt=p.alt;img.src=p.src;
+}
 function route(){
  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"home";
  VIEWS.forEach(id=>$(id).hidden=id!==v);
  tabs.forEach(t=>t.classList.toggle("on",t.dataset.t===v));
  scrollTo(0,0);
+ if(v==="home")nextPhoto();
  if(v==="date")requestAnimationFrame(()=>showMonth(mIdx,false));
  if(v==="briefing")captain();
 }
