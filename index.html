@@ -388,6 +388,8 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .paxtot b{display:block;font-size:22px;margin-top:2px}.paxtot #paxTot{font-size:34px}
 .paxtot .chev{color:#fff;opacity:.8}
 #tower{margin-top:14px}
+#towerB .spywrap{max-height:380px}
+#towerB .spystamp{white-space:nowrap;top:50%}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 .opt .rank{font-size:18px;flex:none}
 .facts{display:grid;gap:0;margin:16px 0 0;background:var(--fill);border-radius:16px;padding:2px 14px}
@@ -487,9 +489,8 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
   <a href="#passeggeri" class="paxtot"><span><small>Lista passeggeri</small><b><span id="paxTot">0</span> <span id="paxTotL">passeggere in lista</span></b></span><span class="chev">›</span></a>
   <div class="card tower" id="tower" hidden>
    <p class="sub" style="margin:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">Torre di controllo</p>
-   <h3 id="towerT"></h3>
-   <ul id="towerL"></ul>
-   <div id="towerD"></div>
+   <h3 style="margin-bottom:0">Scopri cosa sta succedendo</h3>
+   <div id="towerB"></div>
   </div>
   <div class="menu" style="margin-top:14px">
    <a href="#date" class="mi"><span class="mic" style="background:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Segna una data</b><small>Quando non ci sei o quando preferisci</small></span><span class="chev">›</span></a>
@@ -3684,17 +3685,21 @@ function onServer(j){srv=j;paintTower();if(isOwner&&$("orgDlg").open)orgPaint()}
 function spyStats(){if(srv.secret&&srv.secret.stats)return srv.secret.stats;if(!isOwner)return null;
  const R=orgData.risposte||{},I=orgData.idee||{};let votes=0;Object.values(I).forEach(d=>{const t=orgTally(d);votes+=t.yes+t.maybe+t.no});Object.values(R).forEach(r=>{if(r.dates&&r.dates.length)votes++});
  return {votes,comments:Object.keys(orgData.commenti||{}).length,guests:Object.values(R).filter(r=>r.rsvp!=="no").length,ideas:Object.keys(I).length}}
-function spyPaint(){const st=spyStats()||{votes:0,comments:0,guests:0,ideas:0},s=srv.secret||{};
+function spyPaint(){$("spyBody").innerHTML=spyHtml()}
+function spyHtml(){const st=spyStats()||{votes:0,comments:0,guests:0,ideas:0},s=srv.secret||{};
  const W="weekend segreto cena festa sorpresa barca spa sabato notte brindisi viaggio volo pista musica tramonto mare città hotel karaoke bollicine".split(" ");
  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const words=n=>Array.from({length:n},()=>W[Math.floor(rnd()*W.length)]).join(" ");
  const G=[["#2997ff","#5e5ce6"],["#ff9f0a","#ff375f"],["#30d158","#0a84ff"],["#bf5af2","#ff375f"],["#64d2ff","#5e5ce6"],["#ffd60a","#ff9f0a"]];
  const nI=Math.min(Math.max(st.ideas,1),6),nC=Math.min(st.comments,4);
- $("spyBody").innerHTML=`<p class="sub" style="margin:6px 0 14px">Le tue passeggere stanno organizzando qualcosa. Puoi vedere solo i numeri: il resto è top secret.</p>
+ const ev=(s.ev||[]).slice(0,5);
+ return `<p class="sub" style="margin:6px 0 14px">Le tue passeggere stanno organizzando qualcosa. Puoi vedere solo i numeri: il resto è top secret.</p>
   <div class="spystats"><div><b>${st.votes}</b><small>${st.votes===1?"voto":"voti"}</small></div><div><b>${st.comments}</b><small>${st.comments===1?"commento":"commenti"}</small></div><div><b>${st.guests}</b><small>${st.guests===1?"invitata a bordo":"invitate a bordo"}</small></div></div>
   ${s.date?`<div class="gban" style="margin-top:14px"><small>Data del nubilato</small><b>${esc(keyTxt(s.date))}</b></div>`:""}
   ${s.chosen?`<div class="gban" style="margin-top:10px"><small>Cosa farete</small><b>Abbiamo scelto cosa fare. Destinazione: TOP SECRET</b></div>`:""}
   <div class="spywrap" aria-hidden="true"><div class="spyblur">
-   <h3 class="gdh" style="margin-top:4px">Attività in gara</h3>
+   <h3 class="gdh" style="margin-top:4px">La pagina delle passeggere</h3>
+   ${Array.from({length:Math.max(ev.length,3)},()=>`<div class="cmt"><small>${words(2)}</small><p>${words(6)}</p></div>`).join("")}
+   <h3 class="gdh">Attività in gara</h3>
    ${Array.from({length:nI},(_,k)=>`<div class="spyrow"><i style="background:linear-gradient(135deg,${G[k%6][0]},${G[k%6][1]})"></i><span><b>${words(3)}</b><small>${words(5)}</small></span><em>💯 ${Math.floor(rnd()*6)}</em></div>`).join("")}
    <h3 class="gdh">Commenti</h3>
    ${Array.from({length:Math.max(nC,2)},()=>`<div class="cmt"><small>Una passeggera</small><p>${words(8)}</p></div>`).join("")}
@@ -3706,13 +3711,8 @@ function paintTower(){
  const dec=s||(isOwner?adminDec():null);
  if(dec&&dec.date){const d=parse(dec.date.split("_")[0]);TRIP.date=d.toLocaleDateString("it-IT",{day:"2-digit",month:"short"}).toUpperCase()}
  const sb=$("spyBtn");if(sb){sb.hidden=!(s||isOwner);sb.parentNode.style.gridTemplateColumns=sb.hidden?"":"repeat(4,minmax(0,1fr))";if($("spyDlg").open)spyPaint()}
- if(!s){t.hidden=true;return}
- t.hidden=false;
- const bar=w=>`<span class="bar" style="width:${w}px"></span>`,W=[64,92,48,110,76,58];
- $("towerT").textContent=s.n?"Le passeggere stanno organizzando qualcosa":"Ancora tutto tranquillo in cabina";
- $("towerL").innerHTML=s.ev.map((x,i)=>{const d=new Date(x.t),tm=isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-  return `<li><time>${tm}</time><span>${x.k==="idea"?"Nuova idea: ":x.k==="commento"?"Nuovo commento: ":x.k==="voto"?"Una passeggera ha votato ":"Una passeggera ha risposto "}${bar(W[i%W.length])}</span></li>`}).join("")||`<li>Le passeggere non hanno ancora iniziato.</li>`;
- $("towerD").innerHTML=(s.date?`<p class="dec"><span class="sub" style="font-size:13px">Data del nubilato</span><b>${esc(keyTxt(s.date))}</b></p>`:"")+(s.chosen?`<p class="dec"><b>Abbiamo scelto cosa fare.</b>Destinazione: ${bar(90)} TOP SECRET</p>`:"");
+ if(!s&&!isOwner){t.hidden=true;return}
+ t.hidden=false;$("towerB").innerHTML=spyHtml();
 }
 
 // pannello dell'organizzatrice
