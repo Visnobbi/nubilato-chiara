@@ -27,7 +27,7 @@ header{padding-top:max(28px,env(safe-area-inset-top,0px))}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .hero p{margin:10px 0 0;color:var(--muted);font-size:17px}
 .art{width:clamp(92px,24vw,140px);height:auto}
-.photo{display:block;width:clamp(130px,38vw,280px);height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:14px;background:var(--card)}
+.photo{display:block;width:clamp(120px,34vw,230px);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--card)}
 .avatar{aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 3px var(--blue),0 8px 24px rgba(0,0,0,.15)}
 .tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
 .tally div{background:transparent;border-radius:0;padding:12px 0;border-top:1px solid var(--line)}
@@ -120,7 +120,16 @@ section{scroll-margin-top:12px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:light-dark(rgba(29,29,31,.92),rgba(58,58,60,.95));color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:30;display:flex;align-items:center;gap:8px}
 .toast.on{opacity:1}
 .toast button{min-height:34px;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.2);font-size:15px;pointer-events:auto}
-dialog{border:0;border-radius:20px;padding:20px;width:min(480px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:92dvh;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.shead{display:grid;grid-template-columns:90px minmax(0,1fr) 90px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);flex:none}
+.shead b{text-align:center;font-size:17px;font-weight:600}
+.shead .plain{justify-self:start}.shead .strong{justify-self:end;font-weight:600}
+.sbody{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));flex:1 1 auto;min-height:0}
+html.locked,html.locked body{overflow:hidden;height:100%}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
 dialog::backdrop{background:rgba(0,0,0,.4)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
 .row .danger{grid-column:1/-1}
@@ -169,7 +178,6 @@ input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:27
 input[role=switch]:checked{background:var(--green)}
 input[role=switch]:checked::after{transform:translateX(20px)}
 .seat.ok::after{content:"✓";position:absolute;top:2px;right:5px;font-size:13px}
-#passDlg{width:min(420px,94vw)}
 .sendbox{margin-top:14px}
 .sendbox b{display:block;font-size:18px}
 .sendbox p{margin:4px 0 12px;color:var(--muted);font-size:15px}
@@ -202,7 +210,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
     <h1>Compila la lista d'imbarco</h1>
     <p>Ciao Chiara, l'aereo per il tuo addio al nubilato è pronto a partire ma manca la lista passeggeri!</p>
    </div>
-   <img class="art photo" src="chiara.jpg" alt="Chiara davanti al Partenone" width="960" height="720">
+   <img class="art photo" src="chiara.jpg?v=2" alt="Chiara davanti alla bandiera americana" width="453" height="604">
   </div>
   <div id="warn" style="margin-top:16px"></div>
   <div class="card sendbox" id="sendBox" hidden>
@@ -339,28 +347,29 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
  <a href="#date" data-t="date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Date</a>
 </nav>
 
-<dialog id="dlg">
- <form method="dialog" id="eForm">
-  <h2>Modifica</h2>
-  <label class="f" for="eName">Nome</label><input type="text" id="eName">
-  <label class="f" for="eTel">Telefono</label><input type="tel" id="eTel">
-  <label class="f" for="eMail">Email</label><input type="email" id="eMail">
-  <label class="f" for="eNote">Chi è</label><input type="text" id="eNote">
+<dialog id="dlg" class="sheet" aria-labelledby="dlgT">
+ <div class="shead"><button type="button" class="plain" id="eCancel">Annulla</button><b id="dlgT">Passeggera</b><button type="button" class="plain strong" id="eSave">Salva</button></div>
+ <form class="sbody" id="eForm" onsubmit="return false">
+  <div class="group-in">
+   <label class="f" for="eName">Nome</label><input type="text" id="eName">
+   <label class="f" for="eTel">Telefono</label><input type="tel" id="eTel">
+   <label class="f" for="eMail">Email</label><input type="email" id="eMail">
+   <label class="f" for="eNote">Chi è</label><input type="text" id="eNote">
+  </div>
   <label class="f">Quanto la vuoi a bordo?</label>
   <div class="chips" id="eRate"></div>
   <div id="eOwner" hidden class="confirm"><label for="eOk"><span><b>Confermata</b><small>Solo tu puoi confermare. Le confermate hanno la carta d'imbarco.</small></span><input type="checkbox" id="eOk" role="switch"></label></div>
   <button type="button" class="sec big" id="ePass" hidden style="margin-top:12px">Scarica carta d'imbarco</button>
-  <div class="row">
-   <button type="button" class="sec" id="eCancel">Annulla</button>
-   <button type="button" id="eSave">Salva</button>
-   <button type="button" class="danger" id="eDel">Falla scendere dall'aereo</button>
-  </div>
+  <button type="button" class="danger big" id="eDel" style="margin-top:24px">Falla scendere dall'aereo</button>
  </form>
 </dialog>
-<dialog id="passDlg">
- <img id="passImg" alt="Carta d'imbarco" style="width:100%;border-radius:16px;display:block">
- <p class="sub" style="margin:12px 0 0;text-align:center">Sull'iPhone tieni premuta l'immagine e scegli Salva in Foto.</p>
- <div class="row"><button type="button" class="sec" id="passClose">Chiudi</button><button type="button" id="passSave">Scarica</button></div>
+<dialog id="passDlg" class="sheet" aria-labelledby="passT">
+ <div class="shead"><span></span><b id="passT">Carta d'imbarco</b><button type="button" class="plain strong" id="passClose">Fine</button></div>
+ <div class="sbody">
+  <img id="passImg" alt="Carta d'imbarco" style="width:100%;border-radius:16px;display:block">
+  <p class="sub" style="margin:12px 0 0;text-align:center">Sull'iPhone tieni premuta l'immagine e scegli Salva in Foto.</p>
+  <button type="button" class="big" id="passSave" style="margin-top:12px">Scarica</button>
+ </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="cheer" id="cheer" role="dialog" aria-modal="true" aria-labelledby="cq"><div>
@@ -3088,6 +3097,12 @@ const BRIEF_URL=location.origin+location.pathname+"#briefing";
 
 function lock(on,msg){$("lock").hidden=!on;if(on){$("lockMsg").textContent=msg||(accessKey?"Password non valida, riprova.":"Inserisci la password che ti hanno dato per salire a bordo.");try{localStorage.removeItem("nubilato-k")}catch(e){}accessKey="";setTimeout(()=>$("pw").focus(),50)}}
 $("lockForm").onsubmit=e=>{e.preventDefault();const v=$("pw").value.trim();if(!v)return;try{localStorage.setItem("nubilato-k",v)}catch(err){}location.reload()};
+// lock page scroll while a sheet is open
+document.querySelectorAll("dialog.sheet").forEach(d=>{
+ const o=d.showModal.bind(d);d.showModal=()=>{document.documentElement.classList.add("locked");o();d.querySelector(".sbody").scrollTop=0};
+ d.addEventListener("close",()=>{if(!document.querySelector("dialog[open]"))document.documentElement.classList.remove("locked")});
+ d.addEventListener("click",e=>{if(e.target===d)d.close()});
+});
 // router
 const VIEWS=["home","aggiungi","passeggeri","date","briefing"];
 const tabs=[...document.querySelectorAll(".tabbar a")];
