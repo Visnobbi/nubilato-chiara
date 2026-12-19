@@ -339,11 +339,15 @@ div.opt{cursor:default}
 .stamp.s0{right:20px;color:#d70015;transform:rotate(12deg)}
 .stamp.s1{left:50%;top:auto;bottom:45%;transform:translateX(-50%);color:#b07a00}
 .card3.go2 .s2,.card3.go1 .s1,.card3.go0 .s0{opacity:1}
-.deckbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;flex:none}
-.dbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;min-height:70px;padding:8px 4px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.dbtn span{font-size:30px;line-height:1.1}
-.dbtn small{font-size:12px;font-weight:600}
-.dbtn:active{transform:scale(.95)}
+.deckbtns{display:flex;justify-content:center;align-items:flex-start;gap:14px;padding-top:12px;flex:none}
+.dbtn{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;color:var(--ink);border:0;padding:0;min-height:0;box-shadow:none}
+.dbtn span{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:32px;line-height:1}
+.dbtn small{font-size:11px;font-weight:600;color:var(--muted);max-width:84px;text-align:center}
+.dbtn.undo span{width:46px;height:46px;font-size:22px;color:#c99a00;margin-top:10px}
+.dbtn[disabled]{opacity:.35}
+.dbtn:active span{transform:scale(.92)}
+.c3info{position:absolute;right:16px;bottom:20px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.95);color:#111;font:700 18px Georgia,serif;display:grid;place-items:center;z-index:2}
+.c3body{padding-right:60px}
 .deckhint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0;flex:none}
 .ilist{display:grid;gap:10px;margin-top:16px}
 .irow{display:flex;gap:12px;align-items:center;background:var(--fill);border-radius:16px;padding:10px;cursor:pointer}
@@ -379,6 +383,7 @@ div.opt{cursor:default}
 .cmt small{font-size:12px;color:var(--muted);font-weight:600}
 .cmt p{margin:2px 0 0;font-size:15px}
 .gdform{display:grid;gap:8px;margin-top:12px}
+html.guest .toast{bottom:auto!important;top:calc(64px + env(safe-area-inset-top,0px))}
 .gbar.notabs{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
@@ -3389,7 +3394,7 @@ async function compressImg(file){
 function guestApp(){
  const GK=localStorage.getItem("nubilato-g")||"";
  let tok=localStorage.getItem("nubilato-gt")||"",st=null,editDates=false,sel=new Set(),busyNow=false,iType="",iImg="",gv="home",intro=false;
- let detailId=null;
+ let detailId=null,lastVote=null;
  const body=$("gBody");
  async function get(q){const r=await fetch(API+"?g="+encodeURIComponent(GK)+"&"+q+"&t0="+Date.now());return r.json()}
  async function post(b,quiet){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout"){logout();return null}
@@ -3470,8 +3475,8 @@ function guestApp(){
     ${opts.length?`<div class="gbar${voted?"":" notabs"}">${editing?`<button type="button" class="big" id="gSaveD" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button>`:`<button type="button" class="big sec" id="gEditD">Modifica le date</button>`}</div>`:""}`;
    } else if(gv==="vota"){
     const top=deck.slice(0,3);
-    h=deck.length?`<div class="deckwrap"><div class="deck" id="deck">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}<span class="c3more">Tocca per dettagli e domande</span></div><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
-      <div class="deckbtns">${[0,1,2].map(v=>`<button type="button" class="dbtn d${v}" data-v="${v}"><span>${VOTE(v).e}</span><small>${VOTE(v).t}</small></button>`).join("")}</div>
+    h=deck.length?`<div class="deckwrap"><div class="deck" id="deck">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}</div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli">i</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
+      <div class="deckbtns"><button type="button" class="dbtn undo" id="dUndo" ${lastVote?"":"disabled"} aria-label="Annulla l'ultimo voto"><span>↺</span><small>Annulla</small></button>${[0,1,2].map(v=>`<button type="button" class="dbtn d${v}" data-v="${v}"><span>${VOTE(v).e}</span><small>${VOTE(v).t}</small></button>`).join("")}</div>
       <p class="deckhint">${deck.length===1?"Ultima idea":deck.length+" idee da votare"} · scorri a destra 💯, a sinistra 🙅‍♀️, in su 🤔</p></div>`
      :`<div class="band"><div class="wrap"><h1 class="gt">${st.ideas.length?"Hai votato tutto!":"Ancora nessuna idea"}</h1><p class="lead">${st.ideas.length?"Ecco la classifica. Tocca un'idea per cambiare voto o fare una domanda.":closed?"":"Rompi il ghiaccio: proponi la prima!"}</p>
       <div class="ilist">${st.ideas.map(i=>`<div class="irow" data-open="${esc(i.id)}">${coverHtml(i,"irimg")}<div><b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}${tallyHtml(i)}</div><span class="myv">${i.own?"<small>Tua</small>":i.my>=0?VOTE(i.my).e:"›"}</span></div>`).join("")}</div>
@@ -3517,9 +3522,11 @@ function guestApp(){
   let locked=false;
   const decide=(card,v)=>{if(!card||locked)return;locked=true;const id=card.dataset.id;card.classList.add("go"+v);card.style.transition="transform .35s ease-out,opacity .35s";
    card.style.transform=v===1?"translateY(-130%)":`translateX(${v===2?140:-140}%) rotate(${v===2?18:-18}deg)`;card.style.opacity="0";
-   const i=st.ideas.find(x=>x.id===id);if(i){i.my=v;i[VOTE(v).k]++}
+   const i=st.ideas.find(x=>x.id===id);if(i){i.my=v;i[VOTE(v).k]++}lastVote=id;
    setTimeout(()=>{paint();post({a:"vote",idea:id,v},true).then(j=>{if(j&&gv==="vota"&&!dragging)paint()})},280)};
   deck.parentNode.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>decide(topCard(),+b.dataset.v));
+  deck.querySelectorAll("[data-info]").forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();openDetail(b.dataset.info)}});
+  $("dUndo").onclick=async()=>{if(!lastVote)return;const id=lastVote;lastVote=null;const i=st.ideas.find(x=>x.id===id);if(i){if(i.my>=0)i[VOTE(i.my).k]--;i.my=-1;st.ideas=[i,...st.ideas.filter(x=>x!==i)]}paint();await post({a:"vote",idea:id,v:-1},true)};
   const card=topCard();if(!card)return;
   let x0=0,y0=0,dx=0,dy=0,active=false;
   card.addEventListener("pointerdown",e=>{active=true;dragging=true;x0=e.clientX;y0=e.clientY;dx=dy=0;card.setPointerCapture(e.pointerId);card.style.transition="none"});
