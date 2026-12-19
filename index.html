@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chi salta con Chiara</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--fill:light-dark(#f2f2f7,#2c2c2e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#98989d);--line:light-dark(#d1d1d6,#38383a);
+--blue:light-dark(#007aff,#0a84ff);--pink:light-dark(#ff2d55,#ff375f);--orange:light-dark(#ff9500,#ff9f0a);--red:light-dark(#ff3b30,#ff453a);--gray:#8e8e93;--green:light-dark(#34c759,#30d158);
+--bar:light-dark(rgba(249,249,249,.94),rgba(22,22,24,.94))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
+.band{padding:28px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.05}
+h2{font-size:28px;line-height:1.1;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:16px}
+header{padding-top:max(28px,env(safe-area-inset-top,0px))}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:17px}
+.art{width:clamp(92px,24vw,140px);height:auto}
+.photo{display:block;width:clamp(130px,38vw,280px);height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:18px;border:4px solid var(--card);box-shadow:0 0 0 3px var(--blue),0 8px 24px rgba(0,0,0,.15)}
+.avatar{aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 3px var(--blue),0 8px 24px rgba(0,0,0,.15)}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.tally div{background:var(--card);border-radius:16px;padding:12px}
+.tally b{display:block;font-size:28px;font-weight:700;line-height:1;color:var(--c)}
+.tally span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.25}
+@media(max-width:480px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:18px;padding:18px}
+button,.btn{font:600 17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-height:50px;padding:12px 20px;border-radius:14px;border:0;cursor:pointer;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;transition:transform .1s,opacity .1s}
+button:active,.btn:active{transform:scale(.97);opacity:.85}
+button.sec{background:var(--fill);color:var(--blue)}
+button.plain{background:transparent;color:var(--blue);min-height:44px;padding:8px 10px}
+button.danger{background:var(--fill);color:var(--red)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-within,[role=tab]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.big{width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:light-dark(#e3e3e8,#1c1c1e);border-radius:12px;padding:3px;margin-bottom:14px}
+.seg button{min-height:40px;padding:6px 4px;border-radius:9px;background:transparent;color:var(--ink);font-size:15px;font-weight:500}
+.seg button[aria-selected=true]{background:light-dark(#fff,#636366);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.panel[hidden]{display:none}
+.panel p{margin:0 0 14px;color:var(--muted);font-size:16px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px 4px}
+input[type=text],input[type=tel],input[type=email],input[type=search],textarea{width:100%;font:17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:13px 14px;border-radius:12px;border:0;background:var(--fill);color:var(--ink);-webkit-appearance:none}
+textarea{min-height:120px;resize:vertical}
+ol.steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--fill);color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{background:var(--fill);color:var(--ink);border-radius:12px;min-height:52px;padding:8px 12px;font-size:15px;font-weight:500;line-height:1.2;text-align:left;justify-content:flex-start}
+.chip i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.chip[aria-pressed=true] i{background:#fff}
+.r1{--c:var(--pink)}.r2{--c:var(--blue)}.r3{--c:var(--orange)}.r4{--c:var(--gray)}.r0{--c:var(--muted)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:6px}
+.tools button{min-height:46px}
+.group{margin-top:22px}
+.group h3{display:flex;align-items:center;gap:8px;margin:0 0 8px 4px;font-size:13px;font-weight:600;color:var(--muted);text-transform:none}
+.group h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.rows{background:var(--card);border-radius:16px;overflow:hidden}
+.g{padding:14px 16px;border-top:1px solid var(--line)}
+.g:first-child{border-top:0}
+.g .top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.g .nm{font-weight:600}
+.g .ct{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.g .nt{font-size:15px;color:var(--muted);font-style:italic}
+.g .chips{margin-top:10px}
+.g .chip{min-height:46px;font-size:14px}
+.empty{text-align:center;padding:32px 16px;color:var(--muted);background:var(--card);border-radius:16px}
+.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.status{font-size:14px;color:var(--muted);margin-top:8px;min-height:20px}
+.warn{background:light-dark(#fff4e0,#3a2a10);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:30px;font-weight:700;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.wed{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.stat.wed .day{background:var(--pink);color:#fff;border-radius:14px;width:64px;text-align:center;padding:6px 0;line-height:1.1}
+.stat.wed .day small{display:block;font-size:12px;font-weight:600;text-transform:uppercase}
+.stat.wed .day strong{font-size:28px}
+.stat.wed p{margin:0;font-size:15px}.stat.wed p strong{display:block;font-size:17px}
+.calbox{background:var(--card);border-radius:18px;padding:14px 10px 10px}
+.calnav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:0 4px 8px}
+.calnav b{text-align:center;font-size:18px;text-transform:capitalize}
+.calnav button{min-height:44px;width:44px;padding:0;border-radius:50%;background:var(--fill);color:var(--blue);font-size:20px}
+.calnav button:disabled{opacity:.3}
+.months{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.months::-webkit-scrollbar{display:none}
+.mon{flex:0 0 100%;scroll-snap-align:start;padding:0 4px}
+.wk,.dy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{font-size:12px;font-weight:600;text-align:center;color:var(--muted);padding-bottom:4px}
+.dy button{min-height:44px;padding:0;border-radius:50%;aspect-ratio:1;max-height:48px;margin:auto;width:100%;max-width:48px;font-size:17px;font-weight:400;background:transparent;color:var(--ink)}
+.dy button.we{color:var(--muted)}
+.dy button.today{color:var(--blue);font-weight:700}
+.dy button.busy{background:var(--red);color:#fff;font-weight:600}
+.dy button.wed{background:var(--pink);color:#fff;font-weight:700}
+.dy button:disabled{opacity:.3;cursor:default}
+.dy button.wed:disabled{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:10px 6px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.busylist{margin-top:18px}
+.busylist .g{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.busylist .g span{font-weight:500}
+.busylist .g small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;position:relative}
+.tabbar a.on{color:var(--blue)}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:12px;font-weight:600;border-radius:10px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center}
+.badge:empty{display:none}
+section{scroll-margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:light-dark(rgba(29,29,31,.92),rgba(58,58,60,.95));color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:30;display:flex;align-items:center;gap:8px}
+.toast.on{opacity:1}
+.toast button{min-height:34px;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.2);font-size:15px;pointer-events:auto}
+.cheer{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;padding:0 12px;pointer-events:none;z-index:25}
+.cheer>div{pointer-events:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px 12px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.22);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,1.3,.4,1);cursor:pointer}
+.cheer.on>div{transform:none}
+.cheer q{display:block;font-size:19px;font-weight:600;line-height:1.3;quotes:"«" "»"}
+.cheer cite{display:block;margin-top:8px;font-style:normal;font-weight:600;color:var(--pink);font-size:15px}
+.cheer small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+dialog{border:0;border-radius:20px;padding:20px;width:min(480px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.row .danger{grid-column:1/-1}
+.view[hidden]{display:none}
+.navbar{position:sticky;top:0;z-index:10;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:90px minmax(0,1fr) 90px;align-items:center;min-height:52px;padding:max(0px,env(safe-area-inset-top,0px)) 8px 0}
+.navbar b{text-align:center;font-size:17px}
+.back{color:var(--blue);text-decoration:none;font-size:17px;min-height:44px;display:flex;align-items:center;padding-left:4px}
+.menu{background:var(--card);border-radius:18px;overflow:hidden;margin-top:22px}
+.mi{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:14px 16px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);min-height:76px}
+.mi:first-child{border-top:0}
+.mi:active{background:var(--fill)}
+.mic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.mic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mt b{display:block;font-size:18px;font-weight:600}
+.mt small{display:block;color:var(--muted);font-size:14px}
+.chev{color:var(--muted);font-size:26px;line-height:1}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plane{position:relative;margin:28px auto 10px;max-width:400px;background:var(--card);border-radius:200px 200px 46px 46px/260px 260px 46px 46px;padding:120px 22px 30px;box-shadow:0 1px 0 var(--line)}
+.plane::before,.plane::after{content:"";position:absolute;top:44%;width:min(26vw,120px);height:70px;background:light-dark(#e5e5ea,#2c2c2e);z-index:-1}
+.plane::before{right:100%;border-radius:60px 0 0 14px;transform:skewY(-18deg) translateX(14px)}
+.plane::after{left:100%;border-radius:0 60px 14px 0;transform:skewY(18deg) translateX(-14px)}
+.cockpit{position:absolute;top:48px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.cockpit i{width:34px;height:18px;border-radius:12px 12px 4px 4px;background:light-dark(#c7d7ea,#3a4a5c)}
+.cabin{border-top:1px solid var(--line)}
+.cls{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;font-weight:600;color:var(--c);margin:16px 0 10px;text-align:center}
+.cls::before,.cls::after{content:"";flex:1;height:1px;background:var(--line)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 26px minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:8px;align-items:end}
+.srow .rn{text-align:center;font-size:13px;color:var(--muted);align-self:center}
+.seat{min-height:58px;padding:6px 2px 4px;border-radius:12px 12px 8px 8px;background:var(--c);color:#fff;font-size:13px;font-weight:600;line-height:1.15;flex-direction:column;gap:0;border-bottom:5px solid rgba(0,0,0,.18);overflow:hidden}
+.seat span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat small{font-size:13px;opacity:.85;font-weight:500}
+.seat.free{background:var(--fill);color:var(--muted);border-bottom-color:var(--line)}
+.seat.dim{opacity:.25}
+.r1 .seat:not(.free){min-height:64px}
+.gate .g .chips{margin-top:10px}
+.pax-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:13px;color:var(--muted)}
+.pax-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.dy button.pref{background:var(--green);color:#fff;font-weight:600}
+.passbtn{background:var(--ink);color:var(--bg)}
+.passbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.confirm{margin-top:16px;background:var(--fill);border-radius:12px;padding:12px 14px}
+.confirm label{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.confirm small{display:block;color:var(--muted);font-size:13px}
+input[role=switch]{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:16px;background:light-dark(#e9e9eb,#39393d);position:relative;flex:none;cursor:pointer;transition:background .2s}
+input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+input[role=switch]:checked{background:var(--green)}
+input[role=switch]:checked::after{transform:translateX(20px)}
+.seat.ok::after{content:"✓";position:absolute;top:2px;right:5px;font-size:13px}
+#passDlg{width:min(420px,94vw)}
+.sendbox{margin-top:14px;border:2px solid var(--green)}
+.sendbox b{display:block;font-size:18px}
+.sendbox p{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.sendbox .hint{color:var(--ink);margin:10px 0 0}
+.imp{margin:14px 0 0}.imp summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:28px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="view" id="home">
+ <div class="band"><div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Compila la lista d'imbarco</h1>
+    <p>Ciao Chiara, l'aereo per il tuo addio al nubilato è pronto a partire ma manca la lista passeggeri!</p>
+   </div>
+   <img class="art photo" src="chiara.jpg" alt="Chiara davanti al Partenone" width="960" height="720">
+  </div>
+  <div id="warn" style="margin-top:16px"></div>
+  <div class="card sendbox" id="sendBox" hidden>
+   <b>Hai finito o vuoi fare il punto?</b>
+   <p>Le tue scelte sono salvate su questo telefono. Mandale a chi organizza con un tocco.</p>
+   <button type="button" class="big" id="sendCopy" style="background:var(--green)">Copia e manda su WhatsApp</button>
+   <p class="hint" id="sendHint" hidden>Copiato! Ora apri la chat su WhatsApp, tieni premuto nel campo del messaggio e scegli Incolla.</p>
+   <a class="btn sec big" id="sendWa" href="https://wa.me/" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none">Apri WhatsApp</a>
+  </div>
+  <div class="menu">
+   <a href="#aggiungi" class="mi"><span class="mic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 4-6 7-6s4 1 5 2M19 13v6M16 16h6"/></svg></span><span class="mt"><b>Aggiungi persona</b><small>Dalla rubrica, a mano o incollando una lista</small></span><span class="chev">›</span></a>
+   <a href="#passeggeri" class="mi"><span class="mic" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M7 4v9a2 2 0 0 0 2 2h7M7 15l-2 5M16 15l2 5M11 11h6"/></svg></span><span class="mt"><b>Lista passeggeri</b><small id="paxSub">Chi è a bordo e in quale classe</small></span><span class="chev">›</span></a>
+   <a href="#date" class="mi"><span class="mic" style="background:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Segna una data</b><small>Quando non ci sei o quando preferisci</small></span><span class="chev">›</span></a>
+  </div>
+  <button type="button" class="big passbtn" id="myPass" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Scarica la tua carta d'imbarco</button>
+  <div class="tally" id="tally"></div>
+  <div class="stat wed" style="margin-top:8px"><div class="day"><small>set</small><strong>23</strong></div><p><strong>Il matrimonio, tra <span id="hDays">–</span> giorni</strong>Giovedì 23 settembre 2027, ore 17, Rignano Flaminio. Il nubilato deve atterrare prima.</p></div>
+ </div></div>
+</section>
+
+<section class="view" id="aggiungi" hidden>
+ <div class="navbar"><a href="#" class="back">‹ Home</a><b>Aggiungi persona</b></div>
+ <div class="band"><div class="wrap">
+  <div class="seg" role="tablist" id="seg">
+   <button type="button" role="tab" aria-selected="true" data-p="pRubrica">Rubrica</button>
+   <button type="button" role="tab" aria-selected="false" data-p="pMano">A mano</button>
+   <button type="button" role="tab" aria-selected="false" data-p="pIncolla">Incolla</button>
+  </div>
+  <div class="card">
+   <div class="panel" id="pRubrica">
+    <p>Prendi una o più persone dai Contatti dell'iPhone e caricale tutte insieme.</p>
+    <label class="btn big" id="pickLbl">Scegli contatti
+     <input type="file" id="vcf" accept=".vcf,text/vcard,text/x-vcard,text/directory" multiple>
+    </label>
+    <button type="button" class="sec big" id="pickNative" hidden style="margin-top:8px">Apri la rubrica</button>
+    <ol class="steps">
+     <li><span>Apri l'app <b>Contatti</b>.</span></li>
+     <li><span>Per una persona aprila. Per tante insieme tocca con due dita e trascina sulla lista per selezionarle.</span></li>
+     <li><span>Tocca <b>Condividi</b> e poi <b>Salva su File</b>.</span></li>
+     <li><span>Torna qui, tocca <b>Scegli contatti</b> e prendi il file appena salvato.</span></li>
+    </ol>
+   </div>
+   <form class="panel" id="pMano" hidden autocomplete="on">
+    <p>Su Safari, tocca il nome: la tastiera può proporti di prenderlo dalla rubrica.</p>
+    <label class="f" for="fName">Nome</label>
+    <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Giulia Rossi">
+    <label class="f" for="fTel">Telefono</label>
+    <input type="tel" id="fTel" name="tel" autocomplete="tel" placeholder="+39 333 123 4567">
+    <label class="f" for="fNote">Chi è (facoltativo)</label>
+    <input type="text" id="fNote" name="note" placeholder="Amica del liceo, collega…">
+    <label class="f">Quanto la vuoi a bordo?</label>
+    <div class="chips" id="fRate"></div>
+    <button type="submit" class="big" style="margin-top:16px">Imbarcala</button>
+   </form>
+   <div class="panel" id="pIncolla" hidden>
+    <p>Hai già i nomi in una nota o in chat? Incollali, una persona per riga, anche con il numero.</p>
+    <textarea id="paste" placeholder="Marta Bianchi 333 111 2222&#10;Sara Verdi&#10;Elena 347 555 0000"></textarea>
+    <button type="button" class="big" id="pasteBtn" style="margin-top:12px">Imbarcale tutte</button>
+   </div>
+  </div>
+  <div class="status" id="status"></div>
+  <a href="#passeggeri" class="btn sec big" style="margin-top:8px;text-decoration:none">Vedi la lista passeggeri</a>
+ </div></div>
+</section>
+
+<section class="view" id="passeggeri" hidden>
+ <div class="navbar"><a href="#" class="back">‹ Home</a><b>Lista passeggeri</b></div>
+ <div class="band"><div class="wrap">
+  <div class="tools">
+   <input type="search" id="q" placeholder="Cerca un nome" aria-label="Cerca un nome">
+   <button type="button" class="sec" id="copy">Copia</button>
+  </div>
+  <details class="card imp" id="impBox" hidden><summary>Importa la lista mandata da Chiara</summary>
+   <p class="sub" style="margin-top:8px">Incolla qui tutto il messaggio che ti ha mandato su WhatsApp.</p>
+   <textarea id="impText" placeholder="Incolla il messaggio"></textarea>
+   <button type="button" class="big" id="impBtn" style="margin-top:10px">Importa</button>
+  </details>
+  <div id="gate"></div>
+  <div id="list"></div>
+  <a href="#aggiungi" class="btn big" style="margin-top:16px;text-decoration:none">Aggiungi persona</a>
+ </div></div>
+</section>
+
+<section class="view" id="date" hidden>
+ <div class="navbar"><a href="#" class="back">‹ Home</a><b>Segna una data</b></div>
+ <div class="band"><div class="wrap">
+  <p class="sub">Scegli cosa segnare, poi tocca i giorni. Tocca di nuovo per toglierli.</p>
+  <div class="seg two" role="tablist" id="mode">
+   <button type="button" role="tab" aria-selected="true" data-m="busy">Non ci sono</button>
+   <button type="button" role="tab" aria-selected="false" data-m="pref">Preferita</button>
+  </div>
+  <div class="calbox">
+   <div class="calnav">
+    <button type="button" id="prevM" aria-label="Mese precedente">‹</button>
+    <b id="mName"></b>
+    <button type="button" id="nextM" aria-label="Mese successivo">›</button>
+   </div>
+   <div class="months" id="months" tabindex="0" aria-label="Calendario"></div>
+   <div class="legend"><span><i style="background:var(--red)"></i>Non ci sono</span><span><i style="background:var(--green)"></i>Preferita</span><span><i style="background:var(--pink)"></i>Matrimonio</span></div>
+  </div>
+  <div class="stats" style="margin-top:14px">
+   <div class="stat"><b id="cDays">–</b><span>giorni al matrimonio</span></div>
+   <div class="stat"><b id="cFree">–</b><span>weekend liberi prima</span></div>
+  </div>
+  <div id="busyList"></div>
+  <div class="status" id="calStatus"></div>
+ </div></div>
+</section>
+<footer>Tutto si salva da solo e chi organizza lo vede subito.</footer>
+
+<nav class="tabbar" aria-label="Sezioni">
+ <a href="#" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5"/></svg>Home</a>
+ <a href="#aggiungi" data-t="aggiungi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Aggiungi</a>
+ <a href="#passeggeri" data-t="passeggeri"><svg viewBox="0 0 24 24"><path d="M7 4v9a2 2 0 0 0 2 2h7M7 15l-2 5M16 15l2 5M11 11h6"/></svg>Passeggeri<span class="badge" id="badge"></span></a>
+ <a href="#date" data-t="date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Date</a>
+</nav>
+
+<dialog id="dlg">
+ <form method="dialog" id="eForm">
+  <h2>Modifica</h2>
+  <label class="f" for="eName">Nome</label><input type="text" id="eName">
+  <label class="f" for="eTel">Telefono</label><input type="tel" id="eTel">
+  <label class="f" for="eMail">Email</label><input type="email" id="eMail">
+  <label class="f" for="eNote">Chi è</label><input type="text" id="eNote">
+  <label class="f">Quanto la vuoi a bordo?</label>
+  <div class="chips" id="eRate"></div>
+  <div id="eOwner" hidden class="confirm"><label for="eOk"><span><b>Confermata</b><small>Solo tu puoi confermare. Le confermate hanno la carta d'imbarco.</small></span><input type="checkbox" id="eOk" role="switch"></label></div>
+  <button type="button" class="sec big" id="ePass" hidden style="margin-top:12px">Scarica carta d'imbarco</button>
+  <div class="row">
+   <button type="button" class="sec" id="eCancel">Annulla</button>
+   <button type="button" id="eSave">Salva</button>
+   <button type="button" class="danger" id="eDel">Falla scendere dall'aereo</button>
+  </div>
+ </form>
+</dialog>
+<dialog id="passDlg">
+ <img id="passImg" alt="Carta d'imbarco" style="width:100%;border-radius:16px;display:block">
+ <p class="sub" style="margin:12px 0 0;text-align:center">Sull'iPhone tieni premuta l'immagine e scegli Salva in Foto.</p>
+ <div class="row"><button type="button" class="sec" id="passClose">Chiudi</button><button type="button" id="passSave">Scarica</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="cheer" id="cheer" aria-live="polite"><div id="cheerIn" role="button" tabindex="0" aria-label="Chiudi"><q id="cq"></q><cite id="cw"></cite><small>Citazioni inventate, con tanto affetto</small></div></div>
+
+<script>
+{
+const RATES=[
+ {id:"r1",label:"Senza di lei non si decolla",short:"Non si decolla senza"},
+ {id:"r2",label:"La voglio in tandem",short:"In tandem"},
+ {id:"r3",label:"Se sale a bordo, che bello",short:"Se salgono, bello"},
+ {id:"r4",label:"La sto ancora annusando",short:"Da annusare"}
+];
+const QUOTES=[
+ ["Valeria Marini","Stellare! {n} a 4000 metri è proprio stellare, amore!"],
+ ["Valeria Marini","Bellissima scelta, bellissima! Tu sei una stella e lei pure."],
+ ["Lory Del Santo","Darling, {n} è molto glamour. Anche col casco. It's perfect."],
+ ["Lory Del Santo","Una vera lady sceglie chi portare in volo con classe. Brava."],
+ ["Giucas Casella","Quando batto le mani… {n} sarà già con il paracadute addosso!"],
+ ["Giucas Casella","Ora il tuo dito non si stacca più dallo schermo: imbarcane un'altra!"],
+ ["Divino Otelma","Il Divino lo aveva previsto: {n} ci sarà. I venti in quota approvano."],
+ ["Divino Otelma","Gli astri parlano chiaro: atterraggio perfetto, festa leggendaria."],
+ ["Barbara d'Urso","Con il cuore! {n} è a bordo. Ciao, un bacio!"],
+ ["Barbara d'Urso","Notizia in esclusiva: la sposa ha appena scelto un'altra compagna di lancio!"],
+ ["Cristiano Malgioglio","Tesoro, {n} è un'icona. Mi è venuto il batticuore, e ancora non ho saltato."],
+ ["Wanna Marchi","{n} è a bordo. D'accordo?! D'accordooo?!"],
+ ["Tina Cipollari","Mmh… {n}. Vabbè, per stavolta sale. Ma il paracadute se lo porta lei."],
+ ["Mara Venier","Ammazza che lista che stai a fa'! Brava, tesoro, pure il cane approva."],
+ ["Alba Parietti","Un lancio senza {n}? Impossibile, non esiste proprio."],
+ ["Flavia Vento","In un acquario non ci entro più, ma in aereo con {n} salgo subito!"],
+ ["Flavia Vento","Le amiche vere sono come i cani: fedeli, affettuose, e meritano il biscottino."]
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS="nubilato-invitate-v1",LSC="nubilato-calendario-v1";
+let guests={},db=null,col=null,online=false,readOnly=false,isOwner=false,conf={},confCol=null,downloads=null,seatOf={};
+let fRate="r2",eRate="",editId=null;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function toast(m,undo){const t=$("toast");t.textContent=m;if(undo){const u=document.createElement("button");u.textContent="Annulla";u.onclick=()=>{undo();t.classList.remove("on")};t.append(u)}t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),undo?5000:2600)}
+let qi=Math.floor(Math.random()*QUOTES.length);
+function cheer(name){
+ qi=(qi+1+Math.floor(Math.random()*(QUOTES.length-1)))%QUOTES.length;
+ const [who,line]=QUOTES[qi];
+ $("cq").textContent=line.replace("{n}",name||"lei");$("cw").textContent=who;
+ const c=$("cheer");c.classList.add("on");clearTimeout(cheer.t);cheer.t=setTimeout(()=>c.classList.remove("on"),5500);
+}
+$("cheerIn").onclick=()=>$("cheer").classList.remove("on");
+$("cheerIn").onkeydown=e=>{if(e.key==="Enter"||e.key===" ")$("cheer").classList.remove("on")};
+
+const normTel=t=>String(t||"").replace(/[^\d+]/g,"").replace(/^0039/,"+39").replace(/^(?!\+)(3\d{8,9})$/,"+39$1");
+const newId=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+function chips(el,cur,onPick){
+ el.innerHTML=RATES.map(r=>`<button type="button" class="chip ${r.id}" data-r="${r.id}" aria-pressed="${r.id===cur}"><i></i>${r.label}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;onPick(b.dataset.r);el.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===b.dataset.r))};
+}
+chips($("fRate"),fRate,r=>fRate=r);
+
+// segmented control
+$("seg").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;
+ $("seg").querySelectorAll("[data-p]").forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$(x.dataset.p).hidden=!on});
+};
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(guests))}catch(e){}}
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){return {}}}
+
+async function put(id,data){
+ guests[id]=data;render();
+ if(online&&!readOnly){
+  try{await col.doc(id).set(data)}catch(e){
+   toast("Non sono riuscita a salvare, riprova tra poco");
+  }
+ } else saveLocal();
+}
+async function del(id){
+ delete guests[id];render();
+ if(online&&!readOnly){try{await col.doc(id).delete()}catch(e){toast("Non sono riuscita a togliere, riprova")}}
+ else saveLocal();
+}
+function exists(tel,name){
+ const n=normTel(tel),nm=String(name||"").trim().toLowerCase();
+ return Object.values(guests).some(g=>(n&&normTel(g.tel)===n)||(!n&&nm&&g.name.trim().toLowerCase()===nm));
+}
+async function addMany(list,rating){
+ let added=0,dup=0,firstName="";
+ for(const c of list){
+  if(!c.name&&!c.tel)continue;
+  if(exists(c.tel,c.name)){dup++;continue}
+  await put(newId(),{name:(c.name||c.tel).slice(0,120),tel:(c.tel||"").slice(0,40),email:(c.email||"").slice(0,120),note:(c.note||"").slice(0,200),rating:rating||"",added:Date.now()});
+  if(!added)firstName=c.name||c.tel;added++;
+ }
+ if(added){cheer(added===1?firstName:`${added} nuove passeggere`);if(dup)toast(`${dup} già in lista`)}
+ else toast(dup?`${dup===1?"È":"Sono"} già in lista`:"Nessuna nuova");
+ return added;
+}
+const goTo=id=>{location.hash=id==="home"?"":id};
+
+// vCard
+function parseVcf(text){
+ const out=[];
+ text=text.replace(/\r?\n[ \t]/g,"");
+ const un=v=>v.replace(/\\n/gi," ").replace(/\\([,;\\])/g,"$1").trim();
+ for(const block of text.split(/BEGIN:VCARD/i).slice(1)){
+  const c={name:"",tel:"",email:""};let n="",mob=false;
+  for(const line of block.split(/\r?\n/)){
+   const m=line.match(/^(?:[\w-]+\.)?(FN|N|TEL|EMAIL|ORG)(;[^:]*)?:(.*)$/i);if(!m)continue;
+   const k=m[1].toUpperCase(),p=(m[2]||"").toUpperCase();let v=m[3];
+   if(/QUOTED-PRINTABLE/.test(p)){try{v=decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,"%$1"))}catch(e){}}
+   if(k==="FN"&&!c.name)c.name=un(v);
+   else if(k==="N"&&!n){const [last,first]=v.split(";");n=un([first,last].filter(Boolean).join(" "))}
+   else if(k==="TEL"){const t=un(v).replace(/^tel:/i,""),isM=/CELL|IPHONE|MOBILE/.test(p);if(!c.tel||(isM&&!mob)){c.tel=t;mob=isM}}
+   else if(k==="EMAIL"&&!c.email)c.email=un(v);
+   else if(k==="ORG"&&!n)n=un(v.split(";")[0]);
+  }
+  if(!c.name)c.name=n;
+  out.push(c);
+ }
+ return out;
+}
+$("vcf").onchange=async e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ let all=[];
+ for(const f of files){try{all=all.concat(parseVcf(await f.text()))}catch(err){}}
+ e.target.value="";
+ if(!all.length){toast("Non ho trovato contatti in quel file");return}
+ if(await addMany(all,""))setTimeout(()=>goTo("passeggeri"),900);
+};
+if("contacts" in navigator&&"select" in navigator.contacts){
+ $("pickNative").hidden=false;
+ $("pickNative").onclick=async()=>{
+  try{const r=await navigator.contacts.select(["name","tel","email"],{multiple:true});
+   await addMany(r.map(c=>({name:(c.name||[])[0]||"",tel:(c.tel||[])[0]||"",email:(c.email||[])[0]||""})),"");
+  }catch(e){toast("La rubrica non si apre qui: usa Scegli contatti")}
+ };
+}
+$("pMano").onsubmit=async e=>{
+ e.preventDefault();
+ const name=$("fName").value.trim(),tel=$("fTel").value.trim();
+ if(!name){$("fName").focus();return}
+ if(await addMany([{name,tel,note:$("fNote").value.trim()}],fRate)){$("pMano").reset();$("fName").blur()}
+};
+$("pasteBtn").onclick=async()=>{
+ const lines=$("paste").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
+ const list=lines.map(l=>{const m=l.match(/(\+?\d[\d\s().\/-]{6,}\d)/);const tel=m?m[1].trim():"";const name=l.replace(m?m[1]:"","").replace(/[\s,;:–—-]+$/,"").replace(/^[\s,;:–—•*-]+/,"").trim();return {name:name||tel,tel}});
+ if(!list.length){$("paste").focus();return}
+ if(await addMany(list,"")){$("paste").value="";setTimeout(()=>goTo("passeggeri"),900)}
+};
+
+// list
+function row(id,g){
+ const r=RATES.find(x=>x.id===g.rating);
+ const contact=[g.tel,g.email].filter(Boolean).map(esc).join(" · ");
+ return `<div class="g" data-id="${esc(id)}">
+  <div class="top"><div><div class="nm">${esc(g.name)}</div>${contact?`<div class="ct">${contact}</div>`:""}${g.note?`<div class="nt">${esc(g.note)}</div>`:""}</div>
+  <button type="button" class="plain" data-edit aria-label="Modifica ${esc(g.name)}">Modifica</button></div>
+  ${r?"":`<div class="chips">${RATES.map(x=>`<button type="button" class="chip ${x.id}" data-set="${x.id}" aria-pressed="false"><i></i>${x.label}</button>`).join("")}</div>`}
+ </div>`;
+}
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ const all=Object.entries(guests).sort((a,b)=>(a[1].added||0)-(b[1].added||0)||a[1].name.localeCompare(b[1].name,"it"));
+ const hit=g=>!q||(g.name+" "+(g.note||"")+" "+(g.tel||"")).toLowerCase().includes(q);
+ $("tally").innerHTML=RATES.map(r=>`<div class="${r.id}"><b>${all.filter(([,g])=>g.rating===r.id).length}</b><span>${r.short}</span></div>`).join("");
+ $("badge").textContent=all.length||"";
+ const seated=all.filter(([,g])=>g.rating).length,gate=all.length-seated;
+ $("paxSub").textContent=all.length?`${seated} a bordo`+(gate?`, ${gate} al gate`:""):"Chi è a bordo e in quale classe";
+ const gateRows=all.filter(([,g])=>!g.rating&&hit(g));
+ $("gate").innerHTML=gateRows.length?`<div class="group r0 gate" style="margin-top:14px"><h3><i style="background:var(--orange)"></i>Al gate: tocca quanto la vuoi a bordo · ${gateRows.length}</h3><div class="rows">${gateRows.map(([id,g])=>row(id,g)).join("")}</div></div>`:"";
+ if(!all.length){$("list").innerHTML=`<div class="empty" style="margin-top:14px"><b>L'aereo è ancora vuoto</b>Nessuna passeggera a bordo per ora.</div>`;return}
+ let rn=0;seatOf={};
+ const cabin=RATES.map(r=>{
+  const items=all.filter(([,g])=>g.rating===r.id);
+  const n=Math.max(4,Math.ceil(items.length/4)*4);
+  const seats=Array.from({length:n},(_,i)=>{const it=items[i];if(!it)return `<button type="button" class="seat free" data-add aria-label="Posto libero, aggiungi persona"><span>+</span></button>`;
+   const [id,g]=it,first=g.name.split(/\s+/)[0];return `<button type="button" class="seat${hit(g)?"":" dim"}${conf[id]?" ok":""}" data-seat="${esc(id)}" aria-label="${esc(g.name)}, ${r.label}${conf[id]?", confermata":""}"><span>${esc(first)}</span></button>`});
+  items.forEach(([id],i)=>seatOf[id]=(rn+1+Math.floor(i/4))+"ABCD"[i%4]);
+  let rows="";for(let i=0;i<n;i+=4){rn++;rows+=`<div class="srow">${seats[i]}${seats[i+1]}<span class="rn">${rn}</span>${seats[i+2]}${seats[i+3]}</div>`}
+  return `<div class="${r.id}"><div class="cls">${r.label} · ${items.length}</div>${rows}</div>`;
+ }).join("");
+ $("list").innerHTML=`<div class="plane"><div class="cockpit"><i></i><i></i></div><div class="cabin">${cabin}</div></div><div class="pax-legend">${RATES.map(r=>`<span class="${r.id}"><i></i>${r.short}</span>`).join("")}</div>`;
+}
+$("list").onclick=e=>{
+ const s=e.target.closest("[data-seat]");if(s){openEdit(s.dataset.seat);return}
+ if(e.target.closest("[data-add]"))goTo("aggiungi");
+};
+$("q").oninput=render;
+$("gate").onclick=e=>{
+ const c=e.target.closest(".g");if(!c)return;const id=c.dataset.id,g=guests[id];if(!g)return;
+ const s=e.target.closest("[data-set]");
+ if(s){put(id,{...g,rating:s.dataset.set});toast(`${g.name}: ${RATES.find(r=>r.id===s.dataset.set).label.toLowerCase()}`);return}
+ if(e.target.closest("[data-edit]"))openEdit(id);
+};
+function openEdit(id){
+ const g=guests[id];editId=id;eRate=g.rating||"";
+ $("eName").value=g.name;$("eTel").value=g.tel||"";$("eMail").value=g.email||"";$("eNote").value=g.note||"";
+ chips($("eRate"),eRate,r=>eRate=r);
+ $("eOwner").hidden=!isOwner;$("eOk").checked=!!conf[id];
+ $("ePass").hidden=!conf[id];
+ $("dlg").showModal();
+}
+$("eCancel").onclick=()=>$("dlg").close();
+$("eSave").onclick=()=>{const g=guests[editId];if(!g)return;
+ put(editId,{...g,name:$("eName").value.trim()||g.name,tel:$("eTel").value.trim(),email:$("eMail").value.trim(),note:$("eNote").value.trim(),rating:eRate});$("dlg").close()};
+$("eDel").onclick=()=>{const id=editId,g=guests[id];if(!g)return;del(id);$("dlg").close();toast(`${g.name} è scesa dall'aereo.`,()=>put(id,g))};
+$("copy").onclick=async()=>{
+ const all=Object.values(guests);
+ const txt=[{id:"",label:"Al gate"},...RATES].map(r=>{const it=all.filter(g=>(g.rating||"")===r.id).sort((a,b)=>a.name.localeCompare(b.name,"it"));return it.length?`${r.label} (${it.length})\n`+it.map(g=>"- "+g.name+(g.tel?" "+g.tel:"")+(g.note?" ("+g.note+")":"")).join("\n"):""}).filter(Boolean).join("\n\n");
+ try{await navigator.clipboard.writeText(txt||"Lista vuota");toast("Lista d'imbarco copiata")}catch(e){toast("Copia non riuscita")}
+};
+addEventListener("claude:export",e=>e.detail.setRows("#list",Object.values(guests).map(g=>({Nome:g.name,Telefono:g.tel||"",Email:g.email||"",Chi:g.note||"",Partecipazione:(RATES.find(r=>r.id===g.rating)||{label:"Al gate"}).label}))));
+
+function showWarn(){
+ $("warn").innerHTML=readOnly?`<div class="warn">Puoi vedere la lista ma non modificarla: chiedi a chi te l'ha mandata di darti accesso come Editor.</div>`:
+  "";showModes();
+}
+
+// calendar
+const WED="2027-09-23",WEDD=new Date(2027,8,23);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+let busy=new Set(),pref=new Set(),mode="busy",calDoc=null,calSaving=false,calQueued=false,mIdx=0;
+try{const o=JSON.parse(localStorage.getItem(LSC)||"[]");(Array.isArray(o)?o:o.days||[]).forEach(x=>busy.add(x));(o.pref||[]).forEach(x=>pref.add(x))}catch(e){}
+const now=new Date(),TODAY=ymd(now);
+const MONTHS=[];for(let m=new Date(now.getFullYear(),now.getMonth(),1);m<=WEDD;m=new Date(m.getFullYear(),m.getMonth()+1,1))MONTHS.push(m);
+$("months").innerHTML=MONTHS.map(m=>{
+ const lead=(m.getDay()+6)%7,n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+ let cells="<span></span>".repeat(lead);
+ for(let i=1;i<=n;i++){
+  const d=new Date(m.getFullYear(),m.getMonth(),i),k=ymd(d),we=d.getDay()===0||d.getDay()===6;
+  const dis=k<TODAY||k>=WED;
+  cells+=`<button type="button" data-d="${k}" class="${we?"we":""}${k===TODAY?" today":""}${k===WED?" wed":""}" ${dis?"disabled":""}>${i}</button>`;
+ }
+ return `<div class="mon"><div class="wk"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div><div class="dy">${cells}</div></div>`;
+}).join("");
+const fmtD=d=>d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"long"});
+function ranges(set){
+ const ks=[...set].filter(k=>k>=TODAY&&k<WED).sort(),out=[];
+ for(const k of ks){const last=out[out.length-1];if(last){const nx=parse(last[1]);nx.setDate(nx.getDate()+1);if(ymd(nx)===k){last[1]=k;continue}}out.push([k,k])}
+ return out;
+}
+function paintCal(){
+ $("months").querySelectorAll("[data-d]").forEach(b=>{const k=b.dataset.d,on=busy.has(k),pf=pref.has(k);b.classList.toggle("busy",on);b.classList.toggle("pref",pf);b.setAttribute("aria-pressed",on||pf);
+  b.setAttribute("aria-label",fmtD(parse(k))+(k===WED?", matrimonio":on?", non ci sono":pf?", preferita":""))});
+ const days=Math.round((WEDD-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ $("cDays").textContent=days>0?days:"Oggi";$("hDays").textContent=days>0?days:"0";
+ let free=0;
+ for(let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d<WEDD;d.setDate(d.getDate()+1)){
+  if(d.getDay()===6){const sun=new Date(d);sun.setDate(d.getDate()+1);if(!busy.has(ymd(d))&&!busy.has(ymd(sun)))free++}
+ }
+ $("cFree").textContent=free;
+ const block=(kind,title,color)=>{const rs=ranges(kind==="busy"?busy:pref);if(!rs.length)return"";
+  return `<div class="group"><h3><i style="background:${color}"></i>${title} · ${rs.length}</h3><div class="rows">${rs.map(([a,b])=>{const n=Math.round((parse(b)-parse(a))/864e5)+1;
+  return `<div class="g"><span>${a===b?fmtD(parse(a)):fmtD(parse(a))+" – "+fmtD(parse(b))}<small>${n===1?"1 giorno":n+" giorni"}</small></span><button type="button" class="plain" data-k="${kind}" data-from="${a}" data-to="${b}">Togli</button></div>`}).join("")}</div></div>`};
+ const html=block("pref","Date preferite","var(--green)")+block("busy","Quando non ci sei","var(--red)");
+ $("busyList").innerHTML=html||`<div class="empty" style="margin-top:14px">Nessuna data segnata. Scegli "Non ci sono" o "Preferita" e tocca i giorni.</div>`;
+}
+function showMonth(i,smooth){
+ mIdx=Math.max(0,Math.min(MONTHS.length-1,i));
+ const el=$("months");if(!el.clientWidth)return setName();el.scrollTo({left:mIdx*el.clientWidth,behavior:smooth&&!reduce?"smooth":"auto"});
+ setName();
+}
+function setName(){$("mName").textContent=MONTHS[mIdx].toLocaleDateString("it-IT",{month:"long",year:"numeric"});$("prevM").disabled=mIdx===0;$("nextM").disabled=mIdx===MONTHS.length-1}
+$("prevM").onclick=()=>showMonth(mIdx-1,true);
+$("nextM").onclick=()=>showMonth(mIdx+1,true);
+$("months").onkeydown=e=>{if(e.key==="ArrowLeft"){e.preventDefault();showMonth(mIdx-1,true)}if(e.key==="ArrowRight"){e.preventDefault();showMonth(mIdx+1,true)}};
+let st;$("months").addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const el=$("months");if(!el.clientWidth)return;const i=Math.round(el.scrollLeft/el.clientWidth);if(i!==mIdx){mIdx=i;setName()}},80)},{passive:true});
+const ro=new ResizeObserver(()=>showMonth(mIdx,false));ro.observe($("months"));
+async function saveCal(){
+ try{localStorage.setItem(LSC,JSON.stringify({days:[...busy],pref:[...pref]}))}catch(e){}
+ if(!calDoc||readOnly)return;
+ if(calSaving){calQueued=true;return}
+ calSaving=true;$("calStatus").textContent="";
+ try{await calDoc.set({days:[...busy].sort(),pref:[...pref].sort()})}catch(e){if(e&&e.code==="invalid_argument"){goLocal()}else $("calStatus").textContent="Non sono riuscita a salvare il calendario, riprova tra poco."}
+ calSaving=false;if(calQueued){calQueued=false;saveCal()}
+}
+$("months").onclick=e=>{
+ const b=e.target.closest("[data-d]");if(!b||b.disabled)return;
+ const k=b.dataset.d,set=mode==="busy"?busy:pref,other=mode==="busy"?pref:busy;
+ if(set.has(k))set.delete(k);else{set.add(k);other.delete(k)}
+ paintCal();saveCal();
+};
+$("busyList").onclick=e=>{
+ const b=e.target.closest("[data-from]");if(!b)return;
+ const set=b.dataset.k==="busy"?busy:pref,removed=[];
+ for(let d=parse(b.dataset.from);ymd(d)<=b.dataset.to;d.setDate(d.getDate()+1)){if(set.delete(ymd(d)))removed.push(ymd(d))}
+ paintCal();saveCal();toast("Date tolte",()=>{removed.forEach(k=>set.add(k));paintCal();saveCal()});
+};
+$("mode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;$("mode").querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-selected",x===b))};
+paintCal();setName();
+
+
+// confirmations (owner only)
+$("eOk").onchange=async()=>{
+ const id=editId,on=$("eOk").checked;if(!confCol)return;
+ conf[id]=on;if(!on)delete conf[id];$("ePass").hidden=!on;render();
+ try{on?await confCol.doc(id).set({ok:true,at:Date.now()}):await confCol.doc(id).delete()}catch(e){toast(e&&e.code==="forbidden"?"Chiave organizzatrice non valida":"Conferma non salvata, riprova");$("eOk").checked=!on;if(on)delete conf[id];else conf[id]=true;render()}
+};
+// boarding pass
+function hash(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function fitText(ctx,t,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;s-=2}while(ctx.measureText(t).width>max&&s>20);return t}
+// Dati del volo: quando la destinazione e la data sono decise, cambiali qui
+const TRIP={from:"ROM",fromName:"Roma",to:"",toName:"",date:"TBC",boarding:"TBC",gate:"TBC",flight:"NB 2309"};
+function makePass(p){
+ const W=1080,H=1720,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const F=(w,s)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif`;
+ const L=60,R=W-60,IN=110;
+ x.fillStyle="#e5e5ea";x.fillRect(0,0,W,H);
+ x.fillStyle="#fff";x.beginPath();x.roundRect(L,50,R-L,H-100,36);x.fill();
+ // header
+ x.fillStyle="#007aff";x.beginPath();x.roundRect(L,50,R-L,150,[36,36,0,0]);x.fill();
+ x.save();x.translate(IN,82);x.fillStyle="#fff";x.beginPath();x.moveTo(0,40);x.quadraticCurveTo(40,-18,80,40);x.closePath();x.fill();
+ x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.moveTo(2,40);x.lineTo(40,78);x.lineTo(78,40);x.moveTo(40,40);x.lineTo(40,78);x.stroke();x.restore();
+ x.fillStyle="#fff";x.font=F(800,44);x.fillText("NUBILATO AIR",IN+105,130);
+ x.font=F(500,26);x.fillText("Carta d'imbarco · Boarding pass",IN+105,168);
+ x.textAlign="right";x.font=F(600,26);x.fillText("VOLO",R-50,112);x.font=F(800,40);x.fillText(TRIP.flight,R-50,158);x.textAlign="left";
+ // route
+ const lab=(t,a,b,al="left")=>{x.textAlign=al;x.fillStyle="#8e8e93";x.font=F(600,24);x.fillText(t.toUpperCase(),a,b);x.textAlign="left"};
+ const val=(t,a,b,max,size,al="left",col="#1d1d1f")=>{x.textAlign=al;x.fillStyle=col;let sz=size;do{x.font=F(700,sz);sz-=2}while(x.measureText(t).width>max&&sz>18);x.fillText(t,a,b);x.textAlign="left"};
+ const bar=(a,b,w,h)=>{x.fillStyle="#1d1d1f";x.fillRect(a,b,w,h)};
+ lab("Partenza",IN,280);x.fillStyle="#1d1d1f";x.font=F(800,130);x.fillText(TRIP.from,IN,410);x.font=F(500,30);x.fillStyle="#6e6e73";x.fillText(TRIP.fromName,IN,458);
+ lab("Destinazione",R-50,280,"right");
+ if(TRIP.to){x.textAlign="right";x.fillStyle="#1d1d1f";x.font=F(800,130);x.fillText(TRIP.to,R-50,410);x.font=F(500,30);x.fillStyle="#6e6e73";x.fillText(TRIP.toName,R-50,458);x.textAlign="left"}
+ else{bar(R-50-250,318,250,96);bar(R-50-190,432,190,32);x.save();x.translate(R-50-125,366);x.rotate(-.12);x.strokeStyle="#ff3b30";x.lineWidth=5;x.strokeRect(-118,-34,236,68);x.fillStyle="#ff3b30";x.font=F(800,34);x.textAlign="center";x.fillText("TOP SECRET",0,12);x.restore()}
+ // plane icon
+ x.save();x.translate(W/2,370);x.fillStyle="#c7c7cc";x.beginPath();x.moveTo(-60,0);x.lineTo(60,0);x.lineTo(70,-6);x.lineTo(60,-12);x.lineTo(-40,-12);x.closePath();x.fill();
+ x.beginPath();x.moveTo(-5,-10);x.lineTo(20,-50);x.lineTo(34,-50);x.lineTo(20,-10);x.fill();x.beginPath();x.moveTo(-5,0);x.lineTo(20,34);x.lineTo(34,34);x.lineTo(20,0);x.fill();
+ x.beginPath();x.moveTo(-58,-10);x.lineTo(-70,-32);x.lineTo(-58,-32);x.lineTo(-44,-12);x.fill();x.restore();
+ x.strokeStyle="#e5e5ea";x.lineWidth=2;x.beginPath();x.moveTo(IN,510);x.lineTo(R-50,510);x.stroke();
+ // passenger
+ const parts=p.name.trim().split(/\s+/),pn=(parts.length>1?parts.slice(-1)[0]+"/"+parts.slice(0,-1).join(" "):parts[0]).toUpperCase();
+ lab("Passeggera",IN,570);val(pn+(p.title?" "+p.title:""),IN,632,R-50-IN,54);
+ lab("Classe",IN,710);val(p.cls,IN,762,R-50-IN,42,"left",p.color);
+ x.beginPath();x.moveTo(IN,810);x.lineTo(R-50,810);x.stroke();
+ // grid
+ const col=(R-50-IN)/4,cell=(i,y,l,v,c)=>{lab(l,IN+col*i,y);val(v,IN+col*i,y+62,col-16,48,"left",c||"#1d1d1f")};
+ cell(0,870,"Data",TRIP.date);cell(1,870,"Imbarco",TRIP.boarding);cell(2,870,"Gate",TRIP.gate);cell(3,870,"Posto",p.seat,"#007aff");
+ cell(0,1010,"Gruppo",p.group);cell(1,1010,"Seq.",p.seq);cell(2,1010,"Bagaglio","1 paracad.");cell(3,1010,"Pasto","Bollicine");
+ // perforation
+ x.fillStyle="#e5e5ea";x.beginPath();x.arc(L,1150,32,0,7);x.fill();x.beginPath();x.arc(R,1150,32,0,7);x.fill();
+ x.strokeStyle="#d1d1d6";x.lineWidth=3;x.setLineDash([12,12]);x.beginPath();x.moveTo(L+50,1150);x.lineTo(R-50,1150);x.stroke();x.setLineDash([]);
+ // QR-like code
+ const N=25,S=12,qx=W/2-N*S/2,qy=1200;let h=hash(p.name+p.seat+TRIP.flight);
+ x.fillStyle="#1d1d1f";
+ for(let r=0;r<N;r++)for(let q=0;q<N;q++){h=Math.imul(h^(h>>>13),2654435761)>>>0;const fz=(r<8&&q<8)||(r<8&&q>=N-8)||(r>=N-8&&q<8);if(!fz&&(h>>7)&1)x.fillRect(qx+q*S,qy+r*S,S,S)}
+ const finder=(a,b)=>{x.fillStyle="#1d1d1f";x.fillRect(a,b,7*S,7*S);x.fillStyle="#fff";x.fillRect(a+S,b+S,5*S,5*S);x.fillStyle="#1d1d1f";x.fillRect(a+2*S,b+2*S,3*S,3*S)};
+ finder(qx,qy);finder(qx+(N-7)*S,qy);finder(qx,qy+(N-7)*S);
+ x.textAlign="center";x.fillStyle="#6e6e73";x.font=F(500,26);
+ x.fillText("Il gate chiude 30 minuti prima della partenza.",W/2,1560);
+ x.fillText("Atterraggio obbligatorio entro il 23/09/2027, ore 17, Rignano Flaminio.",W/2,1600);
+ x.textAlign="left";
+ return c;
+}
+let passCanvas=null,passName="";
+function showPass(p){
+ passCanvas=makePass(p);passName="carta-imbarco-"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
+ $("passImg").src=passCanvas.toDataURL("image/png");$("passSave").hidden=!downloads;$("passDlg").showModal();
+}
+$("passClose").onclick=()=>$("passDlg").close();
+$("passSave").onclick=()=>{if(!downloads||!passCanvas)return;passCanvas.toBlob(async b=>{try{await downloads.save({filename:passName,data:b})}catch(e){toast("Download non riuscito: tieni premuta l'immagine per salvarla")}},"image/png")};
+$("myPass").onclick=()=>showPass({name:"Chiara",title:"(SPOSA)",cls:"Sposa e comandante di bordo",color:"#ff2d55",seat:"1A",group:"VIP",seq:"001"});
+$("ePass").onclick=()=>{const g=guests[editId],r=RATES.find(x=>x.id===g.rating);$("dlg").close();
+ const ids=Object.keys(conf).filter(k=>guests[k]).sort((a,b)=>(guests[a].added||0)-(guests[b].added||0));
+ showPass({name:g.name,cls:r?r.label:"Al gate",color:{r1:"#ff2d55",r2:"#007aff",r3:"#ff9500",r4:"#8e8e93"}[g.rating]||"#8e8e93",seat:seatOf[editId]||"TBC",group:r?r.id.slice(1):"–",seq:String(ids.indexOf(editId)+2).padStart(3,"0")})};
+
+// share without account: pack data into a message, unpack on the organiser side
+const b64e=str=>btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+function packMsg(){
+ const gs=Object.values(guests).sort((a,b)=>(a.added||0)-(b.added||0));
+ const human=["Ciao! Ecco la mia lista per l'addio al nubilato:",""].concat(
+  [{id:"",label:"Al gate"},...RATES].map(r=>{const it=gs.filter(g=>(g.rating||"")===r.id);return it.length?`${r.label} (${it.length})\n`+it.map(g=>"- "+g.name+(g.tel?" "+g.tel:"")).join("\n"):""}).filter(Boolean).join("\n\n"),
+  ranges(busy).length?"\nNon ci sono: "+ranges(busy).map(([a,b])=>a===b?fmtD(parse(a)):fmtD(parse(a))+" – "+fmtD(parse(b))).join(", "):"",
+  ranges(pref).length?"Date preferite: "+ranges(pref).map(([a,b])=>a===b?fmtD(parse(a)):fmtD(parse(a))+" – "+fmtD(parse(b))).join(", "):""
+ ).filter(x=>x!=="").join("\n");
+ const data={g:gs.map(g=>[g.name,g.tel||"",g.rating||"",g.note||"",g.email||""]),b:[...busy].sort(),p:[...pref].sort()};
+ return human+"\n\nCodice per il sito (non toccare):\nNB1:"+b64e(JSON.stringify(data))+":NB";
+}
+$("sendCopy").onclick=async()=>{
+ const msg=packMsg();
+ try{await navigator.clipboard.writeText(msg);$("sendHint").hidden=false}catch(e){toast("Copia non riuscita, riprova")}
+};
+$("sendWa").onpointerdown=()=>{const m=packMsg();$("sendWa").href=m.length<7000?"https://wa.me/?text="+encodeURIComponent(m):"https://wa.me/"};
+$("impBtn").onclick=async()=>{
+ const m=$("impText").value.match(/NB1:([A-Za-z0-9+/=\s]+):NB/);
+ if(!m){toast("Non trovo il codice nel messaggio");return}
+ let data;try{data=JSON.parse(b64d(m[1].replace(/\s/g,"")))}catch(e){toast("Il codice è rovinato, fatti rimandare il messaggio");return}
+ let added=0,updated=0;
+ for(const [name,tel,rating,note,email] of data.g||[]){
+  const hitId=Object.keys(guests).find(id=>{const g=guests[id];return (tel&&normTel(g.tel)===normTel(tel))||(!tel&&g.name.trim().toLowerCase()===String(name).trim().toLowerCase())});
+  if(hitId){const g=guests[hitId];if(rating&&g.rating!==rating||note&&!g.note){await put(hitId,{...g,rating:rating||g.rating,note:g.note||note});updated++}}
+  else{await put(newId(),{name:String(name).slice(0,120),tel:String(tel).slice(0,40),email:String(email||"").slice(0,120),note:String(note).slice(0,200),rating:rating||"",added:Date.now()});added++}
+ }
+ (data.b||[]).forEach(k=>{busy.add(k);pref.delete(k)});(data.p||[]).forEach(k=>{if(!busy.has(k))pref.add(k)});paintCal();saveCal();
+ $("impText").value="";toast(`Importate ${added} nuove, ${updated} aggiornate`);
+};
+function goLocal(){online=false;readOnly=false;col=null;calDoc=null;confCol=null;try{localStorage.setItem(LSC,JSON.stringify({days:[...busy],pref:[...pref]}))}catch(e){}showWarn()}
+function showModes(){ $("sendBox").hidden=online; $("impBox").hidden=!(online&&!readOnly); }
+
+// router
+const VIEWS=["home","aggiungi","passeggeri","date"];
+const tabs=[...document.querySelectorAll(".tabbar a")];
+function route(){
+ const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"home";
+ VIEWS.forEach(id=>$(id).hidden=id!==v);
+ tabs.forEach(t=>t.classList.toggle("on",t.dataset.t===v));
+ scrollTo(0,0);
+ if(v==="date")requestAnimationFrame(()=>showMonth(mIdx,false));
+}
+addEventListener("hashchange",route);route();showModes();
+
+// start: local first, then shared store
+guests=loadLocal();render();
+// ===== Collegamento al Google Sheet =====
+// Incolla tra le virgolette l'indirizzo della web app di Apps Script (finisce con /exec)
+const API="";
+function sheetDb(url){
+ let rows=[],subs=[],pend=0;
+ const snapCol=c=>{const docs=rows.filter(r=>r[0]===c).map(r=>({id:r[1],exists:true,data:()=>r[2]}));return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}};
+ const snapDoc=(c,id)=>{const r=rows.find(r=>r[0]===c&&r[1]===id);return {id,exists:!!r,data:()=>r?r[2]:undefined,metadata:{fromCache:false,hasPendingWrites:false}}};
+ const emit=()=>subs.forEach(f=>{try{f()}catch(e){}});
+ async function pull(){if(pend)return;const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();if(pend)return;rows=(j.rows||[]).map(x=>[x[0],x[1],typeof x[2]==="string"?JSON.parse(x[2]):x[2]]);emit()}
+ async function post(b){
+  pend++;
+  const i=rows.findIndex(r=>r[0]===b.c&&r[1]===b.id);
+  if(b.a==="set"){if(i>=0)rows[i]=[b.c,b.id,b.data];else rows.push([b.c,b.id,b.data])}else if(i>=0)rows.splice(i,1);
+  try{const r=await fetch(url,{method:"POST",body:JSON.stringify({...b,key:adminKey})});const j=await r.json();if(j.error)throw {code:j.error==="forbidden"?"forbidden":"unavailable"}}
+  finally{pend--}
+ }
+ let first=true;
+ const start=onErr=>{if(!first)return;first=false;pull().catch(onErr);setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},15000);addEventListener("visibilitychange",()=>{if(!document.hidden)pull().catch(()=>{})})};
+ return {
+  collection:c=>({doc:id=>({set:data=>post({a:"set",c,id,data}),delete:()=>post({a:"del",c,id})}),onSnapshot:(cb,err)=>{subs.push(()=>cb(snapCol(c)));start(err||(()=>{}))}}),
+  doc:path=>{const [c,id]=path.split("/");return {set:data=>post({a:"set",c,id,data}),onSnapshot:(cb,err)=>{subs.push(()=>cb(snapDoc(c,id)));start(err||(()=>{}))}}}
+ };
+}
+// Modalità organizzatrice: apri il sito una volta con ?admin=CHIAVE alla fine dell'indirizzo
+let adminKey="";
+try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStorage.setItem("nubilato-admin",k);u.searchParams.delete("admin");history.replaceState(null,"",u.pathname+u.search+u.hash)}adminKey=localStorage.getItem("nubilato-admin")||""}catch(e){}
+(async()=>{
+ downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+ if(!API){showWarn();return}
+ const timer=setTimeout(()=>{if(!online){$("status").textContent="Sto ancora cercando di collegarmi…"}},10000);
+ db=sheetDb(API);isOwner=!!adminKey;
+ confCol=db.collection("conferme");
+ confCol.onSnapshot(snap=>{const c={};snap.docs.forEach(d=>{if(d.data().ok)c[d.id]=true});conf=c;render()},()=>{});
+ col=db.collection("invitate");
+ calDoc=db.doc("calendario/occupata");
+ let calFirst=true;
+ calDoc.onSnapshot(snap=>{
+  if(!calDoc)return;
+  const d=snap.exists?snap.data():{},rb=new Set(d.days||[]),rp=new Set(d.pref||[]);
+  if(calFirst){calFirst=false;const eb=[...busy].filter(x=>!rb.has(x)),ep=[...pref].filter(x=>!rp.has(x));busy=rb;pref=rp;if(eb.length||ep.length){eb.forEach(x=>busy.add(x));ep.forEach(x=>{if(!busy.has(x))pref.add(x)});saveCal()}}
+  else if(!calSaving&&!calQueued){busy=rb;pref=rp}
+  paintCal();
+ });
+ let first=true;
+ col.onSnapshot(snap=>{
+  if(!col)return;
+  clearTimeout(timer);$("status").textContent="";
+  const remote={};snap.docs.forEach(d=>remote[d.id]=d.data());
+  if(first){
+   first=false;online=true;
+   const local=loadLocal(),toPush=Object.entries(local).filter(([id])=>!remote[id]);
+   guests={...remote};
+   if(toPush.length){toPush.forEach(([id,g])=>{if(!exists(g.tel,g.name))put(id,g)});try{localStorage.removeItem(LS)}catch(e){}}
+  } else if(!editingNow())guests=remote;
+  showWarn();render();
+ },()=>{clearTimeout(timer);online=false;$("status").textContent="Non riesco a collegarmi: quello che aggiungi resta su questo telefono per ora.";showWarn()});
+})();
+const editingNow=()=>$("dlg").open||document.activeElement?.closest?.(".chips");
+}
+</script>
+</body>
+</html>
