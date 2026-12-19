@@ -404,7 +404,8 @@ html.guest .toast{bottom:auto!important;top:calc(8px + env(safe-area-inset-top,0
 </style>
 </head>
 <body>
-<script>(function(){try{const m=location.hash.match(/^#g=([\w-]+)/);if(m){localStorage.setItem("nubilato-g",m[1]);localStorage.setItem("nubilato-mode","g");history.replaceState(null,"",location.pathname+location.search)}
+<script>(function(){try{const u=new URL(location.href),q=u.searchParams.get("g"),m=location.hash.match(/^#g=([\w-]+)/),g=m?m[1]:q&&/^[\w-]+$/.test(q)?q:"";
+if(g){if(localStorage.getItem("nubilato-g")!==g)localStorage.removeItem("nubilato-gt");localStorage.setItem("nubilato-g",g);localStorage.setItem("nubilato-mode","g");localStorage.removeItem("nubilato-k");u.searchParams.delete("g");history.replaceState(null,"",u.pathname+u.search)}
 if(/[?&]admin=/.test(location.search)||/^#k=/.test(location.hash))localStorage.setItem("nubilato-mode","x");
 if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g"))document.documentElement.classList.add("guest")}catch(e){}})();</script>
 <section id="ospite" hidden>
