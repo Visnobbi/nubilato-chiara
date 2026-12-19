@@ -288,6 +288,9 @@ select{width:100%;font:17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Ar
 .gtypes button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
 .itags{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px;color:var(--muted)}
 .itags span:first-child{color:var(--blue);font-weight:600}
+.ilinks{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.ilinks span{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ilinks a{margin-top:0!important}
 </style>
 </head>
 <body>
@@ -496,7 +499,7 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
     <input type="text" id="oiB" maxlength="20" inputmode="numeric" placeholder="Budget a persona (€)">
     <input type="text" id="oiH" maxlength="80" placeholder="Orari / durata (es. sabato 14–18)">
     <textarea id="oiX" maxlength="600" placeholder="Descrizione" style="min-height:90px"></textarea>
-    <input type="text" id="oiL" maxlength="300" placeholder="Link (facoltativo)">
+    <textarea id="oiL" placeholder="Link utili, uno per riga (facoltativi)" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea>
     <button class="big sec">Aggiungi idea</button>
    </form>
   </div>
@@ -3255,7 +3258,10 @@ function optRanges(prefArr,busyArr){
  return out.map(optKey);
 }
 const tagsHtml=i=>{const t=[i.type,i.city,i.budget?(/€/.test(i.budget)?i.budget:i.budget+" € a persona"):"",i.hours].filter(Boolean);return t.length?`<div class="itags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""};
-const linkHtml=l=>{if(!l)return"";let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(h)}</a>`};
+const linkOne=l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return /^https?:\/\//i.test(l)?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(h)}</a>`:""};
+const linksOf=i=>Array.isArray(i.links)?i.links:i.link?[i.link]:[];
+const linkHtml=ls=>{ls=(Array.isArray(ls)?ls:ls?[ls]:[]).filter(Boolean);return ls.length?`<div class="ilinks"><span>Link utili</span>${ls.map(linkOne).join("")}</div>`:""};
+const toLinks=t=>t.split(/[\n\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,8).map(x=>/^https?:\/\//i.test(x)?x:"https://"+x);
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 
 function guestApp(){
@@ -3302,7 +3308,7 @@ function guestApp(){
    }
    if(voted){
     h+=`<div class="gcard" id="gIdeas"><h2>Idee e itinerari</h2><p class="sub">Metti un cuore alle idee che ti piacciono, o proponine una tu. Le proposte e i voti sono anonimi.</p>
-     <div class="ideas">${st.ideas.length?st.ideas.map(i=>`<div class="idea"><div><b>${esc(i.title)}</b>${tagsHtml(i)}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(i.link)}${i.own?`<small>La tua proposta<button type="button" data-del="${esc(i.id)}">Elimina</button></small>`:""}</div><button type="button" class="heart" data-like="${esc(i.id)}" aria-pressed="${i.liked}" aria-label="Mi piace, ${i.likes}">${HEART}${i.likes}</button></div>`).join(""):`<p class="sub" style="margin:0">Ancora nessuna idea: rompi il ghiaccio!</p>`}</div>
+     <div class="ideas">${st.ideas.length?st.ideas.map(i=>`<div class="idea"><div><b>${esc(i.title)}</b>${tagsHtml(i)}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(linksOf(i))}${i.own?`<small>La tua proposta<button type="button" data-del="${esc(i.id)}">Elimina</button></small>`:""}</div><button type="button" class="heart" data-like="${esc(i.id)}" aria-pressed="${i.liked}" aria-label="Mi piace, ${i.likes}">${HEART}${i.likes}</button></div>`).join(""):`<p class="sub" style="margin:0">Ancora nessuna idea: rompi il ghiaccio!</p>`}</div>
      ${closed?`<p class="sub" style="margin:0">Le proposte si sono chiuse il 30 gennaio 2027: puoi ancora mettere i cuori.</p>`:`<h2 style="font-size:19px">Proponi un'idea</h2>
      <form id="gIdeaF">
       <input type="text" id="giT" maxlength="80" placeholder="Titolo (es. Weekend a Budapest)" required>
@@ -3311,7 +3317,7 @@ function guestApp(){
       <input type="text" id="giB" maxlength="20" inputmode="numeric" placeholder="Budget a persona (€)">
       <input type="text" id="giH" maxlength="80" placeholder="Orari / durata (es. sabato 14–18)">
       <textarea id="giX" maxlength="600" placeholder="Descrizione: cosa si fa, perché è bello" style="min-height:90px"></textarea>
-      <input type="text" id="giL" maxlength="300" placeholder="Link (facoltativo)" inputmode="url">
+      <textarea id="giL" placeholder="Link utili, uno per riga (facoltativi)" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea>
       <button class="big">Proponi</button>
      </form>`}</div>`;
    }
@@ -3326,7 +3332,7 @@ function guestApp(){
   body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>post({a:"unidea",idea:b.dataset.del}));
   if($("giY"))$("giY").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;iType=iType===b.dataset.t?"":b.dataset.t;$("giY").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===iType))};
   if($("gIdeaF"))$("gIdeaF").onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
-   await post({a:"idea",title:v("giT"),type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),link:v("giL")});iType="";toast("Idea proposta, grazie!")};
+   await post({a:"idea",title:v("giT"),type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),links:toLinks(v("giL"))});iType="";toast("Idea proposta, grazie!")};
  }
  paint();
  if(tok)refresh();
@@ -3369,7 +3375,7 @@ function orgPaint(){
  const keys=[...new Set([...opts,...Object.keys(votes)])].sort((a,b)=>(votes[b]||0)-(votes[a]||0)||a.localeCompare(b));
  $("orgDates").innerHTML=keys.map(k=>`<div><span>${P.date===k?"✓ ":""}${esc(keyTxt(k))}<small>${votes[k]||0} voti${who[k]?": "+esc(who[k].join(", ")):""}</small></span><button type="button" class="${P.date===k?"":"sec"}" data-pick="${k}">${P.date===k?"Annulla":"Scegli"}</button></div>`).join("")||`<div><span>Chiara non ha ancora indicato date preferite.</span></div>`;
  const ideas=Object.entries(I).map(([id,d])=>({id,...d,n:(d.likes||[]).length})).sort((a,b)=>b.n-a.n||(a.at||0)-(b.at||0));
- $("orgIdeas").innerHTML=ideas.map(i=>`<div><span><b>${esc(i.title)}</b> · ${i.n} ♥${tagsHtml(i)}${i.text?`<small>${esc(i.text)}</small>`:""}<small>da ${esc(i.byName||"te")}${i.link?" · "+linkHtml(i.link):""}</small></span><button type="button" class="sec" data-idel="${esc(i.id)}">Elimina</button></div>`).join("")||`<div><span>Ancora nessuna idea.</span></div>`;
+ $("orgIdeas").innerHTML=ideas.map(i=>`<div><span><b>${esc(i.title)}</b> · ${i.n} ♥${tagsHtml(i)}${i.text?`<small>${esc(i.text)}</small>`:""}${linkHtml(linksOf(i))}<small>da ${esc(i.byName||"te")}</small></span><button type="button" class="sec" data-idel="${esc(i.id)}">Elimina</button></div>`).join("")||`<div><span>Ancora nessuna idea.</span></div>`;
  if(document.activeElement!==$("orgPlan"))$("orgPlan").value=P.plan||"";
  $("orgChosen").textContent=P.chosen?"Deciso ✓ · Annulla":"Segna come deciso";
 }
@@ -3380,8 +3386,8 @@ $("orgClose").onclick=()=>$("orgDlg").close();
 $("orgCopy").onclick=async()=>{const t=inviteMsg("");try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast("Link e messaggio copiati")};
 $("orgDates").onclick=e=>{const b=e.target.closest("[data-pick]");if(b)orgSetPlan({date:orgData.piano?.date===b.dataset.pick?null:b.dataset.pick})};
 $("orgIdeas").onclick=e=>{const b=e.target.closest("[data-idel]");if(b){delete orgData.idee[b.dataset.idel];db.collection("idee").doc(b.dataset.idel).delete().catch(()=>{});orgPaint()}};
-$("orgIdeaF").onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();let l=v("oiL");if(l&&!/^https?:\/\//i.test(l))l="https://"+l;
- const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={title:v("oiT"),type:v("oiY"),city:v("oiC"),budget:v("oiB"),hours:v("oiH"),text:v("oiX"),link:l,by:"admin",byName:"chi organizza",likes:[],at:Date.now()};
+$("orgIdeaF").onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();
+ const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={title:v("oiT"),type:v("oiY"),city:v("oiC"),budget:v("oiB"),hours:v("oiH"),text:v("oiX"),links:toLinks(v("oiL")),by:"admin",byName:"chi organizza",likes:[],at:Date.now()};
  orgData.idee[id]=d;db.collection("idee").doc(id).set(d).then(()=>toast("Idea aggiunta")).catch(()=>toast("Non salvata, riprova"));$("orgIdeaF").reset();orgPaint()};
 $("orgChosen").onclick=()=>orgSetPlan({plan:$("orgPlan").value.trim(),chosen:!orgData.piano?.chosen});
 $("orgPlan").onchange=()=>orgSetPlan({plan:$("orgPlan").value.trim()});
