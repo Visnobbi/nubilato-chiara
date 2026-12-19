@@ -231,9 +231,78 @@ input[role=switch]:checked::after{transform:translateX(20px)}
 .cheer small{display:block;font-size:13px;color:var(--muted);margin-top:14px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html.guest .view,html.guest .tabbar,html.guest .navbar{display:none!important}
+html.guest #ospite{display:block!important}
+#ospite .kick{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+#ospite .lead{color:var(--muted);font-size:17px;margin:10px 0 0}
+#ospite .shh{font-size:14px;color:var(--muted);margin:10px 0 0;display:flex;gap:8px;align-items:center}
+#ospite .shh i{flex:none;width:22px;height:12px;background:var(--ink);border-radius:2px}
+.gcard{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line);margin-top:16px}
+.gcard h2{font-size:22px;margin:0 0 6px}
+.gcard .sub{font-size:15px;margin:0 0 14px}
+.gcard form{display:grid;gap:10px}
+.gcard .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gerr{color:var(--red);font-size:15px;margin:10px 0 0;min-height:1px}
+.ghi{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.ghi b{font-size:20px}
+.ghi button{background:none;color:var(--blue);font-size:15px;padding:6px 0;min-height:0}
+.gban{background:var(--btn);color:var(--btnink);border-radius:18px;padding:16px 18px;margin-top:16px}
+.gban small{display:block;font-size:13px;opacity:.75;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.gban b{font-size:20px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;background:var(--fill);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:56px;text-align:left;font-size:16px;font-weight:500}
+.opt .ck{flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-size:14px;color:transparent}
+.opt[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.opt[aria-pressed=true] .ck{background:var(--btnink);color:var(--btn);box-shadow:none}
+.opt span{flex:1}
+.opt em{font-style:normal;font-size:13px;opacity:.7;white-space:nowrap}
+.gcount{font-size:15px;font-weight:600;margin:0 0 12px}
+.ideas{display:grid;gap:10px;margin-bottom:16px}
+.idea{display:flex;gap:12px;align-items:flex-start;background:var(--fill);border-radius:14px;padding:14px}
+.idea>div{flex:1;min-width:0}
+.idea b{display:block;font-size:17px}
+.idea p{margin:4px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.idea a{display:inline-block;margin-top:6px;font-size:15px;color:var(--blue);overflow-wrap:anywhere}
+.idea small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.idea small button{background:none;color:var(--red);font-size:13px;padding:0;min-height:0;margin-left:8px}
+.heart{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;min-width:52px;min-height:52px;border-radius:14px;background:var(--card);color:var(--muted);font-size:13px;font-weight:600;padding:6px}
+.heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.heart[aria-pressed=true]{color:var(--pink)}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.tower{margin-top:16px}
+.tower h3{font-size:17px;margin:4px 0 10px}
+.tower ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tower li{display:flex;gap:10px;align-items:center;font-size:15px}
+.tower li time{flex:none;color:var(--muted);font-size:13px;min-width:74px}
+.tower .bar{display:inline-block;height:12px;border-radius:2px;background:var(--ink);vertical-align:middle}
+.tower .dec{margin:12px 0 0;font-size:15px}
+.tower .dec b{display:block;font-size:20px}
+.res{display:grid;gap:6px}
+.res div{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.res div:first-child{border-top:0}
+.res small{color:var(--muted);font-size:13px;display:block}
+.res button,.res a{flex:none;min-height:36px;padding:6px 14px;font-size:14px;border-radius:18px}
+select{width:100%;font:17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:13px 14px;border-radius:12px;border:0;background:var(--fill);color:var(--ink)}
+.gtypes{display:flex;flex-wrap:wrap;gap:6px}
+.gtypes button{background:var(--fill);color:var(--ink);border-radius:18px;min-height:36px;padding:6px 12px;font-size:14px;font-weight:500}
+.gtypes button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.itags{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px;color:var(--muted)}
+.itags span:first-child{color:var(--blue);font-weight:600}
 </style>
 </head>
 <body>
+<script>(function(){try{const m=location.hash.match(/^#g=([\w-]+)/);if(m){localStorage.setItem("nubilato-g",m[1]);localStorage.setItem("nubilato-mode","g");history.replaceState(null,"",location.pathname+location.search)}
+if(/[?&]admin=/.test(location.search)||/^#k=/.test(location.hash))localStorage.setItem("nubilato-mode","x");
+if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g"))document.documentElement.classList.add("guest")}catch(e){}})();</script>
+<section id="ospite" hidden>
+ <div class="band"><div class="wrap">
+  <p class="kick">Nubilato Air · Volo CP2710</p>
+  <h1>Benvenuta a bordo</h1>
+  <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Il matrimonio è il 23 settembre 2027 alle 17 a Rignano Flaminio, quindi il nubilato deve atterrare prima.</p>
+  <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
+  <div id="gBody"></div>
+ </div></div>
+</section>
 <section class="view" id="home">
  <div class="band"><div class="wrap">
   <div class="hero">
@@ -260,6 +329,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
   <div class="stat wed" style="margin-top:14px"><div class="day"><small>set</small><strong>23</strong></div><p><strong>Il matrimonio, tra <span id="hDays">–</span> giorni</strong>Giovedì 23 settembre 2027, ore 17, Rignano Flaminio. Il nubilato deve atterrare prima.</p></div>
   <button type="button" class="big sec" id="orgBtn" hidden>Organizza il nubilato (solo per te)</button>
 <div class="tally" id="tally"></div>
+  <div class="card tower" id="tower" hidden>
+   <p class="sub" style="margin:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">Torre di controllo</p>
+   <h3 id="towerT"></h3>
+   <ul id="towerL"></ul>
+   <div id="towerD"></div>
+  </div>
  </div></div>
 </section>
 
@@ -400,28 +475,36 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
  <div class="shead"><span></span><b id="orgT">Organizza</b><button type="button" class="plain strong" id="orgClose">Fine</button></div>
  <div class="sbody">
   <div class="ostep">
-   <h3><em>1</em>Chi coinvolgere</h3>
-   <div class="chips" id="orgWho"></div>
-   <p class="sub" id="orgCount" style="margin-top:8px"></p>
+   <h3><em>1</em>Invita le passeggere</h3>
+   <p class="sub">Un solo link per tutte: ognuna entra con il suo numero e il suo nome. Vedono solo questa parte, senza la classe.</p>
+   <div class="row2"><button type="button" class="big" id="orgCopy">Copia link e messaggio</button><a class="btn sec big" id="orgWa" href="https://wa.me/" target="_blank" rel="noopener" style="text-decoration:none">Apri WhatsApp</a></div>
+   <p class="sub" id="orgCount" style="margin:14px 0 6px"></p>
+   <div class="res" id="orgPeople"></div>
   </div>
   <div class="ostep">
-   <h3><em>2</em>Crea il gruppo WhatsApp</h3>
-   <p class="sub">WhatsApp non permette di creare un gruppo da un link. Scarica i contatti e aggiungili alla Rubrica, poi su WhatsApp tocca Nuovo gruppo e scegli le persone.</p>
-   <div class="row2"><button type="button" class="big" id="orgVcf">Scarica contatti</button><button type="button" class="big sec" id="orgNums">Copia numeri</button></div>
+   <h3><em>2</em>Date votate</h3>
+   <p class="sub">Quando scegli una data, Chiara la vede nella sua pagina.</p>
+   <div class="res" id="orgDates"></div>
   </div>
   <div class="ostep">
-   <h3><em>3</em>Messaggio di briefing</h3>
-   <p class="sub">Il primo messaggio per il gruppo: date preferite di Chiara e sondaggio. Puoi modificarlo qui prima di copiarlo.</p>
-   <textarea id="orgMsg" aria-label="Messaggio di briefing"></textarea>
-   <div class="row2"><button type="button" class="big" id="orgCopy">Copia messaggio</button><a class="btn sec big" id="orgWa" href="https://wa.me/" target="_blank" rel="noopener" style="text-decoration:none">Apri WhatsApp</a></div>
+   <h3><em>3</em>Idee</h3>
+   <div class="res" id="orgIdeas"></div>
+   <form id="orgIdeaF" style="display:grid;gap:8px;margin-top:12px">
+    <input type="text" id="oiT" maxlength="80" placeholder="Proponi un'idea anche tu (es. Budapest)" required>
+    <select id="oiY" aria-label="Tipologia"></select>
+    <input type="text" id="oiC" maxlength="60" placeholder="Città">
+    <input type="text" id="oiB" maxlength="20" inputmode="numeric" placeholder="Budget a persona (€)">
+    <input type="text" id="oiH" maxlength="80" placeholder="Orari / durata (es. sabato 14–18)">
+    <textarea id="oiX" maxlength="600" placeholder="Descrizione" style="min-height:90px"></textarea>
+    <input type="text" id="oiL" maxlength="300" placeholder="Link (facoltativo)">
+    <button class="big sec">Aggiungi idea</button>
+   </form>
   </div>
   <div class="ostep">
-   <h3><em>4</em>Sondaggi nel gruppo</h3>
-   <p class="sub">Nel gruppo tocca + e poi Sondaggio. Copia la domanda e le opzioni da qui. Puoi permettere più risposte.</p>
-   <pre id="orgPoll1"></pre>
-   <button type="button" class="big sec" id="orgP1" style="margin-top:8px">Copia sondaggio date</button>
-   <pre id="orgPoll2" style="margin-top:14px"></pre>
-   <button type="button" class="big sec" id="orgP2" style="margin-top:8px">Copia sondaggio attività</button>
+   <h3><em>4</em>Cosa facciamo</h3>
+   <p class="sub">Scrivi qui il piano deciso. Chiara vedrà solo "Abbiamo scelto cosa fare", la destinazione resta segreta.</p>
+   <textarea id="orgPlan" maxlength="2000" placeholder="Il piano scelto" style="min-height:90px"></textarea>
+   <button type="button" class="big" id="orgChosen" style="margin-top:8px">Segna come deciso</button>
   </div>
  </div>
 </dialog>
@@ -3161,47 +3244,147 @@ $("belt").onclick=()=>{
 };
 function closePic(){$("bigpic").classList.remove("on");if(!document.querySelector("dialog[open]"))document.documentElement.classList.remove("locked")}
 $("bigpicGo").onclick=closePic;$("bigpic").onclick=e=>{if(e.target.id==="bigpic")closePic()};
-// organiser tools: WhatsApp group + briefing with the bride's preferred dates
-let orgWho="conf";
-const ACTS=["Weekend fuori città","Spa e relax","Cena e serata a ballare","Lancio in tandem col paracadute","Giornata al mare o al lago","Attività a sorpresa (decide chi organizza)"];
-function orgPeople(){const all=Object.entries(guests);return orgWho==="conf"?all.filter(([id])=>conf[id]).map(([,g])=>g):all.filter(([,g])=>g.rating&&g.rating!=="r4").map(([,g])=>g)}
-const rangeTxt=([a,b])=>a===b?fmtD(parse(a)):fmtD(parse(a))+" – "+fmtD(parse(b));
-function datePoll(){
- let opts=ranges(pref).map(rangeTxt);
- if(!opts.length){const d=parse(TODAY);d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));
-  while(opts.length<12&&ymd(d)<WED){const sun=new Date(d);sun.setDate(d.getDate()+1);if(!busy.has(ymd(d))&&!busy.has(ymd(sun)))opts.push("Weekend "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" – "+sun.toLocaleDateString("it-IT",{day:"numeric",month:"long"}));d.setDate(d.getDate()+7)}}
- return pref.size&&ranges(pref).length?opts.slice(0,11).concat("Nessuna di queste date"):opts.slice(0,12);
+// ---- area invitate (link unico) e torre di controllo ----
+
+const TYPES=["Viaggio / weekend","Cena","Spa e benessere","Serata / festa","Avventura e adrenalina","Esperienza o corso","Giornata all'aperto","Altro"];
+const optKey=([a,b])=>a===b?a:a+"_"+b;
+const keyTxt=k=>{const [a,b]=k.split("_");return b?fmtD(parse(a))+" – "+fmtD(parse(b)):fmtD(parse(a))};
+function optRanges(prefArr,busyArr){
+ const bz=new Set(busyArr||[]),ks=[...new Set(prefArr||[])].filter(k=>k>=TODAY&&k<WED&&!bz.has(k)).sort(),out=[];
+ for(const k of ks){const last=out[out.length-1];if(last){const nx=parse(last[1]);nx.setDate(nx.getDate()+1);if(ymd(nx)===k){last[1]=k;continue}}out.push([k,k])}
+ return out.map(optKey);
 }
+const tagsHtml=i=>{const t=[i.type,i.city,i.budget?(/€/.test(i.budget)?i.budget:i.budget+" € a persona"):"",i.hours].filter(Boolean);return t.length?`<div class="itags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""};
+const linkHtml=l=>{if(!l)return"";let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(h)}</a>`};
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+
+function guestApp(){
+ const GK=localStorage.getItem("nubilato-g")||"";
+ let tok=localStorage.getItem("nubilato-gt")||"",st=null,editDates=false,sel=new Set(),busyNow=false,iType="";
+ const body=$("gBody");
+ async function get(q){const r=await fetch(API+"?g="+encodeURIComponent(GK)+"&"+q+"&t0="+Date.now());return r.json()}
+ async function post(b){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout")return logout();if(j.error==="closed"){toast(st&&st.phase==="conferme"?"Le proposte sono chiuse":"Le conferme si aprono dopo il 30 gennaio");refresh();return}if(j.error)throw j;st=j.state;paint()}catch(e){toast("Non sono riuscita a salvare, riprova")}finally{busyNow=false}}
+ function logout(){tok="";st=null;try{localStorage.removeItem("nubilato-gt")}catch(e){}paint()}
+ async function refresh(){if(!tok||busyNow)return;if(document.activeElement&&body.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  try{const j=await get("t="+encodeURIComponent(tok));if(j.error==="logout")return logout();if(j.state){st=j.state;paint()}}catch(e){}}
+ function paint(){
+  if(!GK){body.innerHTML=`<div class="gcard"><h2>Link non valido</h2><p class="sub">Chiedi di nuovo il link a chi organizza.</p></div>`;return}
+  if(!tok||!st){
+   body.innerHTML=`<div class="gcard"><h2>Chi sei?</h2><p class="sub">Scrivi il tuo nome e il tuo numero di cellulare: ti cerchiamo nella lista passeggeri.</p>
+    <form id="gLogin"><input type="text" id="gName" autocomplete="given-name" placeholder="Nome" required><input type="tel" id="gTel" autocomplete="tel" placeholder="Numero di cellulare" required><button class="big">Entra</button></form><p class="gerr" id="gErr" role="alert"></p></div>`;
+   $("gLogin").onsubmit=async e=>{e.preventDefault();const b=e.submitter||$("gLogin").querySelector("button");b.disabled=true;$("gErr").textContent="";
+    try{const j=await get("phone="+encodeURIComponent($("gTel").value)+"&name="+encodeURIComponent($("gName").value));
+     if(j.token){tok=j.token;st=j.state;try{localStorage.setItem("nubilato-gt",tok)}catch(e){}paint();scrollTo(0,0)}
+     else $("gErr").textContent=j.error==="forbidden"?"Questo link non è più valido: chiedine uno nuovo a chi organizza.":"Non ti troviamo nella lista passeggeri. Controlla nome e numero, o scrivi a chi ti ha mandato il link."}
+    catch(err){$("gErr").textContent="Non riesco a collegarmi, riprova tra poco."}finally{b.disabled=false}};
+   return;
+  }
+  const me=st.me,opts=optRanges(st.pref,st.busy),min=Math.min(2,opts.length);
+  let h=`<div class="ghi"><b>Ciao ${esc(me.first)}!</b><button type="button" id="gOut">Non sei tu? Esci</button></div>`;
+  if(st.date)h+=`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`;
+  const closed=st.phase==="conferme";
+  if(me.rsvp==="no"){
+   h+=`<div class="gcard"><h2>Ci mancherai!</h2><p class="sub">Grazie per averci avvisato. Se cambi idea, sei ancora in tempo.</p><button type="button" class="big sec" data-r="si">Ho cambiato idea, ci sono</button></div>`;
+  } else if(closed&&!me.rsvp){
+   h+=`<div class="gcard"><h2>Ci sei al nubilato?</h2><p class="sub">Le proposte sono chiuse: ora contiamo chi sale a bordo.</p><div class="row2"><button type="button" class="big" data-r="si">Ci sono</button><button type="button" class="big sec" data-r="no">Non posso</button></div></div>`;
+  } else {
+   if(!closed)h+=`<p class="sub" style="margin:14px 0 0">Vota le date e proponi le tue idee entro il <b>30 gennaio 2027</b>. Dopo ti chiederemo se ci sei.</p>`;
+   const voted=me.dates.length>0||!opts.length;
+   if(!opts.length){
+    h+=`<div class="gcard"><h2>Quando ci sei?</h2><p class="sub">Chiara non ha ancora indicato le date preferite. Ti avvisiamo quando ci sono: intanto proponi un'idea!</p></div>`;
+   } else if(me.dates.length&&!editDates){
+    h+=`<div class="gcard"><h2>Le tue date</h2><p class="gcount">${st.voters===1?"1 persona ha già votato":st.voters+" persone hanno già votato"}</p><div class="res">${opts.map(k=>`<div><span>${me.dates.includes(k)?"✓ ":""}${esc(keyTxt(k))}</span><small>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</small></div>`).join("")}</div><button type="button" class="big sec" id="gEditD" style="margin-top:12px">Modifica le date</button></div>`;
+   } else {
+    if(!editDates)sel=new Set(me.dates);
+    h+=`<div class="gcard"><h2>Quando ci sei?</h2><p class="sub">Scegli ${min>1?"almeno "+min+" date":"la data"} tra quelle preferite da Chiara. Dopo potrai proporre e votare le idee.</p><p class="gcount">${st.voters===1?"1 persona ha già votato":st.voters+" persone hanno già votato"}</p>
+     <div class="opts">${opts.map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel.has(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></button>`).join("")}</div>
+     <button type="button" class="big" id="gSaveD" style="margin-top:14px" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button></div>`;
+   }
+   if(voted){
+    h+=`<div class="gcard" id="gIdeas"><h2>Idee e itinerari</h2><p class="sub">Metti un cuore alle idee che ti piacciono, o proponine una tu. Le proposte e i voti sono anonimi.</p>
+     <div class="ideas">${st.ideas.length?st.ideas.map(i=>`<div class="idea"><div><b>${esc(i.title)}</b>${tagsHtml(i)}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(i.link)}${i.own?`<small>La tua proposta<button type="button" data-del="${esc(i.id)}">Elimina</button></small>`:""}</div><button type="button" class="heart" data-like="${esc(i.id)}" aria-pressed="${i.liked}" aria-label="Mi piace, ${i.likes}">${HEART}${i.likes}</button></div>`).join(""):`<p class="sub" style="margin:0">Ancora nessuna idea: rompi il ghiaccio!</p>`}</div>
+     ${closed?`<p class="sub" style="margin:0">Le proposte si sono chiuse il 30 gennaio 2027: puoi ancora mettere i cuori.</p>`:`<h2 style="font-size:19px">Proponi un'idea</h2>
+     <form id="gIdeaF">
+      <input type="text" id="giT" maxlength="80" placeholder="Titolo (es. Weekend a Budapest)" required>
+      <div class="gtypes" id="giY" role="group" aria-label="Tipologia">${TYPES.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${iType===t}">${esc(t)}</button>`).join("")}</div>
+      <input type="text" id="giC" maxlength="60" placeholder="Città">
+      <input type="text" id="giB" maxlength="20" inputmode="numeric" placeholder="Budget a persona (€)">
+      <input type="text" id="giH" maxlength="80" placeholder="Orari / durata (es. sabato 14–18)">
+      <textarea id="giX" maxlength="600" placeholder="Descrizione: cosa si fa, perché è bello" style="min-height:90px"></textarea>
+      <input type="text" id="giL" maxlength="300" placeholder="Link (facoltativo)" inputmode="url">
+      <button class="big">Proponi</button>
+     </form>`}</div>`;
+   }
+  }
+  body.innerHTML=h;
+  $("gOut").onclick=logout;
+  body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>post({a:"rsvp",v:b.dataset.r}));
+  body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);editDates=true;paint()});
+  if($("gEditD"))$("gEditD").onclick=()=>{editDates=true;sel=new Set(me.dates);paint()};
+  if($("gSaveD"))$("gSaveD").onclick=async()=>{const first=!me.dates.length;editDates=false;await post({a:"dates",dates:[...sel]});if(first&&$("gIdeas"))$("gIdeas").scrollIntoView({behavior:reduce?"auto":"smooth"})};
+  body.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>post({a:"like",idea:b.dataset.like}));
+  body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>post({a:"unidea",idea:b.dataset.del}));
+  if($("giY"))$("giY").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;iType=iType===b.dataset.t?"":b.dataset.t;$("giY").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===iType))};
+  if($("gIdeaF"))$("gIdeaF").onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+   await post({a:"idea",title:v("giT"),type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),link:v("giL")});iType="";toast("Idea proposta, grazie!")};
+ }
+ paint();
+ if(tok)refresh();
+ setInterval(()=>{if(!document.hidden)refresh()},20000);
+ addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+}
+
+// torre di controllo: Chiara vede solo che succede qualcosa
+let srv={};
+function onServer(j){srv=j;paintTower();if(isOwner&&$("orgDlg").open)orgPaint()}
+function paintTower(){
+ const s=srv.secret,t=$("tower");if(!t)return;
+ const dec=s||(isOwner?adminDec():null);
+ if(dec&&dec.date){const d=parse(dec.date.split("_")[0]);TRIP.date=d.toLocaleDateString("it-IT",{day:"2-digit",month:"short"}).toUpperCase()}
+ if(!s){t.hidden=true;return}
+ t.hidden=false;
+ const bar=w=>`<span class="bar" style="width:${w}px"></span>`,W=[64,92,48,110,76,58];
+ $("towerT").textContent=s.n?"Le passeggere stanno organizzando qualcosa":"Ancora tutto tranquillo in cabina";
+ $("towerL").innerHTML=s.ev.map((x,i)=>{const d=new Date(x.t),tm=isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+  return `<li><time>${tm}</time><span>${x.k==="idea"?"Nuova idea: ":x.k==="voto"?"Una passeggera ha votato ":"Una passeggera ha risposto "}${bar(W[i%W.length])}</span></li>`}).join("")||`<li>Le passeggere non hanno ancora iniziato.</li>`;
+ $("towerD").innerHTML=(s.date?`<p class="dec"><span class="sub" style="font-size:13px">Data del nubilato</span><b>${esc(keyTxt(s.date))}</b></p>`:"")+(s.chosen?`<p class="dec"><b>Abbiamo scelto cosa fare.</b>Destinazione: ${bar(90)} TOP SECRET</p>`:"");
+}
+
+// pannello dell'organizzatrice
+let orgData={risposte:{},idee:{},piano:{}};
+const adminDec=()=>orgData.piano;
+function waNum(t){let d=String(t||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d[0]==="3")d="39"+d;return d}
+const guestLink=()=>srv.guestKey?location.origin+location.pathname+"#g="+srv.guestKey:"";
+const inviteMsg=n=>`Ciao${n?" "+n:""}! ✈️ Stiamo organizzando l'addio al nubilato di Chiara e sei sulla lista passeggeri. Entra con il tuo nome e il tuo numero, vota le date e proponi le tue idee entro il 30 gennaio. Chiara non vede niente!\n${guestLink()}`;
 function orgPaint(){
- const nc=Object.keys(conf).filter(k=>guests[k]).length,nb=Object.values(guests).filter(g=>g.rating&&g.rating!=="r4").length;
- $("orgWho").innerHTML=[["conf","Solo confermate",nc],["bordo","Tutte a bordo",nb]].map(([k,l,n])=>`<button type="button" class="chip" data-w="${k}" aria-pressed="${orgWho===k}">${l} · ${n}</button>`).join("");
- const ppl=orgPeople(),noTel=ppl.filter(g=>!g.tel).length;
- $("orgCount").textContent=ppl.length?(ppl.length===1?"1 persona":`${ppl.length} persone`)+(noTel?`, ${noTel} senza numero`:"")+(orgWho==="bordo"?". Escluse quelle che Chiara sta ancora annusando.":"."):(orgWho==="conf"?"Nessuna confermata per ora: conferma le persone dalla lista passeggeri, oppure scegli Tutte a bordo.":"Nessuna persona a bordo per ora.");
- $("orgVcf").disabled=$("orgNums").disabled=!ppl.some(g=>g.tel);
- const pr=ranges(pref),bz=ranges(busy),dp=datePoll();
- $("orgMsg").value=["Benvenute a bordo del volo CP2710! ✈️","Siamo il gruppo per organizzare l'addio al nubilato di Chiara. Il matrimonio è il 23 settembre 2027, quindi il nubilato deve atterrare prima.","",
-  pr.length?"📅 Le date che Chiara preferisce:\n"+pr.map(r=>"• "+rangeTxt(r)).join("\n"):"📅 Chiara non ha ancora indicato date preferite.",
-  bz.length?"\n🚫 Quando Chiara non c'è:\n"+bz.map(r=>"• "+rangeTxt(r)).join("\n"):"",
-  "","Primo step: capire quando ci siete e cosa vi piacerebbe fare. Rispondete ai due sondaggi qui sotto, anche con più risposte. 🙏","","Destinazione: top secret 🤫"].filter((x,i,a)=>x!==""||a[i-1]!=="").join("\n");
- $("orgPoll1").textContent="Quando ci sei?\n"+dp.map(o=>"• "+o).join("\n");
- $("orgPoll2").textContent="Cosa ti piacerebbe fare?\n"+ACTS.map(o=>"• "+o).join("\n");
- $("orgWa").href="https://wa.me/?text="+encodeURIComponent($("orgMsg").value);
+ const R=orgData.risposte,I=orgData.idee,P=orgData.piano||{};
+ const ppl=Object.entries(guests).sort((a,b)=>(a[1].added||0)-(b[1].added||0));
+ const yes=ppl.filter(([id])=>R[id]?.rsvp==="si").length,no=ppl.filter(([id])=>R[id]?.rsvp==="no").length;
+ $("orgCount").textContent=`${Object.values(R).filter(r=>r.dates?.length).length} hanno votato le date · ${yes} ci sono · ${no} non possono. Proposte fino al 30 gennaio 2027, poi le conferme.`;
+ $("orgWa").href="https://wa.me/?text="+encodeURIComponent(inviteMsg(""));
+ $("orgPeople").innerHTML=ppl.map(([id,g])=>{const r=R[id],s=!r?.rsvp?"Non ha risposto":r.rsvp==="no"?"Non può":r.dates?.length?"Ci sono, ha votato":"Ci sono";
+  return `<div><span>${esc(g.name)}<small>${s}</small></span>${g.tel?`<a class="btn sec" href="https://wa.me/${waNum(g.tel)}?text=${encodeURIComponent(inviteMsg(g.name.split(/\s+/)[0]))}" target="_blank" rel="noopener" style="text-decoration:none">${r?.rsvp?"Scrivi":"Invita"}</a>`:"<small>senza numero</small>"}</div>`}).join("")||`<div><span>Nessuna persona in lista.</span></div>`;
+ const opts=optRanges([...pref],[...busy]),votes={},who={};
+ Object.entries(R).forEach(([id,r])=>{if(r.rsvp==="no")return;(r.dates||[]).forEach(k=>{votes[k]=(votes[k]||0)+1;(who[k]=who[k]||[]).push((guests[id]?.name||r.name||"").split(/\s+/)[0])})});
+ const keys=[...new Set([...opts,...Object.keys(votes)])].sort((a,b)=>(votes[b]||0)-(votes[a]||0)||a.localeCompare(b));
+ $("orgDates").innerHTML=keys.map(k=>`<div><span>${P.date===k?"✓ ":""}${esc(keyTxt(k))}<small>${votes[k]||0} voti${who[k]?": "+esc(who[k].join(", ")):""}</small></span><button type="button" class="${P.date===k?"":"sec"}" data-pick="${k}">${P.date===k?"Annulla":"Scegli"}</button></div>`).join("")||`<div><span>Chiara non ha ancora indicato date preferite.</span></div>`;
+ const ideas=Object.entries(I).map(([id,d])=>({id,...d,n:(d.likes||[]).length})).sort((a,b)=>b.n-a.n||(a.at||0)-(b.at||0));
+ $("orgIdeas").innerHTML=ideas.map(i=>`<div><span><b>${esc(i.title)}</b> · ${i.n} ♥${tagsHtml(i)}${i.text?`<small>${esc(i.text)}</small>`:""}<small>da ${esc(i.byName||"te")}${i.link?" · "+linkHtml(i.link):""}</small></span><button type="button" class="sec" data-idel="${esc(i.id)}">Elimina</button></div>`).join("")||`<div><span>Ancora nessuna idea.</span></div>`;
+ if(document.activeElement!==$("orgPlan"))$("orgPlan").value=P.plan||"";
+ $("orgChosen").textContent=P.chosen?"Deciso ✓ · Annulla":"Segna come deciso";
 }
-async function copyTxt(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast(ok)}
-$("orgBtn").onclick=()=>{orgWho=Object.keys(conf).some(k=>guests[k])?"conf":"bordo";orgPaint();$("orgDlg").showModal()};
+function orgSetPlan(ch){const P={...(orgData.piano||{}),...ch};orgData.piano=P;db.doc("decisioni/piano").set(P).catch(()=>toast("Non salvato, riprova"));orgPaint()}
+$("oiY").innerHTML=`<option value="">Tipologia</option>`+TYPES.map(t=>`<option>${esc(t)}</option>`).join("");
+$("orgBtn").onclick=()=>{orgPaint();$("orgDlg").showModal()};
 $("orgClose").onclick=()=>$("orgDlg").close();
-$("orgWho").onclick=e=>{const b=e.target.closest("[data-w]");if(b){orgWho=b.dataset.w;orgPaint()}};
-$("orgMsg").oninput=()=>{$("orgWa").href="https://wa.me/?text="+encodeURIComponent($("orgMsg").value)};
-$("orgCopy").onclick=()=>copyTxt($("orgMsg").value,"Messaggio copiato: incollalo nel gruppo");
-$("orgP1").onclick=()=>copyTxt(datePoll().join("\n"),"Opzioni delle date copiate");
-$("orgP2").onclick=()=>copyTxt(ACTS.join("\n"),"Opzioni delle attività copiate");
-$("orgNums").onclick=()=>copyTxt(orgPeople().filter(g=>g.tel).map(g=>g.name+": "+g.tel).join("\n"),"Numeri copiati");
-$("orgVcf").onclick=async()=>{
- const v=s=>String(s).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
- const txt=orgPeople().filter(g=>g.tel).map(g=>["BEGIN:VCARD","VERSION:3.0","FN:"+v(g.name),"N:"+v(g.name)+";;;;","TEL;TYPE=CELL:"+g.tel,g.email?"EMAIL:"+v(g.email):"","NOTE:Nubilato di Chiara","END:VCARD"].filter(Boolean).join("\r\n")).join("\r\n");
- const blob=new Blob([txt],{type:"text/vcard"});
- try{if(downloads)await downloads.save({filename:"nubilato-passeggere.vcf",data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="nubilato-passeggere.vcf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){toast("Download non riuscito, usa Copia numeri")}
-};
+$("orgCopy").onclick=async()=>{const t=inviteMsg("");try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast("Link e messaggio copiati")};
+$("orgDates").onclick=e=>{const b=e.target.closest("[data-pick]");if(b)orgSetPlan({date:orgData.piano?.date===b.dataset.pick?null:b.dataset.pick})};
+$("orgIdeas").onclick=e=>{const b=e.target.closest("[data-idel]");if(b){delete orgData.idee[b.dataset.idel];db.collection("idee").doc(b.dataset.idel).delete().catch(()=>{});orgPaint()}};
+$("orgIdeaF").onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();let l=v("oiL");if(l&&!/^https?:\/\//i.test(l))l="https://"+l;
+ const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={title:v("oiT"),type:v("oiY"),city:v("oiC"),budget:v("oiB"),hours:v("oiH"),text:v("oiX"),link:l,by:"admin",byName:"chi organizza",likes:[],at:Date.now()};
+ orgData.idee[id]=d;db.collection("idee").doc(id).set(d).then(()=>toast("Idea aggiunta")).catch(()=>toast("Non salvata, riprova"));$("orgIdeaF").reset();orgPaint()};
+$("orgChosen").onclick=()=>orgSetPlan({plan:$("orgPlan").value.trim(),chosen:!orgData.piano?.chosen});
+$("orgPlan").onchange=()=>orgSetPlan({plan:$("orgPlan").value.trim()});
 const BRIEF_URL=location.origin+location.pathname+"#briefing";
 
 function lock(on,msg){$("lock").hidden=!on;if(on){$("lockMsg").textContent=msg||(accessKey?"Password non valida, riprova.":"Inserisci la password che ti hanno dato per salire a bordo.");try{localStorage.removeItem("nubilato-k")}catch(e){}accessKey="";setTimeout(()=>$("pw").focus(),50)}}
@@ -3243,7 +3426,7 @@ function sheetDb(url){
  const snapCol=c=>{const docs=rows.filter(r=>r[0]===c).map(r=>({id:r[1],exists:true,data:()=>r[2]}));return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}};
  const snapDoc=(c,id)=>{const r=rows.find(r=>r[0]===c&&r[1]===id);return {id,exists:!!r,data:()=>r?r[2]:undefined,metadata:{fromCache:false,hasPendingWrites:false}}};
  const emit=()=>subs.forEach(f=>{try{f()}catch(e){}});
- async function pull(){if(pend)return;const r=await fetch(url+(url.includes("?")?"&":"?")+"k="+encodeURIComponent(accessKey||adminKey)+"&t="+Date.now());const j=await r.json();if(j.error==="forbidden"){lock(true);throw {code:"forbidden"}}if(pend)return;rows=(j.rows||[]).map(x=>[x[0],x[1],typeof x[2]==="string"?JSON.parse(x[2]):x[2]]);emit()}
+ async function pull(){if(pend)return;const r=await fetch(url+(url.includes("?")?"&":"?")+"k="+encodeURIComponent(accessKey||adminKey)+"&t="+Date.now());const j=await r.json();if(j.error==="forbidden"){lock(true);throw {code:"forbidden"}}if(pend)return;rows=(j.rows||[]).map(x=>[x[0],x[1],typeof x[2]==="string"?JSON.parse(x[2]):x[2]]);emit();onServer(j)}
  async function post(b){
   pend++;
   const i=rows.findIndex(r=>r[0]===b.c&&r[1]===b.id);
@@ -3267,10 +3450,17 @@ try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStor
 (async()=>{
  downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  if(!API){showWarn();return}
+ if(document.documentElement.classList.contains("guest")){$("ospite").hidden=false;guestApp();return}
  if(!accessKey&&!adminKey){lock(true);return}
  const timer=setTimeout(()=>{if(!online){$("status").textContent="Sto ancora cercando di collegarmi…"}},10000);
  db=sheetDb(API);isOwner=!!adminKey;$("orgBtn").hidden=!isOwner;
  confCol=db.collection("conferme");
+ if(isOwner){
+  const toMap=snap=>{const m={};snap.docs.forEach(d=>m[d.id]=d.data());return m};
+  db.collection("risposte").onSnapshot(sn=>{orgData.risposte=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
+  db.collection("idee").onSnapshot(sn=>{orgData.idee=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
+  db.doc("decisioni/piano").onSnapshot(sn=>{orgData.piano=sn.exists?sn.data():{};paintTower();if($("orgDlg").open)orgPaint()},()=>{});
+ }
  confCol.onSnapshot(snap=>{const c={};snap.docs.forEach(d=>{if(d.data().ok)c[d.id]=true});conf=c;render()},()=>{});
  col=db.collection("invitate");
  calDoc=db.doc("calendario/occupata");
