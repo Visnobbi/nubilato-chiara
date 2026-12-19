@@ -440,7 +440,7 @@ html .kind.ktrip,html .itags span.kind.ktrip{background:#0a84ff;color:#fff;paddi
 .qsl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 26px;box-sizing:border-box;min-height:70dvh}
 #waDlg.sheet{inset:0;max-width:none;width:100vw;height:100dvh;max-height:none;border-radius:0;background:radial-gradient(120% 70% at 50% 0%,rgba(37,211,102,.18),transparent 60%),#0b141a}
 #waDlg #waBody.sbody{flex:1;background:none;padding:0 0 30px;overflow:hidden}
-.qclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;padding:0;line-height:40px}
+.qclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;padding:0;line-height:40px;min-height:0!important;min-width:0;box-sizing:border-box}
 .qtop{margin:calc(22px + env(safe-area-inset-top,0px)) 0 0;text-align:center;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#25d366}.qtop small{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:#8696a0;font-size:13px;margin-top:3px}
 .cloud{position:relative;max-width:100%;background:#fff;color:#111;border-radius:34px;padding:26px 28px;font-size:clamp(24px,6.6vw,34px);font-weight:600;line-height:1.25;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);white-space:pre-wrap;word-wrap:break-word}
 .cloud::after{content:"";position:absolute;left:44px;bottom:-22px;width:34px;height:34px;background:#fff;border-radius:0 0 34px 0;transform:skewX(-25deg);clip-path:polygon(0 0,100% 0,0 100%)}
@@ -3895,7 +3895,7 @@ document.querySelectorAll("dialog.sheet").forEach(d=>{
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
 });
 // aggiornamento automatico: se è uscita una versione nuova del sito, ricarica (GitHub Pages tiene la pagina in cache fino a 10 minuti)
-const BUILD="1797709305";
+const BUILD="1797709488";
 async function checkBuild(){try{const t=await fetch(location.pathname+"?build="+Date.now(),{cache:"reload"}).then(r=>r.text());const m=t.match(/const BUILD=.(\d+)./);if(m&&m[1]!==BUILD&&!document.querySelector("dialog[open]")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))location.reload()}catch(e){}}
 addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});setTimeout(checkBuild,3000);setInterval(()=>{if(!document.hidden)checkBuild()},120000);
 // router
