@@ -428,6 +428,14 @@ html .kind.ktrip,html .itags span.kind.ktrip{background:#0a84ff;color:#fff;paddi
 .waud button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:#aebac1;font-size:22px;cursor:pointer;padding:0}
 .wawave{flex:1;display:flex;align-items:center;gap:2px;height:26px}.wawave i{flex:1;background:#8696a0;border-radius:2px;min-height:3px}.wawave i.on{background:#53bdeb}
 .waud small{font-size:11px;color:#8696a0}
+#waBody.sbody{display:flex;flex-direction:column;justify-content:center;padding:12px 0 24px}
+.qsw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qsw::-webkit-scrollbar{display:none}
+.qsl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:10px 22px;box-sizing:border-box;min-height:52vh}
+.qq{font-size:96px;line-height:.6;color:#25d366;font-family:Georgia,serif;margin-bottom:6px}
+.qsl .wab{max-width:100%;font-size:21px;line-height:1.35;padding:10px 14px 12px}.qsl .wab .wn{font-size:15px}.qsl .wam .av{width:38px;height:38px;font-size:17px}
+.qby{margin:22px 0 0 44px;color:#8696a0;font-size:14px}
+.qdots{display:flex;justify-content:center;gap:7px;margin-top:6px}.qdots i{width:7px;height:7px;border-radius:50%;background:#3b4a54}.qdots i.on{background:#25d366}
+.qhint{text-align:center;color:#8696a0;font-size:13px;margin:12px 0 0}
 .waempty{text-align:center;color:#8696a0;margin-top:40px}
 .oquo{display:flex;gap:8px;align-items:flex-start;background:var(--fill);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:14px}.oquo span{flex:1}.oquo small{color:var(--muted)}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
@@ -3787,12 +3795,13 @@ function waPaint(){
  const L=qList();
  $("waMembers").textContent=[...new Set(L.map(q=>q.name).filter(Boolean))].join(", ")||"Le passeggere";
  if(!L.length){$("waBody").innerHTML=`<p class="waempty">Il gruppo è stranamente silenzioso… per ora.</p>`;return}
- let prev="";
- $("waBody").innerHTML=`<div class="waday"><span>Citazioni memorabili</span></div>`+L.map(q=>{const first=q.name!==prev;prev=q.name;const c=waCol(q.name||"?");
+ $("waBody").innerHTML=`<div class="qsw" id="qsw">${L.map((q,k)=>{const c=waCol(q.name||"?");
   let seed=q.o||7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
   const body=q.audio?`<div class="waud"><button type="button" data-play="${esc(q.id)}" aria-label="Ascolta">▶</button><span class="wawave">${Array.from({length:28},()=>`<i style="height:${20+Math.round(rnd()*80)}%"></i>`).join("")}</span><small>${esc(q.dur||"")}</small></div>`
    :`<span class="wt">${esc(q.text||"")}</span>`;
-  return `<div class="wam${first?" first":""}${q.react?" hasr":""}"><span class="av" style="background:${c}">${esc((q.name||"?")[0].toUpperCase())}</span><div class="wab">${first?`<span class="wn" style="color:${c}">${esc(q.name||"")}</span>`:""}${q.reply?`<span class="wq"><b>${esc(q.reply.name||"")}</b><span>${esc(q.reply.text||"")}</span></span>`:""}${body}<time>${esc(q.time||"")}</time>${q.react?`<span class="wr">${esc(q.react)}</span>`:""}</div></div>`}).join("");
+  return `<section class="qsl"><div class="qq">“</div><div class="wam first${q.react?" hasr":""}"><span class="av" style="background:${c}">${esc((q.name||"?")[0].toUpperCase())}</span><div class="wab"><span class="wn" style="color:${c}">${esc(q.name||"")}</span>${q.reply?`<span class="wq"><b>${esc(q.reply.name||"")}</b><span>${esc(q.reply.text||"")}</span></span>`:""}${body}<time>${esc(q.time||"")}</time>${q.react?`<span class="wr">${esc(q.react)}</span>`:""}</div></div><p class="qby">— ${esc(q.name||"")}, dal gruppo del nubilato</p></section>`}).join("")}</div>
+  <div class="qdots" id="qdots">${L.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div><p class="qhint">${L.length>1?"Scorri per la prossima ›":""}</p>`;
+ const sw=$("qsw");sw.onscroll=()=>{const k=Math.round(sw.scrollLeft/sw.clientWidth);$("qdots").querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i===k));$("waBody").querySelector(".qhint").textContent=k<L.length-1?"Scorri per la prossima ›":"Fine delle citazioni";if(waAudio&&!waAudio.paused){waAudio.pause();document.querySelectorAll("[data-play]").forEach(x=>x.textContent="▶")}};
 }
 let waAudio=null;
 $("waBody").onclick=e=>{const b=e.target.closest("[data-play]");if(!b)return;const q=quotes[b.dataset.play];if(!q||!q.audio)return;
