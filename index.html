@@ -383,6 +383,11 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .spystamp{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid #ff375f;color:#ff375f;font-weight:800;font-size:30px;letter-spacing:.06em;padding:6px 16px;border-radius:12px;background:rgba(0,0,0,.55)}
 .cchip{cursor:pointer;color:var(--blue);font-weight:600}
 .c3cm{margin-top:10px;min-height:0;padding:7px 12px;border-radius:16px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.paxtot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:16px 18px;border-radius:20px;background:linear-gradient(140deg,#2997ff,#5e5ce6);color:#fff;text-decoration:none}
+.paxtot small{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.paxtot b{display:block;font-size:22px;margin-top:2px}.paxtot #paxTot{font-size:34px}
+.paxtot .chev{color:#fff;opacity:.8}
+#tower{margin-top:14px}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 .opt .rank{font-size:18px;flex:none}
 .facts{display:grid;gap:0;margin:16px 0 0;background:var(--fill);border-radius:16px;padding:2px 14px}
@@ -479,21 +484,22 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
    <p class="hint" id="sendHint" hidden>Copiato! Ora apri la chat su WhatsApp, tieni premuto nel campo del messaggio e scegli Incolla.</p>
    <a class="btn sec big" id="sendWa" href="https://wa.me/" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none">Apri WhatsApp</a>
   </div>
-  <div class="menu">
-   <a href="#aggiungi" class="mi"><span class="mic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 4-6 7-6s4 1 5 2M19 13v6M16 16h6"/></svg></span><span class="mt"><b>Aggiungi persona</b><small>Dalla rubrica, a mano o incollando una lista</small></span><span class="chev">›</span></a>
-   <a href="#passeggeri" class="mi"><span class="mic" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M7 4v9a2 2 0 0 0 2 2h7M7 15l-2 5M16 15l2 5M11 11h6"/></svg></span><span class="mt"><b>Lista passeggeri</b><small id="paxSub">Chi è a bordo e in quale classe</small></span><span class="chev">›</span></a>
-   <a href="#date" class="mi"><span class="mic" style="background:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Segna una data</b><small>Quando non ci sei o quando preferisci</small></span><span class="chev">›</span></a>
-  </div>
-  <button type="button" class="big passbtn" id="myPass" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Scarica la tua carta d'imbarco</button>
-  <div class="stat wed" style="margin-top:14px"><div class="day"><small>set</small><strong>23</strong></div><p><strong>Il matrimonio, tra <span id="hDays">–</span> giorni</strong>Giovedì 23 settembre 2027, ore 17, Rignano Flaminio. Il nubilato deve atterrare prima.</p></div>
-  <button type="button" class="big sec" id="orgBtn" hidden>Organizza il nubilato (solo per te)</button>
-<div class="tally" id="tally"></div>
+  <a href="#passeggeri" class="paxtot"><span><small>Lista passeggeri</small><b><span id="paxTot">0</span> <span id="paxTotL">passeggere in lista</span></b></span><span class="chev">›</span></a>
   <div class="card tower" id="tower" hidden>
    <p class="sub" style="margin:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">Torre di controllo</p>
    <h3 id="towerT"></h3>
    <ul id="towerL"></ul>
    <div id="towerD"></div>
   </div>
+  <div class="menu" style="margin-top:14px">
+   <a href="#date" class="mi"><span class="mic" style="background:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Segna una data</b><small>Quando non ci sei o quando preferisci</small></span><span class="chev">›</span></a>
+   <a href="#aggiungi" class="mi"><span class="mic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 4-6 7-6s4 1 5 2M19 13v6M16 16h6"/></svg></span><span class="mt"><b>Aggiungi persona</b><small>Dalla rubrica, a mano o incollando una lista</small></span><span class="chev">›</span></a>
+   <a href="#passeggeri" class="mi"><span class="mic" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M7 4v9a2 2 0 0 0 2 2h7M7 15l-2 5M16 15l2 5M11 11h6"/></svg></span><span class="mt"><b>Lista passeggeri</b><small id="paxSub">Chi è a bordo e in quale classe</small></span><span class="chev">›</span></a>
+  </div>
+  <button type="button" class="big passbtn" id="myPass" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>Scarica la tua carta d'imbarco</button>
+  <div class="stat wed" style="margin-top:14px"><div class="day"><small>set</small><strong>23</strong></div><p><strong>Il matrimonio, tra <span id="hDays">–</span> giorni</strong>Giovedì 23 settembre 2027, ore 17, Rignano Flaminio. Il nubilato deve atterrare prima.</p></div>
+  <button type="button" class="big sec" id="orgBtn" hidden>Organizza il nubilato (solo per te)</button>
+<div class="tally" id="tally"></div>
  </div></div>
 </section>
 
@@ -3156,6 +3162,7 @@ function render(){
  $("tally").innerHTML=RATES.map(r=>`<div class="${r.id}"><b>${all.filter(([,g])=>g.rating===r.id).length}</b><span>${r.short}</span></div>`).join("");
  $("badge").textContent=all.length||"";
  const seated=all.filter(([,g])=>g.rating).length,gate=all.length-seated;
+ $("paxTot").textContent=all.length;$("paxTotL").textContent=all.length===1?"passeggera in lista":"passeggere in lista";
  $("paxSub").textContent=all.length?`${seated} a bordo`+(gate?`, ${gate} al gate`:""):"Chi è a bordo e in quale classe";
  const gateRows=all.filter(([,g])=>!g.rating&&hit(g));
  $("gate").innerHTML=gateRows.length?`<div class="group r0 gate" style="margin-top:14px"><h3><i style="background:var(--orange)"></i>Al gate: tocca quanto la vuoi a bordo · ${gateRows.length}</h3><div class="rows">${gateRows.map(([id,g])=>row(id,g)).join("")}</div></div>`:"";
