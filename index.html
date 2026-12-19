@@ -437,7 +437,17 @@ html .kind.ktrip,html .itags span.kind.ktrip{background:#0a84ff;color:#fff;paddi
 .waud small{font-size:11px;color:#8696a0}
 #waBody.sbody{display:flex;flex-direction:column;justify-content:center;padding:12px 0 24px}
 .qsw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qsw::-webkit-scrollbar{display:none}
-.qsl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:10px 22px;box-sizing:border-box;min-height:52vh}
+.qsl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 26px;box-sizing:border-box;min-height:70dvh}
+#waDlg.sheet{inset:0;max-width:none;width:100vw;height:100dvh;max-height:none;border-radius:0;background:radial-gradient(120% 70% at 50% 0%,rgba(37,211,102,.18),transparent 60%),#0b141a}
+#waDlg #waBody.sbody{flex:1;background:none;padding:0 0 30px;overflow:hidden}
+.qclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;padding:0;line-height:40px}
+.qtop{margin:calc(22px + env(safe-area-inset-top,0px)) 0 0;text-align:center;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#25d366}.qtop small{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:#8696a0;font-size:13px;margin-top:3px}
+.cloud{position:relative;max-width:100%;background:#fff;color:#111;border-radius:34px;padding:26px 28px;font-size:clamp(24px,6.6vw,34px);font-weight:600;line-height:1.25;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);white-space:pre-wrap;word-wrap:break-word}
+.cloud::after{content:"";position:absolute;left:44px;bottom:-22px;width:34px;height:34px;background:#fff;border-radius:0 0 34px 0;transform:skewX(-25deg);clip-path:polygon(0 0,100% 0,0 100%)}
+.cloud .wq{display:block;text-align:left;background:#eef2f4;border-left:4px solid #53bdeb;border-radius:10px;padding:6px 10px;margin:-6px 0 14px;font-size:15px;font-weight:400}.cloud .wq b{color:#0b7fc2}.cloud .wq span{color:#555}
+.cloud .wr{position:absolute;right:18px;bottom:-16px;background:#fff;border:3px solid #0b141a;border-radius:14px;padding:2px 8px;font-size:15px;color:#111}
+.cloud.aud{min-width:240px}.cloud .waud button{color:#111;font-size:26px}.cloud .wawave i{background:#9aa5ab}.cloud .wawave i.on{background:#25d366}.cloud .waud small{color:#666;font-size:13px}
+.cby{display:flex;align-items:center;gap:10px;align-self:flex-start;margin:34px 0 0 16px}.cby .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#0b141a;font-size:17px}.cby b{font-size:17px}.cby small{color:#8696a0;font-size:13px}
 .qq{font-size:96px;line-height:.6;color:#25d366;font-family:Georgia,serif;margin-bottom:6px}
 .qsl .wab{max-width:100%;font-size:21px;line-height:1.35;padding:10px 14px 12px}.qsl .wab .wn{font-size:15px}.qsl .wam .av{width:38px;height:38px;font-size:17px}
 .qby{margin:22px 0 0 44px;color:#8696a0;font-size:14px}
@@ -745,7 +755,7 @@ if(location.hash!=="#briefing"&&localStorage.getItem("nubilato-mode")==="g"&&loc
  </div>
 </dialog>
 <dialog id="waDlg" class="sheet" aria-label="Il gruppo del nubilato">
- <div class="shead"><button type="button" class="plain strong" id="waClose">‹ Chiudi</button><div class="wahd"><i>🪂</i><span><b>Nubilato di Chiara</b><small id="waMembers">Le passeggere</small></span></div></div>
+ <button type="button" class="qclose" id="waClose" aria-label="Chiudi">✕</button><p class="qtop">Sentiment dal gruppo<small id="waMembers"></small></p>
  <div class="sbody" id="waBody"></div>
 </dialog>
 <dialog id="passDlg" class="sheet" aria-labelledby="passT">
@@ -3807,7 +3817,7 @@ function waPaint(){
   let seed=q.o||7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
   const body=q.audio?`<div class="waud"><button type="button" data-play="${esc(q.id)}" aria-label="Ascolta">▶</button><span class="wawave">${Array.from({length:28},()=>`<i style="height:${20+Math.round(rnd()*80)}%"></i>`).join("")}</span><small>${esc(q.dur||"")}</small></div>`
    :`<span class="wt">${esc(q.text||"")}</span>`;
-  return `<section class="qsl"><div class="qq">“</div><div class="wam first${q.react?" hasr":""}"><span class="av" style="background:${c}">${esc((q.name||"?")[0].toUpperCase())}</span><div class="wab"><span class="wn" style="color:${c}">${esc(q.name||"")}</span>${q.reply?`<span class="wq"><b>${esc(q.reply.name||"")}</b><span>${esc(q.reply.text||"")}</span></span>`:""}${body}<time>${esc(q.time||"")}</time>${q.react?`<span class="wr">${esc(q.react)}</span>`:""}</div></div><p class="qby">— ${esc(q.name||"")}, dal gruppo del nubilato</p></section>`}).join("")}</div>
+  return `<section class="qsl"><div class="cloud${q.audio?" aud":""}">${q.reply?`<span class="wq"><b>${esc(q.reply.name||"")}</b><span>${esc(q.reply.text||"")}</span></span>`:""}${body}${q.react?`<span class="wr">${esc(q.react)}</span>`:""}</div><div class="cby"><span class="av" style="background:${c}">${esc((q.name||"?")[0].toUpperCase())}</span><b style="color:${c}">${esc(q.name||"")}</b><small>${esc(q.time||"")}</small></div></section>`}).join("")}</div>
   <div class="qdots" id="qdots">${L.map((_,k)=>`<i${k?"":` class="on"`}></i>`).join("")}</div><p class="qhint">${L.length>1?"Scorri per la prossima ›":""}</p>`;
  const sw=$("qsw");sw.onscroll=()=>{const k=Math.round(sw.scrollLeft/sw.clientWidth);$("qdots").querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i===k));$("waBody").querySelector(".qhint").textContent=k<L.length-1?"Scorri per la prossima ›":"Fine delle citazioni";if(waAudio&&!waAudio.paused){waAudio.pause();document.querySelectorAll("[data-play]").forEach(x=>x.textContent="▶")}};
 }
