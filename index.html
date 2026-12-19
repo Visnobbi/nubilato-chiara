@@ -2664,6 +2664,7 @@ var qrcode = function() {
 </script>
 <script>
 {
+const API="https://script.google.com/macros/s/AKfycbw3NRHjFr7R-XNN-Wvh3ptfedXm5opXYkzefXsHdGu9DOrom5JIC2MnBRCTp5K4oIrFKw/exec";
 const RATES=[
  {id:"r1",label:"Senza di lei non si decolla",short:"Non si decolla senza"},
  {id:"r2",label:"La voglio in tandem",short:"In tandem"},
@@ -3096,7 +3097,6 @@ addEventListener("hashchange",route);route();showModes();
 guests=loadLocal();render();
 // ===== Collegamento al Google Sheet =====
 // Incolla tra le virgolette l'indirizzo della web app di Apps Script (finisce con /exec)
-const API="https://script.google.com/macros/s/AKfycbw3NRHjFr7R-XNN-Wvh3ptfedXm5opXYkzefXsHdGu9DOrom5JIC2MnBRCTp5K4oIrFKw/exec";
 function sheetDb(url){
  let rows=[],subs=[],pend=0;
  const snapCol=c=>{const docs=rows.filter(r=>r[0]===c).map(r=>({id:r[1],exists:true,data:()=>r[2]}));return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}};
