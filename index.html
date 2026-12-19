@@ -130,6 +130,9 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:up .25s ease-out
 .sbody{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));flex:1 1 auto;min-height:0}
 html.locked,html.locked body{overflow:hidden;height:100%}
 @media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+.sfoot{flex:none;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:inherit}
+#passDlg .sbody{display:flex;align-items:center;justify-content:center;padding-bottom:10px}
+#passDlg{height:92dvh}
 dialog::backdrop{background:rgba(0,0,0,.4)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
 .row .danger{grid-column:1/-1}
@@ -328,7 +331,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
 <section class="view" id="briefing" hidden>
  <div class="navbar"><a href="#" class="back">‹ Home</a><b>Briefing di bordo</b></div>
  <div class="band"><div class="wrap">
-  <h1 style="font-size:clamp(30px,7vw,44px)">Benvenuta a bordo del volo NB 2309</h1>
+  <h1 style="font-size:clamp(30px,7vw,44px)">Benvenuta a bordo del volo CP2710</h1>
   <p class="sub" style="margin-top:8px">Hai scansionato la carta d'imbarco: ora il briefing di sicurezza è obbligatorio. Leggilo con la voce dell'hostess.</p>
   <div class="rows brief" id="briefList"></div>
   <div class="card capt"><small>Annuncio dal comandante</small><q id="captQ"></q><cite id="captW"></cite></div>
@@ -373,9 +376,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 10p
 <dialog id="passDlg" class="sheet" aria-labelledby="passT">
  <div class="shead"><span></span><b id="passT">Carta d'imbarco</b><button type="button" class="plain strong" id="passClose">Fine</button></div>
  <div class="sbody">
-  <img id="passImg" alt="Carta d'imbarco" style="width:100%;border-radius:16px;display:block">
-  <p class="sub" style="margin:12px 0 0;text-align:center">Sull'iPhone tieni premuta l'immagine e scegli Salva in Foto.</p>
-  <button type="button" class="big" id="passSave" style="margin-top:12px">Scarica</button>
+  <img id="passImg" alt="Carta d'imbarco" style="display:block;margin:0 auto;max-width:100%;max-height:100%;border-radius:16px;object-fit:contain">
+ </div>
+ <div class="sfoot">
+  <button type="button" class="big" id="passSave">Scarica</button>
+  <p class="sub" style="margin:8px 0 0;text-align:center;font-size:13px">Oppure tieni premuta l'immagine e scegli Salva in Foto.</p>
  </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -2984,7 +2989,7 @@ $("eOk").onchange=async()=>{
 function hash(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function fitText(ctx,t,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;s-=2}while(ctx.measureText(t).width>max&&s>20);return t}
 // Dati del volo: quando la destinazione e la data sono decise, cambiali qui
-const TRIP={from:"ROM",fromName:"Roma",to:"",toName:"",date:"TBC",boarding:"TBC",gate:"TBC",flight:"NB 2309"};
+const TRIP={from:"ROM",fromName:"Roma",to:"",toName:"",date:"TBC",boarding:"TBC",gate:"TBC",flight:"CP2710"};
 function makePass(p){
  const W=1080,H=1720,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  const F=(w,s)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif`;
