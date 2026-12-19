@@ -357,6 +357,19 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .irow{transition:background .15s}.irow:active{background:#3a3a3c}
 .irow>.irimg{flex:none;width:76px;height:76px}
 .irimg img,.gdimg img{object-position:50% 32%}
+.vprog{height:6px;border-radius:3px;background:rgba(127,127,127,.3);overflow:hidden;margin-top:8px;width:100%}
+.vprog i{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .3s}
+.deckwrap>.vprog{flex:none;margin-top:0}
+.bigcta .vprog{background:rgba(127,127,127,.35)}
+.gwarn{display:block;margin-top:18px;padding:14px 16px;border-radius:18px;background:rgba(41,151,255,.16);border:1px solid rgba(41,151,255,.45);color:var(--ink);text-decoration:none}
+.gwarn b{display:block;font-size:17px}.gwarn small{color:var(--muted);font-size:14px}
+.gdone{margin:18px 0 0;font-weight:600;color:var(--blue)}
+.newsl{display:grid;gap:8px;margin-top:18px}
+.newsl>div{display:flex;gap:12px;align-items:center;background:var(--fill);border-radius:16px;padding:8px}
+.newsl .irimg{width:56px;height:56px}
+.newsl b{display:block;font-size:15px}.newsl small{display:block;color:var(--muted);font-size:13px}
+#gTabs a{position:relative}
+.tbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-sizing:border-box}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 .opt .rank{font-size:18px;flex:none}
 .facts{display:grid;gap:0;margin:16px 0 0;background:var(--fill);border-radius:16px;padding:2px 14px}
@@ -3431,7 +3444,7 @@ async function compressImg(file){
 function guestApp(){
  const GK=localStorage.getItem("nubilato-g")||"";
  let tok=localStorage.getItem("nubilato-gt")||"",st=null,editDates=false,sel=new Set(),busyNow=false,iType="",iImg="",gv="home",intro=false;
- let detailId=null,lastVote=null;
+ let detailId=null,lastVote=null,newsShown=false;
  const body=$("gBody");
  async function get(q){const r=await fetch(API+"?g="+encodeURIComponent(GK)+"&"+q+"&t0="+Date.now());return r.json()}
  async function post(b,quiet){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout"){logout();return null}
@@ -3481,19 +3494,29 @@ function guestApp(){
   } else {
    if(gv==="proponi"&&closed)gv="vota";
    const inTabs=voted;
+   const deck=st.ideas.filter(i=>i.my<0&&!i.own),votable=st.ideas.filter(i=>!i.own),votedN=votable.length-deck.length;
+   const vt=tabs.querySelector('[data-g=vota]');let bd=vt.querySelector(".tbadge");if(deck.length){if(!bd){bd=document.createElement("span");bd.className="tbadge";vt.append(bd)}bd.textContent=deck.length}else if(bd)bd.remove();
    if(inTabs){tabs.hidden=false;document.documentElement.classList.add("gtabs");
     tabs.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.g===gv));
     tabs.querySelector('[data-g=proponi]').hidden=closed;tabs.style.gridTemplateColumns=`repeat(${closed?3:4},minmax(0,1fr))`}
    const nav=t=>`<div class="navbar"><a href="#g-home" class="back">${voted?"‹ Home":""}</a><b>${t}</b><span></span></div>`;
    let h="";
-   const deck=st.ideas.filter(i=>i.my<0&&!i.own);
-   if(gv==="home"){
+   const bar=`<div class="vprog"><i style="width:${votable.length?Math.round(votedN/votable.length*100):0}%"></i></div>`;
+   if(gv==="home"&&!newsShown&&voted&&deck.length){
+    tabs.hidden=true;document.documentElement.classList.remove("gtabs");
+    h=screen(`<div class="gbadge">✨</div><p class="kick">Novità a bordo</p><h1>${deck.length===1?"C'è 1 idea nuova":"Ci sono "+deck.length+" idee nuove"} da votare</h1>
+     <p class="lead">Le passeggere devono votare tutte le attività: così scegliamo insieme cosa rende più felice Chiara.</p>
+     <div class="newsl">${deck.slice(0,4).map(i=>`<div>${coverHtml(i,"irimg")}<span><b>${esc(i.title)}</b>${i.pitch?`<small>${esc(i.pitch)}</small>`:""}</span></div>`).join("")}${deck.length>4?`<p class="sub">e altre ${deck.length-4}…</p>`:""}</div>
+     <p class="gcount" style="margin:16px 0 6px">Hai votato ${votedN} di ${votable.length}</p>${bar}
+     <button type="button" class="big" id="gNews" style="margin-top:20px">Vota le novità</button><button type="button" class="plainlink" id="gLater">Più tardi</button>`);
+   } else if(gv==="home"){
     h=`<div class="band"><div class="wrap">
      <p class="kick">Nubilato Air · Volo CP2710</p><h1>Ciao ${esc(me.first)}!</h1>
      <p class="lead">Grazie per le date! Ora scegli cosa fare: vota le idee delle altre o proponi la tua.</p>
      ${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}
+     ${deck.length?`<a href="#g-vota" class="gwarn"><b>Ti ${deck.length===1?"manca 1 idea":"mancano "+deck.length+" idee"} da votare</b><small>Vanno votate tutte, tocca qui per finire</small></a>`:votable.length?`<p class="gdone">✓ Hai votato tutte le idee</p>`:""}
      <div class="bigctas">
-      <a href="#g-vota" class="bigcta"><span class="emo">💯</span><b>Vota</b><small>${deck.length?(deck.length===1?"1 idea da vedere":deck.length+" idee da vedere"):st.ideas.length?"Hai visto tutte le idee":"Ancora nessuna idea"}</small></a>
+      <a href="#g-vota" class="bigcta"><span class="emo">💯</span><b>Vota</b><small>${votable.length?`${votedN}/${votable.length} votate`:"Ancora nessuna idea"}</small>${votable.length?bar:""}</a>
       ${closed?"":`<a href="#g-proponi" class="bigcta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><b>Proponi</b><small>Entro il 30 gennaio</small></a>`}
      </div>
      <a href="#g-classifica" class="mi rowlink"><span class="mt"><b>Classifica</b><small>Le idee e le date più votate</small></span><span class="chev">›</span></a>
@@ -3523,9 +3546,9 @@ function guestApp(){
     </div></div>`;
    } else if(gv==="vota"){
     const top=deck.slice(0,3);
-    h=deck.length?`<div class="deckwrap"><div class="deck" id="deck">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}</div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli"><b>i</b>Dettagli</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
+    h=deck.length?`<div class="deckwrap">${bar}<div class="deck" id="deck" style="margin-top:8px">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}</div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli"><b>i</b>Dettagli</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
       <div class="deckbtns"><button type="button" class="dbtn undo" id="dUndo" ${lastVote?"":"disabled"} aria-label="Annulla l'ultimo voto"><span>↺</span><small>Annulla</small></button>${[0,1,2].map(v=>`<button type="button" class="dbtn d${v}" data-v="${v}"><span>${VOTE(v).e}</span><small>${VOTE(v).t}</small></button>`).join("")}</div>
-      <p class="deckhint">${deck.length===1?"Ultima idea":deck.length+" idee da votare"} · scorri a destra 💯, a sinistra 🙅‍♀️, in su 🤔</p></div>`
+      <p class="deckhint">Votate ${votedN} di ${votable.length} · scorri a destra 💯, a sinistra 🙅‍♀️, in su 🤔</p></div>`
      :`<div class="band"><div class="wrap"><h1 class="gt">${st.ideas.length?"Hai votato tutto!":"Ancora nessuna idea"}</h1><p class="lead">${st.ideas.length?"Ecco la classifica. Tocca un'idea per cambiare voto o fare una domanda.":closed?"":"Rompi il ghiaccio: proponi la prima!"}</p>
       <div class="ilist">${st.ideas.map(i=>`<div class="irow" data-open="${esc(i.id)}">${coverHtml(i,"irimg")}<div><b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}${tallyHtml(i)}</div><span class="myv">${i.own?"<small>Tua</small>":i.my>=0?VOTE(i.my).e:"›"}</span></div>`).join("")}</div>
      </div></div>`;
@@ -3549,6 +3572,8 @@ function guestApp(){
    body.innerHTML=h;
   }
   if($("gOut"))$("gOut").onclick=logout;
+  if($("gNews"))$("gNews").onclick=()=>{newsShown=true;go("vota")};
+  if($("gLater"))$("gLater").onclick=()=>{newsShown=true;paint();scrollTo(0,0)};
   if($("gStart"))$("gStart").onclick=()=>{sel=new Set();go("date")};
   body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>post({a:"rsvp",v:b.dataset.r}));
   body.querySelectorAll("button.opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);editDates=true;const y=scrollY;paint();scrollTo(0,y)});
