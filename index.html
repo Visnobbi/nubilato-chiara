@@ -409,7 +409,7 @@ html .kind.ktrip,html .itags span.kind.ktrip{background:#0a84ff;color:#fff;paddi
 .paxtot b{display:block;font-size:22px;margin-top:2px}.paxtot #paxTot{font-size:34px}
 .paxtot .chev{color:#fff;opacity:.8}
 #tower{margin-top:14px}
-#towerB .spywrap{max-height:380px}
+#towerB .herowa{display:none!important}
 #towerB .spystamp{white-space:nowrap;top:50%}
 .spystamp.wabtn{display:flex;align-items:center;gap:8px;transform:translate(-50%,-50%);border:0;background:#25d366;color:#0b141a;font-size:16px;letter-spacing:0;padding:13px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(37,211,102,.35);cursor:pointer;white-space:nowrap;font-family:inherit}
 .wabtn svg{width:20px;height:20px;fill:#0b141a}
@@ -3787,12 +3787,7 @@ function spyHtml(){const st=spyStats()||{votes:0,comments:0,guests:0,ideas:0},s=
   ${s.chosen?`<div class="gban" style="margin-top:10px"><small>Cosa farete</small><b>Abbiamo scelto cosa fare. Destinazione: TOP SECRET</b></div>`:""}
   <h3 class="gdh" style="margin-top:16px">Ultime attività</h3>
   <div class="evl">${ev.length?ev.map(x=>{const e=EVT[x.k]||["•","Una passeggera si è mossa"];return `<div><span>${e[0]}</span><b>${e[1]}</b><small>${when(x.t)}</small></div>`}).join(""):`<p class="sub">Le passeggere non hanno ancora iniziato.</p>`}</div>
-  <div class="spywrap" aria-hidden="true"><div class="spyblur">
-   <h3 class="gdh" style="margin-top:4px">Attività in gara</h3>
-   ${Array.from({length:nI},(_,k)=>`<div class="spyrow"><i style="background:linear-gradient(135deg,${G[k%6][0]},${G[k%6][1]})"></i><span><b>${words(3)}</b><small>${words(5)}</small></span><em>💯 ${Math.floor(rnd()*6)}</em></div>`).join("")}
-   <h3 class="gdh">Commenti</h3>
-   ${Array.from({length:Math.max(nC,2)},()=>`<div class="cmt"><small>Una passeggera</small><p>${words(8)}</p></div>`).join("")}
-  </div><button type="button" class="spystamp wabtn" data-wa><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Leggi sentiment dal gruppo</button></div>`}
+  <button type="button" class="big herowa" data-wa style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Leggi sentiment dal gruppo</button>`}
 $("spyBtn").onclick=e=>{e.preventDefault();spyPaint();$("spyDlg").showModal()};
 $("spyClose").onclick=()=>$("spyDlg").close();
 function paintTower(){
@@ -3894,7 +3889,7 @@ document.querySelectorAll("dialog.sheet").forEach(d=>{
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
 });
 // aggiornamento automatico: se è uscita una versione nuova del sito, ricarica (GitHub Pages tiene la pagina in cache fino a 10 minuti)
-const BUILD="1797709580";
+const BUILD="1797709946";
 async function checkBuild(){try{const t=await fetch(location.pathname+"?build="+Date.now(),{cache:"reload"}).then(r=>r.text());const m=t.match(/const BUILD=.(\d+)./);if(m&&m[1]!==BUILD&&!document.querySelector("dialog[open]")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))location.reload()}catch(e){}}
 addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});setTimeout(checkBuild,3000);setInterval(()=>{if(!document.hidden)checkBuild()},120000);
 // router
