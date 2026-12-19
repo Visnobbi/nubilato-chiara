@@ -334,7 +334,7 @@ div.opt{cursor:default}
 .c3body .itags,.c3body .itags span:first-child{color:rgba(255,255,255,.85)}
 .c3body .itags span:first-child{background:rgba(255,255,255,.2);padding:2px 8px;border-radius:10px}
 .c3more{display:block;margin-top:10px;font-size:13px;opacity:.7}
-.stamp{position:absolute;top:28px;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;opacity:0;transition:opacity .12s;background:rgba(255,255,255,.9)}
+.stamp{position:absolute;top:76px;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;opacity:0;transition:opacity .12s;background:rgba(255,255,255,.9)}
 .stamp.s2{left:20px;color:#1f9d55;transform:rotate(-12deg)}
 .stamp.s0{right:20px;color:#d70015;transform:rotate(12deg)}
 .stamp.s1{left:50%;top:auto;bottom:45%;transform:translateX(-50%);color:#b07a00}
@@ -346,8 +346,18 @@ div.opt{cursor:default}
 .dbtn.undo span{width:46px;height:46px;font-size:22px;color:#c99a00;margin-top:10px}
 .dbtn[disabled]{opacity:.35}
 .dbtn:active span{transform:scale(.92)}
-.c3info{position:absolute;right:16px;bottom:20px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.95);color:#111;font:700 18px Georgia,serif;display:grid;place-items:center;z-index:2}
-.c3body{padding-right:60px}
+.c3info{position:absolute;right:14px;top:14px;height:40px;min-height:0;padding:0 14px 0 6px;border-radius:20px;background:#fff;color:#111;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.c3info b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#111;color:#fff;font:700 17px Georgia,serif}
+.rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
+.opt .rank{font-size:18px}
+.facts{display:grid;gap:0;margin:16px 0 0;background:var(--fill);border-radius:16px;padding:2px 14px}
+.facts div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--muted);font-size:15px;flex:none}
+.facts dd{margin:0;font-size:15px;font-weight:600;text-align:right}
+.glinks{display:grid;gap:6px}
+.glinks a{display:flex;justify-content:space-between;align-items:center;background:var(--fill);border-radius:14px;padding:12px 14px;color:var(--blue);font-weight:500;text-decoration:none;font-size:15px}
+.glinks i{font-style:normal}
 .deckhint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0;flex:none}
 .ilist{display:grid;gap:10px;margin-top:16px}
 .irow{display:flex;gap:12px;align-items:center;background:var(--fill);border-radius:16px;padding:10px;cursor:pointer}
@@ -383,7 +393,7 @@ div.opt{cursor:default}
 .cmt small{font-size:12px;color:var(--muted);font-weight:600}
 .cmt p{margin:2px 0 0;font-size:15px}
 .gdform{display:grid;gap:8px;margin-top:12px}
-html.guest .toast{bottom:auto!important;top:calc(64px + env(safe-area-inset-top,0px))}
+html.guest .toast{bottom:auto!important;top:calc(8px + env(safe-area-inset-top,0px))}
 .gbar.notabs{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
@@ -394,7 +404,7 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
 <section id="ospite" hidden>
  <div id="gBody"></div>
  <nav class="tabbar" id="gTabs" aria-label="Sezioni" hidden>
-  <a href="#g-home" data-g="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"/></svg>Home</a>
+  <a href="#g-classifica" data-g="classifica"><svg viewBox="0 0 24 24"><path d="M4 20V13h5v7M9.5 20V8h5v12M15 20v-9h5v9"/></svg>Classifica</a>
   <a href="#g-date" data-g="date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Date</a>
   <a href="#g-vota" data-g="vota"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M12 15.5s-3.2-2-3.2-4.3a1.7 1.7 0 0 1 3.2-.9 1.7 1.7 0 0 1 3.2.9c0 2.3-3.2 4.3-3.2 4.3z"/></svg>Vota</a>
   <a href="#g-proponi" data-g="proponi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Proponi</a>
@@ -3404,7 +3414,7 @@ function guestApp(){
  async function refresh(){if(!tok||busyNow||gv==="proponi"||editDates||dragging||$("gDetail").open)return;if(document.activeElement&&body.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   try{const j=await get("t="+encodeURIComponent(tok));if(j.error==="logout")return logout();if(j.state){st=j.state;paint()}}catch(e){}}
  const go=v=>{const h=v==="home"?"#g-home":"#g-"+v;if(location.hash===h){gv=v;paint();scrollTo(0,0)}else location.hash=h};
- addEventListener("hashchange",()=>{const m=location.hash.match(/^#g-(home|date|vota|proponi)$/);if(!m)return;gv=m[1];paint();scrollTo(0,0)});
+ addEventListener("hashchange",()=>{const m=location.hash.match(/^#g-(home|date|vota|proponi|classifica)$/);if(!m)return;gv=m[1];paint();scrollTo(0,0)});
  async function loadImgs(){for(const el of body.querySelectorAll("[data-img]")){const id=el.dataset.img;if(imgCache[id]){if(!el.querySelector("img"))el.innerHTML=`<img src="${imgCache[id]}" alt="">`;continue}
   try{const j=await get("t="+encodeURIComponent(tok)+"&img="+encodeURIComponent(id));if(j.img){imgCache[id]=j.img;body.querySelectorAll(`[data-img="${id}"]`).forEach(e=>e.innerHTML=`<img src="${j.img}" alt="">`)}}catch(e){}}}
  let dragging=false;
@@ -3459,6 +3469,7 @@ function guestApp(){
       <a href="#g-vota" class="bigcta"><span class="emo">💯</span><b>Vota</b><small>${deck.length?(deck.length===1?"1 idea da vedere":deck.length+" idee da vedere"):st.ideas.length?"Hai visto tutte le idee":"Ancora nessuna idea"}</small></a>
       ${closed?"":`<a href="#g-proponi" class="bigcta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><b>Proponi</b><small>Entro il 30 gennaio</small></a>`}
      </div>
+     <a href="#g-classifica" class="mi rowlink"><span class="mt"><b>Classifica</b><small>Le idee e le date più votate</small></span><span class="chev">›</span></a>
      <a href="#g-date" class="mi rowlink"><span class="mt"><b>Le tue date</b><small>${opts.length?me.dates.length+(me.dates.length===1?" data scelta":" date scelte")+" · "+votersTxt:"Chiara non ha ancora indicato le date"}</small></span><span class="chev">›</span></a>
      <p class="gnote">${closed?(me.rsvp==="si"?"Hai confermato: ci sei!":""):"Fino al 30 gennaio si votano le date e si propongono idee. Dopo ti chiederemo se ci sei."}</p>
      <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
@@ -3473,9 +3484,19 @@ function guestApp(){
      <div class="opts">${opts.map(k=>editing?`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel.has(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></button>`:`<div class="opt" aria-pressed="${me.dates.includes(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></div>`).join("")}</div>
     </div></div>
     ${opts.length?`<div class="gbar${voted?"":" notabs"}">${editing?`<button type="button" class="big" id="gSaveD" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button>`:`<button type="button" class="big sec" id="gEditD">Modifica le date</button>`}</div>`:""}`;
+   } else if(gv==="classifica"){
+    const medal=n=>["🥇","🥈","🥉"][n]||(n+1)+"°";
+    const dk=opts.slice().sort((a,b)=>(st.votes[b]||0)-(st.votes[a]||0)||a.localeCompare(b));
+    h=nav("Classifica")+`<div class="band"><div class="wrap">
+     <h1 class="gt">Classifica</h1><p class="lead">Come stanno andando idee e date. I voti sono anonimi.</p>
+     <h3 class="gdh">Idee</h3>
+     ${st.ideas.length?`<div class="ilist" style="margin-top:0">${st.ideas.map((i,n)=>`<div class="irow" data-open="${esc(i.id)}"><span class="rank">${medal(n)}</span>${coverHtml(i,"irimg")}<div><b>${esc(i.title)}</b>${tallyHtml(i)}</div><span class="chev">›</span></div>`).join("")}</div>`:`<p class="sub">Ancora nessuna idea.</p>`}
+     <h3 class="gdh">Date</h3>
+     ${dk.length?`<div class="opts">${dk.map((k,n)=>`<div class="opt" aria-pressed="${me.dates.includes(k)}"><span class="rank">${medal(n)}</span><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></div>`).join("")}</div><p class="gnote">${votersTxt}. In nero le date che hai scelto tu.</p>`:`<p class="sub">Chiara non ha ancora indicato le date.</p>`}
+    </div></div>`;
    } else if(gv==="vota"){
     const top=deck.slice(0,3);
-    h=deck.length?`<div class="deckwrap"><div class="deck" id="deck">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}</div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli">i</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
+    h=deck.length?`<div class="deckwrap"><div class="deck" id="deck">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}</div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli"><b>i</b>Dettagli</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
       <div class="deckbtns"><button type="button" class="dbtn undo" id="dUndo" ${lastVote?"":"disabled"} aria-label="Annulla l'ultimo voto"><span>↺</span><small>Annulla</small></button>${[0,1,2].map(v=>`<button type="button" class="dbtn d${v}" data-v="${v}"><span>${VOTE(v).e}</span><small>${VOTE(v).t}</small></button>`).join("")}</div>
       <p class="deckhint">${deck.length===1?"Ultima idea":deck.length+" idee da votare"} · scorri a destra 💯, a sinistra 🙅‍♀️, in su 🤔</p></div>`
      :`<div class="band"><div class="wrap"><h1 class="gt">${st.ideas.length?"Hai votato tutto!":"Ancora nessuna idea"}</h1><p class="lead">${st.ideas.length?"Ecco la classifica. Tocca un'idea per cambiare voto o fare una domanda.":closed?"":"Rompi il ghiaccio: proponi la prima!"}</p>
@@ -3542,8 +3563,15 @@ function guestApp(){
   const i=st.ideas.find(x=>x.id===id);if(!i)return;detailId=id;
   const d=$("gDetail");
   const paintD=(comments)=>{
-   $("gdBody").innerHTML=`${coverHtml(i,"gdimg")}<div class="gdin">${tagsHtml(i)}<h2>${esc(i.title)}</h2>${i.pitch?`<p class="gdpitch">${esc(i.pitch)}</p>`:""}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(linksOf(i))}
-    ${i.own?`<p class="gnote" style="margin:14px 0 0">È la tua proposta. ${tallyHtml(i)}</p>`:`<div class="vseg">${VOTES.map(x=>`<button type="button" data-gv="${x.v}" aria-pressed="${i.my===x.v}"><span>${x.e}</span><small>${x.t}</small><em>${i[x.k]}</em></button>`).join("")}</div>`}
+   const bud=i.budget?(/€/.test(i.budget)?i.budget:i.budget+" €"):"";
+   const facts=[["Tipologia",i.type],["Dove",i.city],["Quando e orari",i.hours],["Budget a persona",bud]].filter(f=>f[1]);
+   const ls=linksOf(i).filter(l=>/^https?:\/\//i.test(l));
+   $("gdBody").innerHTML=`${coverHtml(i,"gdimg")}<div class="gdin"><h2>${esc(i.title)}</h2>${i.pitch?`<p class="gdpitch">${esc(i.pitch)}</p>`:""}
+    ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
+    ${i.text?`<h3 class="gdh">Cosa si fa</h3><p>${esc(i.text)}</p>`:""}
+    ${ls.length?`<h3 class="gdh">Link utili</h3><div class="glinks">${ls.map(l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener"><span>${esc(h)}</span><i>↗</i></a>`}).join("")}</div>`:""}
+    <h3 class="gdh">Il tuo voto</h3>
+    ${i.own?`<p class="gnote" style="margin:14px 0 0">È la tua proposta. ${tallyHtml(i)}</p>`:`<div class="vseg" style="margin-top:0">${VOTES.map(x=>`<button type="button" data-gv="${x.v}" aria-pressed="${i.my===x.v}"><span>${x.e}</span><small>${x.t}</small><em>${i[x.k]}</em></button>`).join("")}</div>`}
     ${i.own?`<button type="button" class="plainlink" id="gdDel" style="color:var(--red)">Elimina la tua proposta</button>`:""}
     <h3 class="gdh">Domande e commenti</h3>
     <div class="cmts">${comments===null?`<p class="sub">Carico…</p>`:comments.length?comments.map(c=>`<div class="cmt${c.mine?" mine":""}"><small>${c.mine?"Tu":c.author==="proponente"?"Chi l'ha proposta":c.author==="organizzazione"?"Chi organizza":"Una passeggera"} · ${new Date(c.at).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</small><p>${esc(c.text)}</p></div>`).join(""):`<p class="sub">Nessuna domanda per ora. Chiedi pure: resta anonima.</p>`}</div>
@@ -3560,7 +3588,7 @@ function guestApp(){
  $("gdClose").onclick=()=>$("gDetail").close();
  $("gDetail").addEventListener("close",()=>{detailId=null});
 
- {const m=location.hash.match(/^#g-(home|date|vota|proponi)$/);if(m)gv=m[1]}
+ {const m=location.hash.match(/^#g-(home|date|vota|proponi|classifica)$/);if(m)gv=m[1]}
  paint();
  if(tok)refresh();
  setInterval(()=>{if(!document.hidden)refresh()},20000);
