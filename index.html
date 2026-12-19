@@ -379,6 +379,9 @@ div.opt{cursor:default}
 .gdin h2{font-size:26px;margin:6px 0 0;line-height:1.2}
 .gdin p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 .gdin .gdpitch{font-size:18px;font-weight:500;margin:6px 0 0}
+.gdvote{flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.gdvote .vseg button{min-height:70px}
+#gDetail .sbody{padding-bottom:20px!important}
 .vseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .vseg button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--fill);color:var(--ink);border-radius:16px;min-height:84px;padding:8px 4px}
 .vseg span{font-size:28px;line-height:1.1}
@@ -413,6 +416,7 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
 <dialog id="gDetail" class="sheet" aria-label="Dettagli idea">
  <div class="shead"><span></span><b>Dettagli</b><button type="button" class="plain strong" id="gdClose">Chiudi</button></div>
  <div class="sbody" id="gdBody"></div>
+ <div class="gdvote" id="gdVote"></div>
 </dialog>
 <section class="view" id="home">
  <div class="band"><div class="wrap">
@@ -3570,14 +3574,13 @@ function guestApp(){
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
     ${i.text?`<h3 class="gdh">Cosa si fa</h3><p>${esc(i.text)}</p>`:""}
     ${ls.length?`<h3 class="gdh">Link utili</h3><div class="glinks">${ls.map(l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener"><span>${esc(h)}</span><i>↗</i></a>`}).join("")}</div>`:""}
-    <h3 class="gdh">Il tuo voto</h3>
-    ${i.own?`<p class="gnote" style="margin:14px 0 0">È la tua proposta. ${tallyHtml(i)}</p>`:`<div class="vseg" style="margin-top:0">${VOTES.map(x=>`<button type="button" data-gv="${x.v}" aria-pressed="${i.my===x.v}"><span>${x.e}</span><small>${x.t}</small><em>${i[x.k]}</em></button>`).join("")}</div>`}
     ${i.own?`<button type="button" class="plainlink" id="gdDel" style="color:var(--red)">Elimina la tua proposta</button>`:""}
     <h3 class="gdh">Domande e commenti</h3>
     <div class="cmts">${comments===null?`<p class="sub">Carico…</p>`:comments.length?comments.map(c=>`<div class="cmt${c.mine?" mine":""}"><small>${c.mine?"Tu":c.author==="proponente"?"Chi l'ha proposta":c.author==="organizzazione"?"Chi organizza":"Una passeggera"} · ${new Date(c.at).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</small><p>${esc(c.text)}</p></div>`).join(""):`<p class="sub">Nessuna domanda per ora. Chiedi pure: resta anonima.</p>`}</div>
     <form id="gdForm" class="gdform"><textarea id="gdText" maxlength="500" placeholder="Fai una domanda o lascia un commento" required style="min-height:70px"></textarea><button class="big">Invia</button></form></div>`;
    loadImgsIn($("gdBody"));
-   $("gdBody").querySelectorAll("[data-gv]").forEach(b=>b.onclick=async()=>{const v=+b.dataset.gv;const j=await post({a:"vote",idea:id,v:i.my===v?-1:v},true);if(j){Object.assign(i,st.ideas.find(x=>x.id===id)||{});paintD(comments);paint()}});
+   $("gdVote").innerHTML=`${i.own?`<p class="gnote" style="margin:0;text-align:center">È la tua proposta · ${tallyHtml(i)}</p>`:`<div class="vseg" style="margin-top:0">${[0,1,2].map(VOTE).map(x=>`<button type="button" data-gv="${x.v}" aria-pressed="${i.my===x.v}"><span>${x.e}</span><small>${x.t}</small><em>${i[x.k]}</em></button>`).join("")}</div>`}`;
+   $("gdVote").querySelectorAll("[data-gv]").forEach(b=>b.onclick=async()=>{const v=+b.dataset.gv;const j=await post({a:"vote",idea:id,v:i.my===v?-1:v},true);if(j){Object.assign(i,st.ideas.find(x=>x.id===id)||{});paintD(comments);paint()}});
    if($("gdDel"))$("gdDel").onclick=async()=>{d.close();await post({a:"unidea",idea:id})};
    $("gdForm").onsubmit=async e=>{e.preventDefault();const t=$("gdText").value.trim();if(!t)return;const b=$("gdForm").querySelector("button");b.disabled=true;const j=await post({a:"comment",idea:id,text:t},true);b.disabled=false;if(j){toast("Commento inviato");load()}};
   };
