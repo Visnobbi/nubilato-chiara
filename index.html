@@ -204,6 +204,13 @@ input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:27
 input[role=switch]:checked{background:var(--green)}
 input[role=switch]:checked::after{transform:translateX(20px)}
 .seat.ok::after{content:"✓";position:absolute;top:2px;right:5px;font-size:13px}
+.seat .pst{font-size:10px;font-weight:700;letter-spacing:.02em;margin-top:3px;padding:1px 5px;border-radius:6px;background:rgba(0,0,0,.28);color:#fff;opacity:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat .pst.s2{background:#30d158;color:#000}
+.seat .pst.s3{background:rgba(0,0,0,.5);text-decoration:line-through}
+.pax-status{display:grid;gap:6px;margin:12px auto 0;max-width:420px;font-size:13px;color:var(--muted)}
+.pax-status span{display:flex;gap:8px;align-items:center}.pax-status .pst{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--fill);color:var(--ink)}.pax-status .pst.s2{background:#30d158;color:#000}
+html.brief-only nav.tabbar,html.brief-only footer{display:none!important}
+.gpass{margin-top:18px;text-decoration:none}
 .sendbox{margin-top:14px}
 .sendbox b{display:block;font-size:18px}
 .sendbox p{margin:4px 0 12px;color:var(--muted);font-size:15px}
@@ -454,7 +461,7 @@ html.guest .toast{bottom:auto!important;top:calc(8px + env(safe-area-inset-top,0
 <script>(function(){try{const u=new URL(location.href),q=u.searchParams.get("g"),m=location.hash.match(/^#g=([\w-]+)/),g=m?m[1]:q&&/^[\w-]+$/.test(q)?q:"";
 if(g){if(localStorage.getItem("nubilato-g")!==g)localStorage.removeItem("nubilato-gt");localStorage.setItem("nubilato-g",g);localStorage.setItem("nubilato-mode","g");localStorage.removeItem("nubilato-k");u.searchParams.delete("g");history.replaceState(null,"",u.pathname+u.search)}
 if(/[?&]admin=/.test(location.search)||/^#k=/.test(location.hash))localStorage.setItem("nubilato-mode","x");
-if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g"))document.documentElement.classList.add("guest")}catch(e){}})();</script>
+if(location.hash!=="#briefing"&&localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g"))document.documentElement.classList.add("guest")}catch(e){}})();</script>
 <section id="ospite" hidden>
  <div id="gBody"></div>
  <nav class="tabbar" id="gTabs" aria-label="Sezioni" hidden>
@@ -3156,6 +3163,10 @@ function row(id,g){
   ${r?"":`<div class="chips">${RATES.map(x=>`<button type="button" class="chip ${x.id}" data-set="${x.id}" aria-pressed="false"><i></i>${x.label}</button>`).join("")}</div>`}
  </div>`;
 }
+// stato delle passeggere nell'app: 1 check-in fatto, 2 onboarding completato (ha confermato), 3 non può (solo chi organizza)
+const PST=["","check-in completed","onboarding completed","non può venire"],PSTS=["","Check-in","Onboard","Non può"];
+function paxSt(id){const p=srv.secret&&srv.secret.pax;if(p)return p[id]||0;if(!isOwner)return 0;const r=(orgData.risposte||{})[id];if(!r)return 0;return r.rsvp==="si"?2:r.rsvp==="no"?3:1}
+function paxN(k){const n=Object.keys(guests).filter(id=>paxSt(id)===k).length;return n?` · ${n}`:""}
 function render(){
  const q=$("q").value.trim().toLowerCase();
  const all=Object.entries(guests).sort((a,b)=>(a[1].added||0)-(b[1].added||0)||a[1].name.localeCompare(b[1].name,"it"));
@@ -3173,12 +3184,13 @@ function render(){
   const items=all.filter(([,g])=>g.rating===r.id);
   const n=Math.max(4,Math.ceil(items.length/4)*4);
   const seats=Array.from({length:n},(_,i)=>{const it=items[i];if(!it)return `<button type="button" class="seat free" data-add aria-label="Posto libero, aggiungi persona"><span>+</span></button>`;
-   const [id,g]=it,first=g.name.split(/\s+/)[0];return `<button type="button" class="seat${hit(g)?"":" dim"}${conf[id]?" ok":""}" data-seat="${esc(id)}" aria-label="${esc(g.name)}, ${r.label}${conf[id]?", confermata":""}"><span>${esc(first)}</span></button>`});
+   const [id,g]=it,first=g.name.split(/\s+/)[0];return `<button type="button" class="seat${hit(g)?"":" dim"}${conf[id]?" ok":""}" data-seat="${esc(id)}" aria-label="${esc(g.name)}, ${r.label}${conf[id]?", confermata":""}${PST[paxSt(id)]?", "+PST[paxSt(id)]:""}"><span>${esc(first)}</span>${paxSt(id)?`<small class="pst s${paxSt(id)}">${PSTS[paxSt(id)]}</small>`:""}</button>`});
   items.forEach(([id],i)=>seatOf[id]=(rn+1+Math.floor(i/4))+"ABCD"[i%4]);
   let rows="";for(let i=0;i<n;i+=4){rn++;rows+=`<div class="srow">${seats[i]}${seats[i+1]}<span class="rn">${rn}</span>${seats[i+2]}${seats[i+3]}</div>`}
   return `<div class="${r.id}"><div class="cls">${r.label} · ${items.length}</div>${rows}</div>`;
  }).join("");
- $("list").innerHTML=`<div class="plane"><div class="cockpit"><i></i><i></i></div><div class="cabin">${cabin}</div></div><div class="pax-legend">${RATES.map(r=>`<span class="${r.id}"><i></i>${r.short}</span>`).join("")}</div>`;
+ $("list").innerHTML=`<div class="plane"><div class="cockpit"><i></i><i></i></div><div class="cabin">${cabin}</div></div><div class="pax-legend">${RATES.map(r=>`<span class="${r.id}"><i></i>${r.short}</span>`).join("")}</div>
+  <div class="pax-status"><span><b class="pst">Check-in</b>Check-in completed: è entrata nell'app${paxN(1)}</span><span><b class="pst s2">Onboard</b>Onboarding completed: ha confermato che c'è${paxN(2)}</span></div>`;
 }
 $("list").onclick=e=>{
  const s=e.target.closest("[data-seat]");if(s){openEdit(s.dataset.seat);return}
@@ -3546,7 +3558,7 @@ function guestApp(){
       ${closed?"":`<a href="#g-proponi" class="bigcta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><b>Proponi</b><small>Entro il 30 gennaio</small></a>`}
      </div>
      <a href="#g-classifica" class="mi rowlink"><span class="mt"><b>Classifica</b><small>Le idee e le date più votate</small></span><span class="chev">›</span></a>
-     <a href="#g-date" class="mi rowlink"><span class="mt"><b>Le tue date</b><small>${opts.length?me.dates.length+(me.dates.length===1?" data scelta":" date scelte")+" · "+votersTxt:"Chiara non ha ancora indicato le date"}</small></span><span class="chev">›</span></a>
+     ${me.dates.length&&me.pass?`<button type="button" class="big passbtn gpass" id="gPass"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>La tua carta d'imbarco</button>`:`<a href="#g-date" class="mi rowlink"><span class="mt"><b>Le tue date</b><small>${opts.length?me.dates.length+(me.dates.length===1?" data scelta":" date scelte")+" · "+votersTxt:"Chiara non ha ancora indicato le date"}</small></span><span class="chev">›</span></a>`}
      <p class="gnote">${closed?(me.rsvp==="si"?"Hai confermato: ci sei!":""):"Fino al 30 gennaio si votano le date e si propongono idee. Dopo ti chiederemo se ci sei."}</p>
      <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
      ${out}
@@ -3598,6 +3610,7 @@ function guestApp(){
    body.innerHTML=h;
   }
   if($("gOut"))$("gOut").onclick=logout;
+  if($("gPass"))$("gPass").onclick=()=>{const p=st.me.pass;showPass({name:p.name||st.me.first,cls:"Damigella di bordo",color:"#007aff",seat:p.seat,group:"D",seq:p.seq})};
   if($("gNews"))$("gNews").onclick=()=>{newsShown=true;go("vota")};
   if($("gLater"))$("gLater").onclick=()=>{newsShown=true;paint();scrollTo(0,0)};
   if($("gStart"))$("gStart").onclick=()=>{sel=new Set();go("date")};
@@ -3680,7 +3693,7 @@ function guestApp(){
 
 // torre di controllo: Chiara vede solo che succede qualcosa
 let srv={};
-function onServer(j){srv=j;paintTower();if(isOwner&&$("orgDlg").open)orgPaint()}
+function onServer(j){srv=j;paintTower();render();if(isOwner&&$("orgDlg").open)orgPaint()}
 // area "Scopri cosa sta succedendo": numeri in chiaro, tutto il resto sfocato e inventato (nessun dato vero arriva a Chiara)
 function spyStats(){if(srv.secret&&srv.secret.stats)return srv.secret.stats;if(!isOwner)return null;
  const R=orgData.risposte||{},I=orgData.idee||{};let votes=0;Object.values(I).forEach(d=>{const t=orgTally(d);votes+=t.yes+t.maybe+t.no});Object.values(R).forEach(r=>{if(r.dates&&r.dates.length)votes++});
@@ -3829,6 +3842,7 @@ try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStor
 (async()=>{
  downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  if(!API){showWarn();return}
+ if(location.hash==="#briefing"&&!accessKey&&!adminKey){document.documentElement.classList.add("brief-only");$("briefing").querySelector(".back").onclick=e=>{e.preventDefault();location.replace(location.pathname)};return}
  if(document.documentElement.classList.contains("guest")){$("ospite").hidden=false;guestApp();return}
  if(!accessKey&&!adminKey){lock(true);return}
  const timer=setTimeout(()=>{if(!online){$("status").textContent="Sto ancora cercando di collegarmi…"}},10000);
@@ -3836,7 +3850,7 @@ try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStor
  confCol=db.collection("conferme");
  if(isOwner){
   const toMap=snap=>{const m={};snap.docs.forEach(d=>m[d.id]=d.data());return m};
-  db.collection("risposte").onSnapshot(sn=>{orgData.risposte=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
+  db.collection("risposte").onSnapshot(sn=>{orgData.risposte=toMap(sn);render();if($("orgDlg").open)orgPaint()},()=>{});
   db.collection("idee").onSnapshot(sn=>{orgData.idee=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
   db.collection("commenti").onSnapshot(sn=>{orgData.commenti=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
   db.doc("decisioni/piano").onSnapshot(sn=>{orgData.piano=sn.exists?sn.data():{};paintTower();if($("orgDlg").open)orgPaint()},()=>{});
