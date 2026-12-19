@@ -3894,6 +3894,10 @@ document.querySelectorAll("dialog.sheet").forEach(d=>{
  d.addEventListener("close",()=>{if(!document.querySelector("dialog[open]"))document.documentElement.classList.remove("locked")});
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
 });
+// aggiornamento automatico: se è uscita una versione nuova del sito, ricarica (GitHub Pages tiene la pagina in cache fino a 10 minuti)
+const BUILD="1797709295";
+async function checkBuild(){try{const t=await fetch(location.pathname+"?build="+Date.now(),{cache:"reload"}).then(r=>r.text());const m=t.match(/const BUILD="1797709295"]+)"/);if(m&&m[1]!==BUILD&&!document.querySelector("dialog[open]")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))location.reload()}catch(e){}}
+addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});setTimeout(checkBuild,3000);setInterval(()=>{if(!document.hidden)checkBuild()},120000);
 // router
 const VIEWS=["home","aggiungi","passeggeri","date","briefing"];
 const tabs=[...document.querySelectorAll(".tabbar a")];
