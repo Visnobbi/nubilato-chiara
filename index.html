@@ -311,6 +311,75 @@ select{width:100%;font:17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Ar
 .gform .f{margin-top:16px}
 .gform .f:first-child{margin-top:4px}
 div.opt{cursor:default}
+.steps{display:flex;gap:6px;margin-top:20px}
+.steps span{flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 4px;border-radius:12px;background:var(--fill);color:var(--muted)}
+.steps span.on{background:var(--btn);color:var(--btnink)}
+.bigctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.bigcta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--btn);color:var(--btnink);border-radius:22px;padding:18px 16px;text-decoration:none;min-height:150px;justify-content:flex-end}
+.bigcta+.bigcta{background:var(--fill);color:var(--ink)}
+.bigcta span{width:40px;height:40px;display:grid;place-items:center;margin-bottom:auto}
+.bigcta span svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8}
+.bigcta .emo{font-size:34px;line-height:1}
+.bigcta b{font-size:22px}
+.bigcta small{font-size:13px;opacity:.75}
+.mi.rowlink{grid-template-columns:minmax(0,1fr) 20px;margin-top:12px;background:var(--fill);border-radius:18px;border-top:0;min-height:64px}
+.deckwrap{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top,0px));bottom:calc(63px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;padding:8px 14px 8px;max-width:520px;margin:0 auto;box-sizing:border-box}
+.deck{position:relative;flex:1;min-height:0}
+.card3{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#222;box-shadow:0 10px 30px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transform-origin:50% 100%}
+.c3img{position:absolute;inset:0}
+.c3img img,.irimg img,.gdimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.c3body{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78) 45%)}
+.c3body b{display:block;font-size:clamp(24px,6.5vw,30px);line-height:1.15;letter-spacing:-.01em}
+.c3body p{margin:6px 0 0;font-size:17px;line-height:1.35;opacity:.95}
+.c3body .itags,.c3body .itags span:first-child{color:rgba(255,255,255,.85)}
+.c3body .itags span:first-child{background:rgba(255,255,255,.2);padding:2px 8px;border-radius:10px}
+.c3more{display:block;margin-top:10px;font-size:13px;opacity:.7}
+.stamp{position:absolute;top:28px;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;opacity:0;transition:opacity .12s;background:rgba(255,255,255,.9)}
+.stamp.s2{left:20px;color:#1f9d55;transform:rotate(-12deg)}
+.stamp.s0{right:20px;color:#d70015;transform:rotate(12deg)}
+.stamp.s1{left:50%;top:auto;bottom:45%;transform:translateX(-50%);color:#b07a00}
+.card3.go2 .s2,.card3.go1 .s1,.card3.go0 .s0{opacity:1}
+.deckbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;flex:none}
+.dbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;min-height:70px;padding:8px 4px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.dbtn span{font-size:30px;line-height:1.1}
+.dbtn small{font-size:12px;font-weight:600}
+.dbtn:active{transform:scale(.95)}
+.deckhint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0;flex:none}
+.ilist{display:grid;gap:10px;margin-top:16px}
+.irow{display:flex;gap:12px;align-items:center;background:var(--fill);border-radius:16px;padding:10px;cursor:pointer}
+.irow>div{flex:1;min-width:0}
+.irow b{display:block;font-size:16px}
+.irow p{margin:2px 0 0;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.irimg{flex:none;width:72px;height:72px;border-radius:12px;overflow:hidden}
+.myv{flex:none;font-size:26px;min-width:32px;text-align:center;color:var(--muted)}
+.myv small{font-size:12px;font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px;color:var(--muted)}
+.gnote .tally{display:inline-flex}
+.opt-l{font-weight:400;color:var(--muted);font-size:13px;text-transform:none;letter-spacing:0}
+.photo-in{display:grid;place-items:center;height:150px;border-radius:14px;background:var(--fill);color:var(--blue);font-size:15px;font-weight:500;overflow:hidden;cursor:pointer}
+.photo-in img{width:100%;height:100%;object-fit:cover}
+.photo-in.busy{opacity:.5}
+#gDetail .sbody{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.gdimg{height:min(42vh,300px)}
+.gdin{padding:14px 18px 0}
+.gdin h2{font-size:26px;margin:6px 0 0;line-height:1.2}
+.gdin p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.gdin .gdpitch{font-size:18px;font-weight:500;margin:6px 0 0}
+.vseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.vseg button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--fill);color:var(--ink);border-radius:16px;min-height:84px;padding:8px 4px}
+.vseg span{font-size:28px;line-height:1.1}
+.vseg small{font-size:12px;font-weight:600}
+.vseg em{font-style:normal;font-size:12px;color:var(--muted)}
+.vseg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.vseg button[aria-pressed=true] em{color:inherit;opacity:.7}
+.gdh{font-size:17px;margin:24px 0 8px}
+.cmts{display:grid;gap:8px}
+.cmt{background:var(--fill);border-radius:14px;padding:10px 12px}
+.cmt.mine{background:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.cmt small{font-size:12px;color:var(--muted);font-weight:600}
+.cmt p{margin:2px 0 0;font-size:15px}
+.gdform{display:grid;gap:8px;margin-top:12px}
+.gbar.notabs{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -320,11 +389,16 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
 <section id="ospite" hidden>
  <div id="gBody"></div>
  <nav class="tabbar" id="gTabs" aria-label="Sezioni" hidden>
+  <a href="#g-home" data-g="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"/></svg>Home</a>
   <a href="#g-date" data-g="date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Date</a>
-  <a href="#g-idee" data-g="idee"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Idee</a>
+  <a href="#g-vota" data-g="vota"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M12 15.5s-3.2-2-3.2-4.3a1.7 1.7 0 0 1 3.2-.9 1.7 1.7 0 0 1 3.2.9c0 2.3-3.2 4.3-3.2 4.3z"/></svg>Vota</a>
   <a href="#g-proponi" data-g="proponi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Proponi</a>
  </nav>
 </section>
+<dialog id="gDetail" class="sheet" aria-label="Dettagli idea">
+ <div class="shead"><span></span><b>Dettagli</b><button type="button" class="plain strong" id="gdClose">Chiudi</button></div>
+ <div class="sbody" id="gdBody"></div>
+</dialog>
 <section class="view" id="home">
  <div class="band"><div class="wrap">
   <div class="hero">
@@ -500,6 +574,8 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
    <h3><em>1</em>Invita le passeggere</h3>
    <p class="sub">Un solo link per tutte: ognuna entra con il suo numero e il suo nome. Vedono solo questa parte, senza la classe.</p>
    <div class="row2"><button type="button" class="big" id="orgCopy">Copia link e messaggio</button><a class="btn sec big" id="orgWa" href="https://wa.me/" target="_blank" rel="noopener" style="text-decoration:none">Apri WhatsApp</a></div>
+   <button type="button" class="big sec" id="orgVcf" style="margin-top:8px">Scarica i contatti di tutte</button>
+   <p class="sub" style="margin:8px 0 0">WhatsApp non permette di creare un gruppo con un link. Per farlo: scarica i contatti, aprili per salvarli in rubrica, poi in WhatsApp tocca Nuovo gruppo e cerca "Nubilato".</p>
    <p class="sub" id="orgCount" style="margin:14px 0 6px"></p>
    <div class="res" id="orgPeople"></div>
   </div>
@@ -513,6 +589,7 @@ if(localStorage.getItem("nubilato-mode")==="g"&&localStorage.getItem("nubilato-g
    <div class="res" id="orgIdeas"></div>
    <form id="orgIdeaF" style="display:grid;gap:8px;margin-top:12px">
     <input type="text" id="oiT" maxlength="80" placeholder="Proponi un'idea anche tu (es. Budapest)" required>
+    <input type="text" id="oiP" maxlength="120" placeholder="Descrivi l'idea in una frase">
     <select id="oiY" aria-label="Tipologia"></select>
     <input type="text" id="oiC" maxlength="60" placeholder="Città">
     <input type="text" id="oiB" maxlength="20" inputmode="numeric" placeholder="Budget a persona (€)">
@@ -3283,91 +3360,135 @@ const linkHtml=ls=>{ls=(Array.isArray(ls)?ls:ls?[ls]:[]).filter(Boolean);return 
 const toLinks=t=>t.split(/[\n\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,8).map(x=>/^https?:\/\//i.test(x)?x:"https://"+x);
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 
+const COVERS={"Viaggio / weekend":["#dfe9fb","#b9cdf3"],"Cena":["#f6e7dc","#ecc9ad"],"Spa e benessere":["#e3f1ec","#bfe0d3"],"Serata / festa":["#ece4f7","#cfbdf0"],"Avventura e adrenalina":["#f8e3e3","#efbcbc"],"Esperienza o corso":["#f5efd9","#e8d8a4"],"Giornata all'aperto":["#e4f0df","#c4dfb8"],"Altro":["#ececef","#d2d2d7"]};
+const imgCache={};
+// foto scelte da noi quando l'invitata non ne carica una (Unsplash): prima la città, poi la tipologia
+const UNS=id=>`https://images.unsplash.com/photo-${id}?w=900&q=70&auto=format&fit=crop`;
+const CITY_IMG={budapest:"1507622560124-621e26755fb8",roma:"1552832230-c0197dd311b5",rome:"1552832230-c0197dd311b5",parigi:"1499856871958-5b9627545d1a",paris:"1499856871958-5b9627545d1a",barcellona:"1630219694734-fe47ab76b15e",barcelona:"1630219694734-fe47ab76b15e",amsterdam:"1780303062467-3530a9a52249",lisbona:"1585208798174-6cedd86e019a",lisboa:"1585208798174-6cedd86e019a",praga:"1780467763551-f182a0d55c9f",napoli:"1768322264436-9b766658d037",milano:"1766952768072-2982f1ca7e77",firenze:"1476362174823-3a23f4aa6d76",londra:"1784597141076-7d91a82a733f",london:"1784597141076-7d91a82a733f",madrid:"1539037116277-4db20889f2d4",ibiza:"1783341258347-f697d6326f6c"};
+const TYPE_IMG={"Viaggio / weekend":"1529424601215-d2a3daf193ff","Cena":"1528605248644-14dd04022da1","Spa e benessere":"1696841212541-449ca29397cc","Serata / festa":"1758272133693-d2124dbe00de","Avventura e adrenalina":"1630879937467-4afa290b1a6b","Esperienza o corso":"1590605095243-072811dbe64c","Giornata all'aperto":"1613109040830-ffdd96756f5e","Altro":"1492684223066-81342ee5ff30"};
+function autoImg(i){const c=String(i.city||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ for(const k in CITY_IMG)if(c.includes(k))return UNS(CITY_IMG[k]);return UNS(TYPE_IMG[i.type]||TYPE_IMG.Altro)}
+const VOTES=[{v:2,e:"💯",t:"100% ci sto",k:"yes"},{v:1,e:"🤔",t:"Forse",k:"maybe"},{v:0,e:"🙅‍♀️",t:"Assolutamente no",k:"no"}];
+const VOTE=v=>VOTES.find(x=>x.v===v);
+const tallyHtml=i=>`<span class="tally"><span>💯 ${i.yes}</span><span>🤔 ${i.maybe}</span><span>🙅‍♀️ ${i.no}</span><span>💬 ${i.comments}</span></span>`;
+function coverHtml(i,cls){
+ if(i.img&&i.img!=="#")return `<div class="${cls}"><img src="${esc(i.img)}" alt="" loading="lazy"></div>`;
+ if(i.img==="#")return `<div class="${cls}" data-img="${esc(i.id)}">${imgCache[i.id]?`<img src="${imgCache[i.id]}" alt="">`:""}</div>`;
+ const [a,b]=COVERS[i.type]||COVERS.Altro;
+ return `<div class="${cls}" style="background:linear-gradient(135deg,${a},${b})"><img src="${autoImg(i)}" alt="" loading="lazy" onerror="this.remove()"></div>`;
+}
+async function compressImg(file){
+ const url=URL.createObjectURL(file);
+ try{const im=await new Promise((ok,ko)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=ko;x.src=url});
+  let side=720,q=.72,out="";
+  for(let k=0;k<6;k++){const r=Math.min(1,side/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<46000)return out;side*=.8;q-=.06}
+  return out.length<46000?out:"";
+ }finally{URL.revokeObjectURL(url)}
+}
+
 function guestApp(){
  const GK=localStorage.getItem("nubilato-g")||"";
- let tok=localStorage.getItem("nubilato-gt")||"",st=null,editDates=false,sel=new Set(),busyNow=false,iType="";
+ let tok=localStorage.getItem("nubilato-gt")||"",st=null,editDates=false,sel=new Set(),busyNow=false,iType="",iImg="",gv="home",intro=false;
+ let detailId=null;
  const body=$("gBody");
  async function get(q){const r=await fetch(API+"?g="+encodeURIComponent(GK)+"&"+q+"&t0="+Date.now());return r.json()}
- async function post(b){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout")return logout();if(j.error==="closed"){toast(st&&st.phase==="conferme"?"Le proposte sono chiuse":"Le conferme si aprono dopo il 30 gennaio");refresh();return}if(j.error)throw j;st=j.state;paint()}catch(e){toast("Non sono riuscita a salvare, riprova")}finally{busyNow=false}}
- function logout(){tok="";st=null;try{localStorage.removeItem("nubilato-gt")}catch(e){}paint()}
- async function refresh(){if(!tok||busyNow||gv==="proponi"||editDates)return;if(document.activeElement&&body.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ async function post(b,quiet){busyNow=true;try{const r=await fetch(API,{method:"POST",body:JSON.stringify({g:GK,t:tok,...b})});const j=await r.json();if(j.error==="logout"){logout();return null}
+   if(j.error==="closed"){toast(st&&st.phase==="conferme"?"Le proposte sono chiuse":"Le conferme si aprono dopo il 30 gennaio");refresh();return null}if(j.error)throw j;if(j.state){st=j.state;if(!quiet)paint()}return j}
+  catch(e){toast("Non sono riuscita a salvare, riprova");return null}finally{busyNow=false}}
+ function logout(){tok="";st=null;try{localStorage.removeItem("nubilato-gt")}catch(e){}gv="home";paint()}
+ async function refresh(){if(!tok||busyNow||gv==="proponi"||editDates||dragging||$("gDetail").open)return;if(document.activeElement&&body.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   try{const j=await get("t="+encodeURIComponent(tok));if(j.error==="logout")return logout();if(j.state){st=j.state;paint()}}catch(e){}}
- let gv="home";
- const ICON={date:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',idee:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',proponi:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'};
- const go=v=>{if(v===gv)return;location.hash=v==="home"?"g-home":"g-"+v};
- addEventListener("hashchange",()=>{const m=location.hash.match(/^#g-(home|date|idee|proponi)$/);gv=m?m[1]:"home";paint();scrollTo(0,0)});
+ const go=v=>{const h=v==="home"?"#g-home":"#g-"+v;if(location.hash===h){gv=v;paint();scrollTo(0,0)}else location.hash=h};
+ addEventListener("hashchange",()=>{const m=location.hash.match(/^#g-(home|date|vota|proponi)$/);if(!m)return;gv=m[1];paint();scrollTo(0,0)});
+ async function loadImgs(){for(const el of body.querySelectorAll("[data-img]")){const id=el.dataset.img;if(imgCache[id]){if(!el.querySelector("img"))el.innerHTML=`<img src="${imgCache[id]}" alt="">`;continue}
+  try{const j=await get("t="+encodeURIComponent(tok)+"&img="+encodeURIComponent(id));if(j.img){imgCache[id]=j.img;body.querySelectorAll(`[data-img="${id}"]`).forEach(e=>e.innerHTML=`<img src="${j.img}" alt="">`)}}catch(e){}}}
+ let dragging=false;
+
+ function screen(inner){return `<div class="gscreen"><div class="gcenter">${inner}</div></div>`}
  function paint(){
   const tabs=$("gTabs");tabs.hidden=true;document.documentElement.classList.remove("gtabs");
-  if(!GK){body.innerHTML=`<div class="gscreen"><div class="gcenter"><h1>Link non valido</h1><p class="lead">Chiedi di nuovo il link a chi organizza.</p></div></div>`;return}
+  if(!GK){body.innerHTML=screen(`<h1>Link non valido</h1><p class="lead">Chiedi di nuovo il link a chi organizza.</p>`);return}
   if(!tok||!st){
-   body.innerHTML=`<div class="gscreen"><div class="gcenter">
-    <p class="kick">Nubilato Air · Volo CP2710</p><h1>Benvenuta a bordo</h1>
-    <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Prima di salire, dicci chi sei.</p>
+   body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>Benvenuta a bordo</h1>
+    <p class="lead">Prima di salire, dicci chi sei.</p>
     <form id="gLogin" class="glogin"><input type="text" id="gName" autocomplete="given-name" placeholder="Nome" required><input type="tel" id="gTel" autocomplete="tel" placeholder="Numero di cellulare" required><button class="big">Entra</button></form>
     <p class="gerr" id="gErr" role="alert"></p>
-    <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p></div></div>`;
+    <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>`);
    $("gLogin").onsubmit=async e=>{e.preventDefault();const b=$("gLogin").querySelector("button");b.disabled=true;$("gErr").textContent="";
     try{const j=await get("phone="+encodeURIComponent($("gTel").value)+"&name="+encodeURIComponent($("gName").value));
-     if(j.token){tok=j.token;st=j.state;try{localStorage.setItem("nubilato-gt",tok)}catch(e){}gv="home";paint();scrollTo(0,0)}
+     if(j.token){tok=j.token;st=j.state;try{localStorage.setItem("nubilato-gt",tok)}catch(e){}intro=!st.me.dates.length;gv="home";paint();scrollTo(0,0)}
      else $("gErr").textContent=j.error==="forbidden"?"Questo link non è più valido: chiedine uno nuovo a chi organizza.":"Non ti troviamo nella lista passeggeri. Controlla nome e numero, o scrivi a chi ti ha mandato il link."}
     catch(err){$("gErr").textContent="Non riesco a collegarmi, riprova tra poco."}finally{b.disabled=false}};
    return;
   }
   const me=st.me,opts=optRanges(st.pref,st.busy),min=Math.min(2,opts.length),closed=st.phase==="conferme";
   const voted=me.dates.length>0||!opts.length,votersTxt=st.voters===1?"1 persona ha già votato":st.voters+" persone hanno già votato";
+  const out=`<button type="button" class="plainlink" id="gOut">Non sei ${esc(me.first)}? Esci</button>`;
   if(me.rsvp==="no"){
-   body.innerHTML=`<div class="gscreen"><div class="gcenter"><p class="kick">Nubilato Air · Volo CP2710</p><h1>Ci mancherai, ${esc(me.first)}!</h1><p class="lead">Grazie per averci avvisato. Se cambi idea, sei ancora in tempo.</p><button type="button" class="big" data-r="si" style="margin-top:22px">Ho cambiato idea, ci sono</button><button type="button" class="big sec" id="gOut" style="margin-top:10px">Esci</button></div></div>`;
+   body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>Ci mancherai, ${esc(me.first)}!</h1><p class="lead">Grazie per averci avvisato. Se cambi idea, sei ancora in tempo.</p><button type="button" class="big" data-r="si" style="margin-top:22px">Ho cambiato idea, ci sono</button>${out}`);
   } else if(closed&&!me.rsvp){
-   body.innerHTML=`<div class="gscreen"><div class="gcenter"><p class="kick">Nubilato Air · Volo CP2710</p><h1>${esc(me.first)}, ci sei?</h1><p class="lead">Le proposte sono chiuse: ora contiamo chi sale a bordo.</p>${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}<button type="button" class="big" data-r="si" style="margin-top:22px">Ci sono</button><button type="button" class="big sec" data-r="no" style="margin-top:10px">Non posso</button><button type="button" class="plainlink" id="gOut">Non sei ${esc(me.first)}? Esci</button></div></div>`;
+   body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>${esc(me.first)}, ci sei?</h1><p class="lead">Le proposte sono chiuse: ora contiamo chi sale a bordo.</p>${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}<button type="button" class="big" data-r="si" style="margin-top:22px">Ci sono</button><button type="button" class="big sec" data-r="no" style="margin-top:10px">Non posso</button>${out}`);
+  } else if(!voted&&gv!=="date"){
+   // onboarding: benvenuto
+   body.innerHTML=screen(`<p class="kick">Nubilato Air · Volo CP2710</p><h1>Ciao ${esc(me.first)}!</h1>
+    <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Qui decidiamo insieme cosa fare, dove e quando. L'obiettivo è uno solo: rendere Chiara felice.</p>
+    <p class="lead"><b>Seleziona per favore le date che preferisci</b>: dopo potrai votare e proporre le idee.</p>
+    <div class="steps"><span class="on">1 Date</span><span>2 Vota</span><span>3 Proponi</span></div>
+    <button type="button" class="big" id="gStart" style="margin-top:22px">Scegli le date</button>
+    <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>${out}`);
   } else {
-   if(gv!=="home"&&gv!=="date"&&!voted){gv="date";toast(`Prima scegli ${min>1?"almeno "+min+" date":"la data"}`)}
-   if(gv==="proponi"&&closed)gv="idee";
-   tabs.hidden=false;document.documentElement.classList.add("gtabs");
-   tabs.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.g===gv));
-   tabs.querySelector('[data-g=proponi]').hidden=closed;tabs.style.gridTemplateColumns=closed?"repeat(2,minmax(0,1fr))":"";
-   const nav=t=>`<div class="navbar"><a href="#g-home" class="back">‹ Home</a><b>${t}</b><span></span></div>`;
+   if(gv==="proponi"&&closed)gv="vota";
+   const inTabs=voted;
+   if(inTabs){tabs.hidden=false;document.documentElement.classList.add("gtabs");
+    tabs.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.g===gv));
+    tabs.querySelector('[data-g=proponi]').hidden=closed;tabs.style.gridTemplateColumns=`repeat(${closed?3:4},minmax(0,1fr))`}
+   const nav=t=>`<div class="navbar"><a href="#g-home" class="back">${voted?"‹ Home":""}</a><b>${t}</b><span></span></div>`;
    let h="";
+   const deck=st.ideas.filter(i=>i.my<0&&!i.own);
    if(gv==="home"){
     h=`<div class="band"><div class="wrap">
      <p class="kick">Nubilato Air · Volo CP2710</p><h1>Ciao ${esc(me.first)}!</h1>
-     <p class="lead">Stiamo organizzando l'addio al nubilato di Chiara. Il matrimonio è il 23 settembre 2027 alle 17 a Rignano Flaminio, quindi il nubilato deve atterrare prima.</p>
-     <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
+     <p class="lead">Grazie per le date! Ora scegli cosa fare: vota le idee delle altre o proponi la tua.</p>
      ${st.date?`<div class="gban"><small>Data scelta</small><b>${esc(keyTxt(st.date))}</b></div>`:""}
-     <div class="menu">
-      <a href="#g-date" class="mi"><span class="mic">${voted&&opts.length?ICON.ok:ICON.date}</span><span class="mt"><b>Vota le date</b><small>${!opts.length?"Chiara non ha ancora indicato le date":me.dates.length?"Fatto: "+me.dates.length+(me.dates.length===1?" data":" date")+" · "+votersTxt:"Scegline almeno "+min+" · "+votersTxt}</small></span><span class="chev">›</span></a>
-      <a href="#g-idee" class="mi${voted?"":" lockd"}"><span class="mic">${ICON.idee}</span><span class="mt"><b>Idee e itinerari</b><small>${voted?(st.ideas.length===1?"1 idea":st.ideas.length+" idee")+" da votare con un cuore":"Si sblocca dopo aver votato le date"}</small></span><span class="chev">›</span></a>
-      ${closed?"":`<a href="#g-proponi" class="mi${voted?"":" lockd"}"><span class="mic">${ICON.proponi}</span><span class="mt"><b>Proponi un'idea</b><small>Entro il 30 gennaio 2027, in forma anonima</small></span><span class="chev">›</span></a>`}
+     <div class="bigctas">
+      <a href="#g-vota" class="bigcta"><span class="emo">💯</span><b>Vota</b><small>${deck.length?(deck.length===1?"1 idea da vedere":deck.length+" idee da vedere"):st.ideas.length?"Hai visto tutte le idee":"Ancora nessuna idea"}</small></a>
+      ${closed?"":`<a href="#g-proponi" class="bigcta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><b>Proponi</b><small>Entro il 30 gennaio</small></a>`}
      </div>
+     <a href="#g-date" class="mi rowlink"><span class="mt"><b>Le tue date</b><small>${opts.length?me.dates.length+(me.dates.length===1?" data scelta":" date scelte")+" · "+votersTxt:"Chiara non ha ancora indicato le date"}</small></span><span class="chev">›</span></a>
      <p class="gnote">${closed?(me.rsvp==="si"?"Hai confermato: ci sei!":""):"Fino al 30 gennaio si votano le date e si propongono idee. Dopo ti chiederemo se ci sei."}</p>
-     <button type="button" class="plainlink" id="gOut">Non sei ${esc(me.first)}? Esci</button>
+     <p class="shh"><i></i>Chiara non vede niente di quello che scrivi qui.</p>
+     ${out}
     </div></div>`;
    } else if(gv==="date"){
     const editing=editDates||!me.dates.length;
-    if(!editDates&&!me.dates.length&&!sel.size)sel=new Set();
-    h=nav("Date")+`<div class="band"><div class="wrap">
+    h=(voted?nav("Le tue date"):`<div class="navbar"><span></span><b>Passo 1 di 3</b><span></span></div>`)+`<div class="band"><div class="wrap">
      <h1 class="gt">Quando ci sei?</h1>
      <p class="lead">${!opts.length?"Chiara non ha ancora indicato le date preferite. Torna a trovarci tra qualche giorno.":editing?`Scegli ${min>1?"almeno "+min+" date":"la data"} tra quelle preferite da Chiara.`:"Queste sono le date che hai scelto."}</p>
      ${opts.length?`<p class="gcount">${votersTxt}</p>`:""}
-     ${editing?`<div class="opts">${opts.map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel.has(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></button>`).join("")}</div>`
-      :`<div class="opts">${opts.map(k=>`<div class="opt" aria-pressed="${me.dates.includes(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></div>`).join("")}</div>`}
+     <div class="opts">${opts.map(k=>editing?`<button type="button" class="opt" data-k="${k}" aria-pressed="${sel.has(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></button>`:`<div class="opt" aria-pressed="${me.dates.includes(k)}"><i class="ck">✓</i><span>${esc(keyTxt(k))}</span><em>${st.votes[k]||0} ${st.votes[k]===1?"voto":"voti"}</em></div>`).join("")}</div>
     </div></div>
-    ${opts.length?`<div class="gbar">${editing?`<button type="button" class="big" id="gSaveD" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button>`:`<button type="button" class="big sec" id="gEditD">Modifica le date</button><a href="#g-idee" class="btn big" style="text-decoration:none">Vai alle idee</a>`}</div>`:""}`;
-   } else if(gv==="idee"){
-    h=nav("Idee")+`<div class="band"><div class="wrap">
-     <h1 class="gt">Idee e itinerari</h1><p class="lead">Metti un cuore alle idee che ti piacciono. Proposte e voti sono anonimi.</p>
-     <div class="ideas">${st.ideas.length?st.ideas.map(i=>`<div class="idea"><div><b>${esc(i.title)}</b>${tagsHtml(i)}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(linksOf(i))}${i.own?`<small>La tua proposta<button type="button" data-del="${esc(i.id)}">Elimina</button></small>`:""}</div><button type="button" class="heart" data-like="${esc(i.id)}" aria-pressed="${i.liked}" aria-label="Mi piace, ${i.likes}">${HEART}${i.likes}</button></div>`).join(""):`<p class="lead">Ancora nessuna idea: rompi il ghiaccio!</p>`}</div>
-     ${closed?`<p class="gnote">Le proposte si sono chiuse il 30 gennaio 2027.</p>`:""}
-    </div></div>${closed?"":`<div class="gbar"><a href="#g-proponi" class="btn big" style="text-decoration:none">Proponi un'idea</a></div>`}`;
+    ${opts.length?`<div class="gbar${voted?"":" notabs"}">${editing?`<button type="button" class="big" id="gSaveD" ${sel.size<min?"disabled":""}>${sel.size<min?`Scegline ancora ${min-sel.size}`:"Conferma le date"}</button>`:`<button type="button" class="big sec" id="gEditD">Modifica le date</button>`}</div>`:""}`;
+   } else if(gv==="vota"){
+    const top=deck.slice(0,3);
+    h=deck.length?`<div class="deckwrap"><div class="deck" id="deck">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}<span class="c3more">Tocca per dettagli e domande</span></div><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
+      <div class="deckbtns">${[0,1,2].map(v=>`<button type="button" class="dbtn d${v}" data-v="${v}"><span>${VOTE(v).e}</span><small>${VOTE(v).t}</small></button>`).join("")}</div>
+      <p class="deckhint">${deck.length===1?"Ultima idea":deck.length+" idee da votare"} · scorri a destra 💯, a sinistra 🙅‍♀️, in su 🤔</p></div>`
+     :`<div class="band"><div class="wrap"><h1 class="gt">${st.ideas.length?"Hai votato tutto!":"Ancora nessuna idea"}</h1><p class="lead">${st.ideas.length?"Ecco la classifica. Tocca un'idea per cambiare voto o fare una domanda.":closed?"":"Rompi il ghiaccio: proponi la prima!"}</p>
+      <div class="ilist">${st.ideas.map(i=>`<div class="irow" data-open="${esc(i.id)}">${coverHtml(i,"irimg")}<div><b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}${tallyHtml(i)}</div><span class="myv">${i.own?"<small>Tua</small>":i.my>=0?VOTE(i.my).e:"›"}</span></div>`).join("")}</div>
+     </div></div>`;
+    h=nav("Vota")+h;
    } else {
     h=nav("Proponi")+`<div class="band"><div class="wrap">
      <h1 class="gt">Proponi un'idea</h1><p class="lead">Un viaggio, una cena, un'esperienza: tutto quello che renderebbe speciale il nubilato. Resta anonima.</p>
      <form id="gIdeaF" class="gform">
       <label class="f" for="giT">Titolo</label><input type="text" id="giT" maxlength="80" placeholder="Es. Weekend a Budapest" required>
+      <label class="f" for="giP">Descrivi l'idea in una frase</label><input type="text" id="giP" maxlength="120" placeholder="Es. Poligono di tiro, terme e festa sul Danubio" required>
+      <label class="f">Foto <span class="opt-l">facoltativa: se non la metti, la scegliamo noi</span></label><label class="photo-in" id="giPh">${iImg?`<img src="${iImg}" alt="">`:`<span>Aggiungi una foto</span>`}<input type="file" id="giF" accept="image/*" hidden></label>
       <label class="f">Tipologia</label><div class="gtypes" id="giY" role="group" aria-label="Tipologia">${TYPES.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${iType===t}">${esc(t)}</button>`).join("")}</div>
       <label class="f" for="giC">Città</label><input type="text" id="giC" maxlength="60" placeholder="Es. Budapest">
       <label class="f" for="giB">Budget a persona (€)</label><input type="text" id="giB" maxlength="20" inputmode="numeric" placeholder="Es. 150">
       <label class="f" for="giH">Orari / durata</label><input type="text" id="giH" maxlength="80" placeholder="Es. sabato 14–18, o da venerdì a domenica">
-      <label class="f" for="giX">Descrizione</label><textarea id="giX" maxlength="600" placeholder="Cosa si fa, perché è bello" style="min-height:100px"></textarea>
+      <label class="f" for="giX">Tutti i dettagli</label><textarea id="giX" maxlength="600" placeholder="Cosa si fa, perché è bello" style="min-height:100px"></textarea>
       <label class="f" for="giL">Link utili</label><textarea id="giL" placeholder="Uno per riga (facoltativi)" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea>
      </form>
     </div></div><div class="gbar"><button type="submit" form="gIdeaF" class="big">Proponi</button></div>`;
@@ -3375,18 +3496,64 @@ function guestApp(){
    body.innerHTML=h;
   }
   if($("gOut"))$("gOut").onclick=logout;
+  if($("gStart"))$("gStart").onclick=()=>{sel=new Set();go("date")};
   body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>post({a:"rsvp",v:b.dataset.r}));
   body.querySelectorAll("button.opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);editDates=true;const y=scrollY;paint();scrollTo(0,y)});
-  body.querySelectorAll(".lockd").forEach(a=>a.onclick=e=>{e.preventDefault();go("date")});
   if($("gEditD"))$("gEditD").onclick=()=>{editDates=true;sel=new Set(st.me.dates);paint()};
-  if($("gSaveD"))$("gSaveD").onclick=async()=>{const first=!st.me.dates.length;await post({a:"dates",dates:[...sel]});editDates=false;sel=new Set();if(st.me.dates.length){toast("Date salvate, grazie!");if(first)go("idee");else paint()}};
-  body.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>{const y=scrollY;post({a:"like",idea:b.dataset.like}).then(()=>scrollTo(0,y))});
-  body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>post({a:"unidea",idea:b.dataset.del}));
+  if($("gSaveD"))$("gSaveD").onclick=async()=>{const first=!st.me.dates.length;const j=await post({a:"dates",dates:[...sel]},true);if(!j)return;editDates=false;sel=new Set();toast(first?"Date salvate! Ora puoi votare e proporre":"Date aggiornate");go("home")};
+  body.querySelectorAll("[data-open]").forEach(r=>r.onclick=()=>openDetail(r.dataset.open));
+  if($("deck"))setupDeck();
   if($("giY"))$("giY").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;iType=iType===b.dataset.t?"":b.dataset.t;$("giY").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===iType))};
+  const onPhoto=async e=>{const f=e.target.files[0];if(!f)return;$("giPh").classList.add("busy");try{iImg=await compressImg(f);$("giPh").innerHTML=(iImg?`<img src="${iImg}" alt="">`:`<span>Foto troppo grande, provane un'altra</span>`)+`<input type="file" id="giF" accept="image/*" hidden>`;$("giF").onchange=onPhoto}catch(err){toast("Non riesco a leggere questa foto")}finally{$("giPh").classList.remove("busy")}};
+  if($("giF"))$("giF").onchange=onPhoto;
   if($("gIdeaF"))$("gIdeaF").onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();const n=st.ideas.length;
-   await post({a:"idea",title:v("giT"),type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),links:toLinks(v("giL"))});if(st.ideas.length>n){iType="";toast("Idea proposta, grazie!");go("idee")}};
+   const j=await post({a:"idea",title:v("giT"),pitch:v("giP"),img:iImg,type:iType,city:v("giC"),budget:v("giB"),hours:v("giH"),text:v("giX"),links:toLinks(v("giL"))},true);if(j&&st.ideas.length>n){iType="";iImg="";toast("Idea proposta, grazie!");go("vota")}};
+  loadImgs();
  }
- {const m=location.hash.match(/^#g-(home|date|idee|proponi)$/);if(m)gv=m[1]}
+
+ function setupDeck(){
+  const deck=$("deck");
+  const topCard=()=>deck.querySelector(".card3:last-child");
+  let locked=false;
+  const decide=(card,v)=>{if(!card||locked)return;locked=true;const id=card.dataset.id;card.classList.add("go"+v);card.style.transition="transform .35s ease-out,opacity .35s";
+   card.style.transform=v===1?"translateY(-130%)":`translateX(${v===2?140:-140}%) rotate(${v===2?18:-18}deg)`;card.style.opacity="0";
+   const i=st.ideas.find(x=>x.id===id);if(i){i.my=v;i[VOTE(v).k]++}
+   setTimeout(()=>{paint();post({a:"vote",idea:id,v},true).then(j=>{if(j&&gv==="vota"&&!dragging)paint()})},280)};
+  deck.parentNode.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>decide(topCard(),+b.dataset.v));
+  const card=topCard();if(!card)return;
+  let x0=0,y0=0,dx=0,dy=0,active=false;
+  card.addEventListener("pointerdown",e=>{active=true;dragging=true;x0=e.clientX;y0=e.clientY;dx=dy=0;card.setPointerCapture(e.pointerId);card.style.transition="none"});
+  card.addEventListener("pointermove",e=>{if(!active)return;dx=e.clientX-x0;dy=e.clientY-y0;card.style.transform=`translate(${dx}px,${Math.min(dy,40)}px) rotate(${dx/18}deg)`;
+   const up=dy<-60&&Math.abs(dy)>Math.abs(dx);card.classList.toggle("go2",!up&&dx>60);card.classList.toggle("go0",!up&&dx<-60);card.classList.toggle("go1",up)});
+  const end=()=>{if(!active)return;active=false;dragging=false;
+   if(dy<-110&&Math.abs(dy)>Math.abs(dx))return decide(card,1);if(dx>100)return decide(card,2);if(dx<-100)return decide(card,0);
+   card.style.transition="transform .25s";card.style.transform="";card.classList.remove("go0","go1","go2");if(Math.abs(dx)<6&&Math.abs(dy)<6)openDetail(card.dataset.id)};
+  card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
+ }
+
+ async function openDetail(id){
+  const i=st.ideas.find(x=>x.id===id);if(!i)return;detailId=id;
+  const d=$("gDetail");
+  const paintD=(comments)=>{
+   $("gdBody").innerHTML=`${coverHtml(i,"gdimg")}<div class="gdin">${tagsHtml(i)}<h2>${esc(i.title)}</h2>${i.pitch?`<p class="gdpitch">${esc(i.pitch)}</p>`:""}${i.text?`<p>${esc(i.text)}</p>`:""}${linkHtml(linksOf(i))}
+    ${i.own?`<p class="gnote" style="margin:14px 0 0">È la tua proposta. ${tallyHtml(i)}</p>`:`<div class="vseg">${VOTES.map(x=>`<button type="button" data-gv="${x.v}" aria-pressed="${i.my===x.v}"><span>${x.e}</span><small>${x.t}</small><em>${i[x.k]}</em></button>`).join("")}</div>`}
+    ${i.own?`<button type="button" class="plainlink" id="gdDel" style="color:var(--red)">Elimina la tua proposta</button>`:""}
+    <h3 class="gdh">Domande e commenti</h3>
+    <div class="cmts">${comments===null?`<p class="sub">Carico…</p>`:comments.length?comments.map(c=>`<div class="cmt${c.mine?" mine":""}"><small>${c.mine?"Tu":c.author==="proponente"?"Chi l'ha proposta":c.author==="organizzazione"?"Chi organizza":"Una passeggera"} · ${new Date(c.at).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</small><p>${esc(c.text)}</p></div>`).join(""):`<p class="sub">Nessuna domanda per ora. Chiedi pure: resta anonima.</p>`}</div>
+    <form id="gdForm" class="gdform"><textarea id="gdText" maxlength="500" placeholder="Fai una domanda o lascia un commento" required style="min-height:70px"></textarea><button class="big">Invia</button></form></div>`;
+   loadImgsIn($("gdBody"));
+   $("gdBody").querySelectorAll("[data-gv]").forEach(b=>b.onclick=async()=>{const v=+b.dataset.gv;const j=await post({a:"vote",idea:id,v:i.my===v?-1:v},true);if(j){Object.assign(i,st.ideas.find(x=>x.id===id)||{});paintD(comments);paint()}});
+   if($("gdDel"))$("gdDel").onclick=async()=>{d.close();await post({a:"unidea",idea:id})};
+   $("gdForm").onsubmit=async e=>{e.preventDefault();const t=$("gdText").value.trim();if(!t)return;const b=$("gdForm").querySelector("button");b.disabled=true;const j=await post({a:"comment",idea:id,text:t},true);b.disabled=false;if(j){toast("Commento inviato");load()}};
+  };
+  const load=async()=>{try{const j=await get("t="+encodeURIComponent(tok)+"&c="+encodeURIComponent(id));if(detailId===id)paintD(j.comments||[])}catch(e){paintD([])}};
+  paintD(null);d.showModal();load();
+ }
+ async function loadImgsIn(root){for(const el of root.querySelectorAll("[data-img]")){const id=el.dataset.img;if(imgCache[id]){el.innerHTML=`<img src="${imgCache[id]}" alt="">`;continue}try{const j=await get("t="+encodeURIComponent(tok)+"&img="+encodeURIComponent(id));if(j.img){imgCache[id]=j.img;el.innerHTML=`<img src="${j.img}" alt="">`}}catch(e){}}}
+ $("gdClose").onclick=()=>$("gDetail").close();
+ $("gDetail").addEventListener("close",()=>{detailId=null});
+
+ {const m=location.hash.match(/^#g-(home|date|vota|proponi)$/);if(m)gv=m[1]}
  paint();
  if(tok)refresh();
  setInterval(()=>{if(!document.hidden)refresh()},20000);
@@ -3405,12 +3572,14 @@ function paintTower(){
  const bar=w=>`<span class="bar" style="width:${w}px"></span>`,W=[64,92,48,110,76,58];
  $("towerT").textContent=s.n?"Le passeggere stanno organizzando qualcosa":"Ancora tutto tranquillo in cabina";
  $("towerL").innerHTML=s.ev.map((x,i)=>{const d=new Date(x.t),tm=isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-  return `<li><time>${tm}</time><span>${x.k==="idea"?"Nuova idea: ":x.k==="voto"?"Una passeggera ha votato ":"Una passeggera ha risposto "}${bar(W[i%W.length])}</span></li>`}).join("")||`<li>Le passeggere non hanno ancora iniziato.</li>`;
+  return `<li><time>${tm}</time><span>${x.k==="idea"?"Nuova idea: ":x.k==="commento"?"Nuovo commento: ":x.k==="voto"?"Una passeggera ha votato ":"Una passeggera ha risposto "}${bar(W[i%W.length])}</span></li>`}).join("")||`<li>Le passeggere non hanno ancora iniziato.</li>`;
  $("towerD").innerHTML=(s.date?`<p class="dec"><span class="sub" style="font-size:13px">Data del nubilato</span><b>${esc(keyTxt(s.date))}</b></p>`:"")+(s.chosen?`<p class="dec"><b>Abbiamo scelto cosa fare.</b>Destinazione: ${bar(90)} TOP SECRET</p>`:"");
 }
 
 // pannello dell'organizzatrice
-let orgData={risposte:{},idee:{},piano:{}};
+let orgData={risposte:{},idee:{},piano:{},commenti:{}};
+function orgTally(d){const v={...(d.votes||{})};(d.likes||[]).forEach(k=>{if(!(k in v))v[k]=2});const t={yes:0,maybe:0,no:0};Object.values(v).forEach(x=>{if(x===2)t.yes++;else if(x===1)t.maybe++;else if(x===0)t.no++});t.score=t.yes*2+t.maybe-t.no;return t}
+let orgOpen=null;
 const adminDec=()=>orgData.piano;
 function waNum(t){let d=String(t||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d[0]==="3")d="39"+d;return d}
 const guestLink=()=>srv.guestKey?location.origin+location.pathname+"#g="+srv.guestKey:"";
@@ -3427,8 +3596,13 @@ function orgPaint(){
  Object.entries(R).forEach(([id,r])=>{if(r.rsvp==="no")return;(r.dates||[]).forEach(k=>{votes[k]=(votes[k]||0)+1;(who[k]=who[k]||[]).push((guests[id]?.name||r.name||"").split(/\s+/)[0])})});
  const keys=[...new Set([...opts,...Object.keys(votes)])].sort((a,b)=>(votes[b]||0)-(votes[a]||0)||a.localeCompare(b));
  $("orgDates").innerHTML=keys.map(k=>`<div><span>${P.date===k?"✓ ":""}${esc(keyTxt(k))}<small>${votes[k]||0} voti${who[k]?": "+esc(who[k].join(", ")):""}</small></span><button type="button" class="${P.date===k?"":"sec"}" data-pick="${k}">${P.date===k?"Annulla":"Scegli"}</button></div>`).join("")||`<div><span>Chiara non ha ancora indicato date preferite.</span></div>`;
- const ideas=Object.entries(I).map(([id,d])=>({id,...d,n:(d.likes||[]).length})).sort((a,b)=>b.n-a.n||(a.at||0)-(b.at||0));
- $("orgIdeas").innerHTML=ideas.map(i=>`<div><span><b>${esc(i.title)}</b> · ${i.n} ♥${tagsHtml(i)}${i.text?`<small>${esc(i.text)}</small>`:""}${linkHtml(linksOf(i))}<small>da ${esc(i.byName||"te")}</small></span><button type="button" class="sec" data-idel="${esc(i.id)}">Elimina</button></div>`).join("")||`<div><span>Ancora nessuna idea.</span></div>`;
+ const C=orgData.commenti||{},ncom={};Object.values(C).forEach(c=>ncom[c.idea]=(ncom[c.idea]||0)+1);
+ const ideas=Object.entries(I).map(([id,d])=>({id,...d,...orgTally(d),comments:ncom[id]||0})).sort((a,b)=>b.score-a.score||(a.at||0)-(b.at||0));
+ if(!$("orgIdeas").contains(document.activeElement))$("orgIdeas").innerHTML=ideas.map(i=>{const cs=Object.entries(C).filter(([,c])=>c.idea===i.id).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+  return `<div class="oidea"><span><b>${esc(i.title)}</b>${i.pitch?`<small>${esc(i.pitch)}</small>`:""}${tallyHtml(i)}${tagsHtml(i)}<small>da ${esc(i.byName||"te")}</small>
+  ${orgOpen===i.id?`<span class="ocm">${cs.map(([,c])=>`<small><b>${c.by==="admin"?"Tu":c.by===i.by?"Chi l'ha proposta":esc((guests[c.by]?.name||"").split(/\s+/)[0]||"Passeggera")}:</b> ${esc(c.text)}</small>`).join("")||"<small>Nessun commento.</small>"}
+  <form data-ocf="${esc(i.id)}" style="display:flex;gap:6px;margin-top:6px"><input type="text" maxlength="500" placeholder="Rispondi come chi organizza" required style="flex:1;font-size:15px;padding:8px 10px"><button class="sec">Invia</button></form></span>`:""}</span>
+  <span style="display:grid;gap:6px"><button type="button" class="sec" data-ocm="${esc(i.id)}">💬 ${i.comments}</button><button type="button" class="sec" data-idel="${esc(i.id)}">Elimina</button></span></div>`}).join("")||`<div><span>Ancora nessuna idea.</span></div>`;
  if(document.activeElement!==$("orgPlan"))$("orgPlan").value=P.plan||"";
  $("orgChosen").textContent=P.chosen?"Deciso ✓ · Annulla":"Segna come deciso";
 }
@@ -3436,11 +3610,18 @@ function orgSetPlan(ch){const P={...(orgData.piano||{}),...ch};orgData.piano=P;d
 $("oiY").innerHTML=`<option value="">Tipologia</option>`+TYPES.map(t=>`<option>${esc(t)}</option>`).join("");
 $("orgBtn").onclick=()=>{orgPaint();$("orgDlg").showModal()};
 $("orgClose").onclick=()=>$("orgDlg").close();
+$("orgVcf").onclick=()=>{const ppl=Object.values(guests).filter(g=>waNum(g.tel));if(!ppl.length){toast("Nessun numero in lista");return}
+ const vc=ppl.map(g=>{const n=String(g.name||"").trim(),p=n.split(/\s+/);return ["BEGIN:VCARD","VERSION:3.0","N:"+[...p.slice(1),"Nubilato"].join(" ")+";"+p[0]+";;;","FN:"+n+" Nubilato","TEL;TYPE=CELL:+"+waNum(g.tel),"ORG:Nubilato Chiara","END:VCARD"].join("\r\n")}).join("\r\n")+"\r\n";
+ const u=URL.createObjectURL(new Blob([vc],{type:"text/x-vcard"})),a=document.createElement("a");a.href=u;a.download="nubilato-chiara.vcf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(ppl.length+" contatti scaricati")};
+
 $("orgCopy").onclick=async()=>{const t=inviteMsg("");try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast("Link e messaggio copiati")};
 $("orgDates").onclick=e=>{const b=e.target.closest("[data-pick]");if(b)orgSetPlan({date:orgData.piano?.date===b.dataset.pick?null:b.dataset.pick})};
-$("orgIdeas").onclick=e=>{const b=e.target.closest("[data-idel]");if(b){delete orgData.idee[b.dataset.idel];db.collection("idee").doc(b.dataset.idel).delete().catch(()=>{});orgPaint()}};
+$("orgIdeas").onsubmit=e=>{const f=e.target.closest("[data-ocf]");if(!f)return;e.preventDefault();const t=f.querySelector("input").value.trim();if(!t)return;
+ const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={idea:f.dataset.ocf,text:t,by:"admin",at:Date.now()};orgData.commenti[id]=d;db.collection("commenti").doc(id).set(d).then(()=>toast("Risposta inviata")).catch(()=>toast("Non inviata, riprova"));orgPaint()};
+$("orgIdeas").onclick=e=>{const m=e.target.closest("[data-ocm]");if(m){orgOpen=orgOpen===m.dataset.ocm?null:m.dataset.ocm;orgPaint();return}
+ const b=e.target.closest("[data-idel]");if(b){delete orgData.idee[b.dataset.idel];db.collection("idee").doc(b.dataset.idel).delete().catch(()=>{});orgPaint()}};
 $("orgIdeaF").onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();
- const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={title:v("oiT"),type:v("oiY"),city:v("oiC"),budget:v("oiB"),hours:v("oiH"),text:v("oiX"),links:toLinks(v("oiL")),by:"admin",byName:"chi organizza",likes:[],at:Date.now()};
+ const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={title:v("oiT"),pitch:v("oiP"),type:v("oiY"),city:v("oiC"),budget:v("oiB"),hours:v("oiH"),text:v("oiX"),links:toLinks(v("oiL")),by:"admin",byName:"chi organizza",votes:{},at:Date.now()};
  orgData.idee[id]=d;db.collection("idee").doc(id).set(d).then(()=>toast("Idea aggiunta")).catch(()=>toast("Non salvata, riprova"));$("orgIdeaF").reset();orgPaint()};
 $("orgChosen").onclick=()=>orgSetPlan({plan:$("orgPlan").value.trim(),chosen:!orgData.piano?.chosen});
 $("orgPlan").onchange=()=>orgSetPlan({plan:$("orgPlan").value.trim()});
@@ -3518,6 +3699,7 @@ try{const u=new URL(location.href),k=u.searchParams.get("admin");if(k){localStor
   const toMap=snap=>{const m={};snap.docs.forEach(d=>m[d.id]=d.data());return m};
   db.collection("risposte").onSnapshot(sn=>{orgData.risposte=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
   db.collection("idee").onSnapshot(sn=>{orgData.idee=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
+  db.collection("commenti").onSnapshot(sn=>{orgData.commenti=toMap(sn);if($("orgDlg").open)orgPaint()},()=>{});
   db.doc("decisioni/piano").onSnapshot(sn=>{orgData.piano=sn.exists?sn.data():{};paintTower();if($("orgDlg").open)orgPaint()},()=>{});
  }
  confCol.onSnapshot(snap=>{const c={};snap.docs.forEach(d=>{if(d.data().ok)c[d.id]=true});conf=c;render()},()=>{});
