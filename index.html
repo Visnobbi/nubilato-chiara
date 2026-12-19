@@ -381,6 +381,8 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .spyrow span{flex:1}.spyrow b{display:block}.spyrow small{color:var(--muted)}
 .spyrow em{font-style:normal}
 .spystamp{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid #ff375f;color:#ff375f;font-weight:800;font-size:30px;letter-spacing:.06em;padding:6px 16px;border-radius:12px;background:rgba(0,0,0,.55)}
+.cchip{cursor:pointer;color:var(--blue);font-weight:600}
+.c3cm{margin-top:10px;min-height:0;padding:7px 12px;border-radius:16px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .rank{flex:none;min-width:30px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 .opt .rank{font-size:18px;flex:none}
 .facts{display:grid;gap:0;margin:16px 0 0;background:var(--fill);border-radius:16px;padding:2px 14px}
@@ -415,7 +417,7 @@ html.guest body{background:radial-gradient(120% 60% at 50% -10%,rgba(41,151,255,
 .photo-in img{width:100%;height:100%;object-fit:cover}
 .photo-in.busy{opacity:.5}
 #gDetail .sbody{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}
-.gdimg{height:min(42vh,300px)}
+.gdimg{height:min(30vh,220px)}
 .gdin{padding:14px 18px 0}
 .gdin h2{font-size:26px;margin:6px 0 0;line-height:1.2}
 .gdin p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
@@ -3441,7 +3443,7 @@ function autoImg(i){const c=String(i.city||"").normalize("NFD").replace(/[\u0300
  for(const k in CITY_IMG)if(c.includes(k))return UNS(CITY_IMG[k]);return UNS(TYPE_IMG[i.type]||TYPE_IMG.Altro)}
 const VOTES=[{v:2,e:"💯",t:"100% ci sto",k:"yes"},{v:1,e:"🤔",t:"Forse",k:"maybe"},{v:0,e:"🙅‍♀️",t:"Assolutamente no",k:"no"}];
 const VOTE=v=>VOTES.find(x=>x.v===v);
-const tallyHtml=i=>`<span class="tally"><span>💯 ${i.yes}</span><span>🤔 ${i.maybe}</span><span>🙅‍♀️ ${i.no}</span><span>💬 ${i.comments}</span></span>`;
+const tallyHtml=i=>`<span class="tally"><span>💯 ${i.yes}</span><span>🤔 ${i.maybe}</span><span>🙅‍♀️ ${i.no}</span><span class="cchip" data-cm="${esc(i.id)}" role="button">💬 ${i.comments} ${i.comments===1?"commento":"commenti"}</span></span>`;
 function coverHtml(i,cls){
  if(i.img&&i.img!=="#")return `<div class="${cls}"><img src="${esc(i.img)}" alt="" loading="lazy"></div>`;
  if(i.img==="#")return `<div class="${cls}" data-img="${esc(i.id)}">${imgCache[i.id]?`<img src="${imgCache[i.id]}" alt="">`:""}</div>`;
@@ -3562,7 +3564,7 @@ function guestApp(){
     </div></div>`;
    } else if(gv==="vota"){
     const top=deck.slice(0,3);
-    h=deck.length?`<div class="deckwrap">${bar}<div class="deck" id="deck" style="margin-top:8px">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}</div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli"><b>i</b>Dettagli</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
+    h=deck.length?`<div class="deckwrap">${bar}<div class="deck" id="deck" style="margin-top:8px">${top.map((i,n)=>`<article class="card3" data-id="${esc(i.id)}" style="z-index:${10-n};transform:translateY(${n*10}px) scale(${1-n*.04})">${coverHtml(i,"c3img")}<div class="c3body">${tagsHtml(i)}<b>${esc(i.title)}</b>${i.pitch?`<p>${esc(i.pitch)}</p>`:""}<button type="button" class="c3cm" data-cm="${esc(i.id)}">💬 ${i.comments} ${i.comments===1?"commento":"commenti"} · Fai una domanda</button></div><button type="button" class="c3info" data-info="${esc(i.id)}" aria-label="Dettagli"><b>i</b>Dettagli</button><span class="stamp s2">100% ci sto</span><span class="stamp s1">Forse</span><span class="stamp s0">Assolutamente no</span></article>`).reverse().join("")}</div>
       <div class="deckbtns"><button type="button" class="dbtn undo" id="dUndo" ${lastVote?"":"disabled"} aria-label="Annulla l'ultimo voto"><span>↺</span><small>Annulla</small></button>${[0,1,2].map(v=>`<button type="button" class="dbtn d${v}" data-v="${v}"><span>${VOTE(v).e}</span><small>${VOTE(v).t}</small></button>`).join("")}</div>
       <p class="deckhint">Votate ${votedN} di ${votable.length} · scorri a destra 💯, a sinistra 🙅‍♀️, in su 🤔</p></div>`
      :`<div class="band"><div class="wrap"><h1 class="gt">${st.ideas.length?"Hai votato tutto!":"Ancora nessuna idea"}</h1><p class="lead">${st.ideas.length?"Ecco la classifica. Tocca un'idea per cambiare voto o fare una domanda.":closed?"":"Rompi il ghiaccio: proponi la prima!"}</p>
@@ -3596,6 +3598,7 @@ function guestApp(){
   if($("gEditD"))$("gEditD").onclick=()=>{editDates=true;sel=new Set(st.me.dates);paint()};
   if($("gSaveD"))$("gSaveD").onclick=async()=>{const first=!st.me.dates.length;const j=await post({a:"dates",dates:[...sel]},true);if(!j)return;editDates=false;sel=new Set();toast(first?"Date salvate! Ora puoi votare e proporre":"Date aggiornate");go("home")};
   body.querySelectorAll("[data-open]").forEach(r=>r.onclick=()=>openDetail(r.dataset.open));
+  body.querySelectorAll("[data-cm]").forEach(c=>{c.onpointerdown=e=>e.stopPropagation();c.onclick=e=>{e.stopPropagation();openDetail(c.dataset.cm,true)}});
   if($("deck"))setupDeck();
   if($("giY"))$("giY").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;iType=iType===b.dataset.t?"":b.dataset.t;$("giY").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===iType))};
   const onPhoto=async e=>{const f=e.target.files[0];if(!f)return;$("giPh").classList.add("busy");try{iImg=await compressImg(f);$("giPh").innerHTML=(iImg?`<img src="${iImg}" alt="">`:`<span>Foto troppo grande, provane un'altra</span>`)+`<input type="file" id="giF" accept="image/*" hidden>`;$("giF").onchange=onPhoto}catch(err){toast("Non riesco a leggere questa foto")}finally{$("giPh").classList.remove("busy")}};
@@ -3627,32 +3630,34 @@ function guestApp(){
   card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
  }
 
- async function openDetail(id){
+ async function openDetail(id,focusCm){
   const i=st.ideas.find(x=>x.id===id);if(!i)return;detailId=id;
   const d=$("gDetail");
-  const paintD=(comments)=>{
+  const paintD=(comments,jump)=>{
    const bud=i.budget?(/€/.test(i.budget)?i.budget:i.budget+" €"):"";
    const bc=budCalc(i);
    const facts=[["Tipologia",i.type],["Dove",i.city],["Quando e orari",i.hours],...(bc?[["Budget a persona",eur(bc.b)],["Quota sposa (variabile)*",bc.n?"+ "+eur(bc.q):"da calcolare"],["Totale a persona",bc.n?eur(bc.tot):"in attesa dei voti"]]:[["Budget a persona",bud]])].filter(f=>f[1]);
    const ls=linksOf(i).filter(l=>/^https?:\/\//i.test(l));
    $("gdBody").innerHTML=`${coverHtml(i,"gdimg")}<div class="gdin"><h2>${esc(i.title)}</h2>${i.pitch?`<p class="gdpitch">${esc(i.pitch)}</p>`:""}
+    <h3 class="gdh" id="gdCm">💬 Domande e commenti${comments&&comments.length?" ("+comments.length+")":""}</h3>
+    <div class="cmts">${comments===null?`<p class="sub">Carico…</p>`:comments.length?comments.map(c=>`<div class="cmt${c.mine?" mine":""}"><small>${c.mine?"Tu":c.author==="proponente"?"Chi l'ha proposta":c.author==="organizzazione"?"Chi organizza":"Una passeggera"} · ${new Date(c.at).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</small><p>${esc(c.text)}</p></div>`).join(""):`<p class="sub">Nessuna domanda per ora. Chiedi pure: resta anonima.</p>`}</div>
+    <form id="gdForm" class="gdform"><textarea id="gdText" maxlength="500" placeholder="Fai una domanda o lascia un commento" required style="min-height:70px"></textarea><button class="big">Invia</button></form>
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div${k==="Totale a persona"?' class="tot"':""}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
     ${bc?`<p class="gnote" style="margin:8px 4px 0">* Quota sposa variabile: il nubilato di Chiara lo offriamo noi. La sua quota si divide tra chi ha votato 💯 o 🤔: ${bc.n===1?"per ora 1 persona":bc.n?"per ora "+bc.n+" persone":"ancora nessuna"}. Si aggiorna da sola man mano che arrivano i voti.${/circa|tutto/i.test(i.budget)?" Budget indicato: "+esc(i.budget)+".":""}</p>`:""}
     ${(i.costs||[]).length?`<h3 class="gdh">Costi a persona, voce per voce</h3><div class="costs">${i.costs.map(c=>`<div><span><b>${esc(c.v)}</b>${c.n?`<small>${esc(c.n)}</small>`:""}</span><em>${eur(c.e)}</em></div>`).join("")}<div class="ctot"><span><b>Totale senza quota sposa</b></span><em>${eur(bc.b)}</em></div>${bc.n?`<div><span><b>Quota sposa (variabile)*</b></span><em>+ ${eur(bc.q)}</em></div><div class="ctot"><span><b>Totale a persona</b></span><em>${eur(bc.tot)}</em></div>`:""}</div>`:""}
     ${i.text?`<h3 class="gdh">Cosa si fa</h3><p>${esc(i.text)}</p>`:""}
     ${ls.length?`<h3 class="gdh">Link utili</h3><div class="glinks">${ls.map(l=>{let h=l;try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(l)}" target="_blank" rel="noopener"><span>${esc(h)}</span><i>↗</i></a>`}).join("")}</div>`:""}
     ${i.own?`<button type="button" class="plainlink" id="gdDel" style="color:var(--red)">Elimina la tua proposta</button>`:""}
-    <h3 class="gdh">Domande e commenti</h3>
-    <div class="cmts">${comments===null?`<p class="sub">Carico…</p>`:comments.length?comments.map(c=>`<div class="cmt${c.mine?" mine":""}"><small>${c.mine?"Tu":c.author==="proponente"?"Chi l'ha proposta":c.author==="organizzazione"?"Chi organizza":"Una passeggera"} · ${new Date(c.at).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</small><p>${esc(c.text)}</p></div>`).join(""):`<p class="sub">Nessuna domanda per ora. Chiedi pure: resta anonima.</p>`}</div>
-    <form id="gdForm" class="gdform"><textarea id="gdText" maxlength="500" placeholder="Fai una domanda o lascia un commento" required style="min-height:70px"></textarea><button class="big">Invia</button></form></div>`;
+</div>`;
    loadImgsIn($("gdBody"));
+   if(jump)requestAnimationFrame(()=>{const h=$("gdCm"),g=$("gdBody");if(h)g.scrollTop+=h.getBoundingClientRect().top-g.getBoundingClientRect().top-8});
    $("gdVote").innerHTML=`${i.own?`<p class="gnote" style="margin:0;text-align:center">È la tua proposta · ${tallyHtml(i)}</p>`:`<div class="vseg" style="margin-top:0">${[0,1,2].map(VOTE).map(x=>`<button type="button" data-gv="${x.v}" aria-pressed="${i.my===x.v}"><span>${x.e}</span><small>${x.t}</small><em>${i[x.k]}</em></button>`).join("")}</div>`}`;
    $("gdVote").querySelectorAll("[data-gv]").forEach(b=>b.onclick=async()=>{const v=+b.dataset.gv;const j=await post({a:"vote",idea:id,v:i.my===v?-1:v},true);if(j){Object.assign(i,st.ideas.find(x=>x.id===id)||{});paintD(comments);paint()}});
    if($("gdDel"))$("gdDel").onclick=async()=>{d.close();await post({a:"unidea",idea:id})};
    $("gdForm").onsubmit=async e=>{e.preventDefault();const t=$("gdText").value.trim();if(!t)return;const b=$("gdForm").querySelector("button");b.disabled=true;const j=await post({a:"comment",idea:id,text:t},true);b.disabled=false;if(j){toast("Commento inviato");load()}};
   };
-  const load=async()=>{try{const j=await get("t="+encodeURIComponent(tok)+"&cm="+encodeURIComponent(id));if(detailId===id)paintD(j.comments||[])}catch(e){paintD([])}};
-  paintD(null);d.showModal();load();
+  const load=async()=>{try{const j=await get("t="+encodeURIComponent(tok)+"&cm="+encodeURIComponent(id));if(detailId===id)paintD(j.comments||[],focusCm)}catch(e){paintD([])}};
+  paintD(null);d.showModal();if(focusCm)requestAnimationFrame(()=>{const h=$("gdCm"),g=$("gdBody");if(h)g.scrollTop+=h.getBoundingClientRect().top-g.getBoundingClientRect().top-8});load();
  }
  async function loadImgsIn(root){for(const el of root.querySelectorAll("[data-img]")){const id=el.dataset.img;if(imgCache[id]){el.innerHTML=`<img src="${imgCache[id]}" alt="">`;continue}try{const j=await get("t="+encodeURIComponent(tok)+"&img="+encodeURIComponent(id));if(j.img){imgCache[id]=j.img;el.innerHTML=`<img src="${j.img}" alt="">`}}catch(e){}}}
  $("gdClose").onclick=()=>$("gDetail").close();
